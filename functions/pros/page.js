@@ -1,5 +1,5 @@
 import { header, footer, cssHref, fontHref } from "../../scripts/chrome.mjs";
-import { CATEGORIES } from "../api/pros-data.js";
+import { CATEGORIES, normalizeHours, stripMoney } from "../api/pros-data.js";
 import { isHairCategory } from "../api/business-types.js";
 
 function esc(value) {
@@ -23,43 +23,6 @@ function phoneTel(value) {
 function smsHref(value) {
   const tel = phoneTel(value);
   return tel ? tel.replace(/^tel:/, "sms:") : "";
-}
-
-function primaryBook(pro) {
-  const vagaro = pro.vagaroUrl || "";
-  const booking = pro.bookingUrl || "";
-  if (booking && vagaro && booking !== vagaro) return booking;
-  return vagaro || booking || phoneTel(pro.phone);
-}
-
-function iconLinks(pro, bookHref) {
-  const links = [
-    ["Instagram", pro.instagram],
-    ["TikTok", pro.tiktok],
-    ["Facebook", pro.facebook],
-    ["Website", pro.website],
-  ];
-  if (pro.vagaroUrl && pro.vagaroUrl !== pro.bookingUrl && pro.vagaroUrl !== bookHref) {
-    links.push(["Vagaro", pro.vagaroUrl]);
-  }
-  return links.filter(([, href]) => href);
-}
-
-const ICONS = {
-  Instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>',
-  TikTok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.5 3c.4 2.4 1.8 4 4.2 4.3v2.4c-1.5 0-2.9-.5-4.2-1.3v6.4a5.2 5.2 0 1 1-5.2-5.2c.3 0 .6 0 .9.1v2.5a2.7 2.7 0 1 0 1.9 2.6V3h2.4z"/></svg>',
-  Facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg>',
-  Website: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.8 3.8 6.2 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-6.2-3.8-9s1.3-6.2 3.8-9z" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
-  Vagaro: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 8.5 12 16l4.5-7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-};
-
-function iconButton(label, href) {
-  return `<a class="tenant-icon" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(label)}">${ICONS[label] || ""}</a>`;
-}
-
-function iconRow(links) {
-  if (!links.length) return "";
-  return `<span class="tenant-icons">${links.map(([label, href]) => iconButton(label, href)).join("")}</span>`;
 }
 
 function directionsUrl(suite) {
@@ -103,91 +66,229 @@ function absoluteUrl(value) {
   return "";
 }
 
-function serviceNames(pro) {
-  const names = (pro.services || []).map((item) => item.name).filter(Boolean);
-  if (names.length) return names;
-  return (pro.categories || []).map((slug) => CATEGORIES[slug] || slug);
+function clipText(value, max) {
+  const text = stripMoney(value).replace(/\s+/g, " ").trim();
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1).replace(/\s+\S*$/, "").trim();
+  return (cut || text.slice(0, max - 1).trim()) + "…";
+}
+
+function visibleServices(pro) {
+  const parsed = (pro.services || []).map((item) => {
+    if (!item) return null;
+    const name = stripMoney(typeof item === "string" ? item : item.name);
+    const duration = stripMoney(typeof item === "string" ? "" : item.duration);
+    if (!name) return null;
+    return duration ? { name, duration } : { name };
+  }).filter(Boolean);
+  if (parsed.length) return parsed;
+  return (pro.categories || [])
+    .map((slug) => stripMoney(CATEGORIES[slug] || slug))
+    .filter(Boolean)
+    .map((name) => ({ name }));
+}
+
+function hourLines(pro) {
+  const source = Array.isArray(pro.hours) ? pro.hours : (pro.hours ? [pro.hours] : []);
+  return normalizeHours(source).map((line) => {
+    const day = String(line).split(":")[0];
+    const body = String(line).split(":").slice(1).join(":");
+    if (!day || /\d/.test(body)) return line;
+    return day.trim() + ": Closed";
+  });
+}
+
+function bookingHref(pro) {
+  const vagaro = pro.vagaroUrl || "";
+  const booking = pro.bookingUrl || "";
+  if (booking && vagaro && booking !== vagaro) return booking;
+  return vagaro || booking || "";
+}
+
+function linkButton(item) {
+  const cls = item.primary ? "btn btn-primary" : "btn btn-outline";
+  const extra = /^https?:/i.test(item.href) ? ' target="_blank" rel="noopener"' : "";
+  return `<a class="${cls}" href="${esc(item.href)}"${extra}>${esc(item.label)}</a>`;
+}
+
+function contactPlan(pro) {
+  const booking = bookingHref(pro);
+  const tel = phoneTel(pro.phone);
+  const sms = smsHref(pro.phone);
+  const hero = [];
+  if (booking) hero.push({ label: "Book now", href: booking, primary: true });
+  if (tel) hero.push({ label: "Call", href: tel, primary: !booking });
+  if (sms) hero.push({ label: "Text", href: sms, primary: false });
+  if (pro.instagram) hero.push({ label: "Instagram", href: pro.instagram, primary: false });
+  if (pro.tiktok) hero.push({ label: "TikTok", href: pro.tiktok, primary: false });
+  if (pro.facebook) hero.push({ label: "Facebook", href: pro.facebook, primary: false });
+  if (pro.website) hero.push({ label: "Website", href: pro.website, primary: false });
+  if (pro.email) hero.push({ label: "Email", href: "mailto:" + String(pro.email).trim(), primary: false });
+  const pick = (label) => hero.find((item) => item.label === label);
+  let sticky = [];
+  if (booking && tel) sticky = [pick("Book now"), pick("Call")];
+  else if (booking && sms) sticky = [pick("Book now"), pick("Text")];
+  else if (booking) sticky = [pick("Book now")];
+  else if (tel && sms) sticky = [pick("Call"), pick("Text")];
+  else if (tel) sticky = [pick("Call")];
+  return { hero, sticky: sticky.filter(Boolean) };
+}
+
+function schemaClock(match) {
+  let hour = Number(match[1]) % 12;
+  if (/pm/i.test(match[3])) hour += 12;
+  const minute = String(match[2] || "00").padStart(2, "0");
+  return String(hour).padStart(2, "0") + ":" + minute;
+}
+
+function openingHours(lines) {
+  const specs = [];
+  for (const line of lines) {
+    const day = String(line).match(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s*:\s*(.+)$/i);
+    if (!day || /closed/i.test(day[2])) continue;
+    const times = [...day[2].matchAll(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/gi)];
+    if (times.length < 2) continue;
+    const name = day[1].toLowerCase();
+    specs.push({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: name.slice(0, 1).toUpperCase() + name.slice(1),
+      opens: schemaClock(times[0]),
+      closes: schemaClock(times[1]),
+    });
+  }
+  return specs;
+}
+
+function metaDescription(pro, specialty, city) {
+  const where = [pro.suite, "Oh La La Salon & Studios", city].filter(Boolean).join(", ");
+  const bio = stripMoney(pro.bio);
+  const who = [pro.name, specialty].filter(Boolean).join(", ");
+  const lead = bio || (who + " sees clients one-on-one at " + where + ".");
+  const withPlace = bio && !new RegExp(city, "i").test(bio) ? lead + " " + where + "." : lead;
+  return clipText(withPlace, 155);
 }
 
 export function renderProfile(pro, others) {
-  const studio = pro.studio;
-  const city = studio.city || studio.name;
+  const studio = pro.studio || {};
+  const city = studio.city || studio.name || "Summerville";
+  const region = studio.region || "SC";
   const suite = pro.suite || "";
-  const business = pro.businessName || "";
-  const title = business
-    ? pro.name + (suite ? " (" + suite + ")" : "") + " | " + business + " | Oh La La Salon & Studios"
-    : pro.name + " | Oh La La " + city;
-  const description = (pro.bio || (pro.name + " sees clients one-on-one at Oh La La in " + city + ".")).replace(/\s+/g, " ").trim().slice(0, 160);
+  const business = stripMoney(pro.businessName || "");
+  const specialty = stripMoney(((pro.categories || []).map((slug) => CATEGORIES[slug] || slug).filter(Boolean)[0]) || "");
+  const titleCore = pro.name + (suite ? " (" + suite + ")" : "");
+  const title = titleCore + " | " + (business || specialty || ("Oh La La " + city)) + " | Oh La La Salon & Studios";
+  const description = metaDescription(pro, specialty, city);
   const canonical = "https://ohlalasalonstudio.com" + pro.profilePath;
-  const bookHref = primaryBook(pro);
-  const links = iconLinks(pro, bookHref);
-  const tel = phoneTel(pro.phone);
-  const sms = smsHref(pro.phone);
-  const book = bookHref
-    ? `<a class="btn btn-primary" href="${esc(bookHref)}"${/^https?:/i.test(bookHref) ? ' target="_blank" rel="noopener"' : ""}>Book now</a>`
-    : "";
-  const shareBtn = `<button class="btn btn-outline tenant-share-btn" type="button" data-url="${esc(canonical)}" data-title="${esc(pro.name)}">Share</button>`;
-  const call = tel ? `<a class="btn btn-outline" href="${esc(tel)}">Call</a>` : "";
-  const text = sms ? `<a class="btn btn-outline" href="${esc(sms)}">Text</a>` : "";
-  const icons = iconRow(links);
   const photoUrl = absoluteUrl(pro.photo);
+  const services = visibleServices(pro);
+  const hours = hourLines(pro);
+  const plan = contactPlan(pro);
+  const first = String(pro.name || "this pro").split(/\s+/)[0];
+  const shareBtn = `<button class="btn btn-outline tenant-share-btn" type="button" data-url="${esc(canonical)}" data-title="${esc(pro.name)}">Share</button>`;
+  const heroActions = plan.hero.length
+    ? `<div class="tenant-actions">${plan.hero.filter((item) => item.primary).map(linkButton).join("")}<div class="tenant-row">${plan.hero.filter((item) => !item.primary).map(linkButton).join("")}${shareBtn}</div></div>`
+    : `<div class="tenant-actions"><div class="tenant-row">${shareBtn}</div></div>`;
+  const sticky = plan.sticky.length
+    ? `<div class="tenant-bar" role="region" aria-label="Contact ${esc(pro.name)}">${plan.sticky.map(linkButton).join("")}</div>`
+    : "";
   const photo = pro.photo
-    ? `<img src="${esc(pro.photo)}" alt="${esc(pro.isPreviewSample ? "A private suite at Oh La La " + city : "Photo of " + pro.name)}" width="320" height="320" decoding="async" fetchpriority="high">`
+    ? `<img src="${esc(pro.photo)}" alt="${esc(pro.isPreviewSample ? "A private suite at Oh La La " + city : "Photo of " + pro.name)}" width="640" height="640" sizes="280px" decoding="async" fetchpriority="high">`
     : `<span class="tenant-initials" aria-hidden="true">${esc(initials(pro.name))}</span>`;
   const accepting = pro.acceptingNewClients ? `<p class="tenant-accept">Accepting new clients</p>` : "";
   const sampleNote = pro.isPreviewSample ? `<p class="tenant-sample">Preview sample. This is not a live tenant.</p>` : "";
-  const email = pro.email ? `<a href="mailto:${esc(pro.email)}">Email</a>` : "";
-  const chips = serviceNames(pro);
-  const services = chips.length
-    ? `<section class="tenant-block"><h2>Services</h2><p class="pills">${chips.map((label) => `<span class="pill">${esc(label)}</span>`).join("")}</p>${serviceLines(pro)}</section>`
+  const serviceHtml = services.length
+    ? `<section class="tenant-block"><h2>Services</h2><ul class="tenant-services">${services.map((item) => `<li><span class="tenant-svc-name">${esc(item.name)}</span>${item.duration ? `<span class="tenant-svc-time">${esc(item.duration)}</span>` : ""}</li>`).join("")}</ul></section>`
     : "";
-  const bio = pro.bio ? `<section class="tenant-block tenant-bio"><p>${esc(pro.bio)}</p></section>` : "";
-  const open = openNow(pro.hours);
+  const bio = stripMoney(pro.bio);
+  const about = bio ? `<section class="tenant-block tenant-bio"><h2>About</h2><p>${esc(bio)}</p></section>` : "";
+  const facts = [
+    "Private suite, one client at a time",
+    "You book directly with " + first,
+  ];
+  if ((pro.languages || []).length) facts.push("Languages: " + pro.languages.join(", "));
+  if ((pro.payments || []).length) facts.push("Payment: " + pro.payments.join(", "));
+  const trust = `<section class="tenant-block"><h2>Good to know</h2><ul class="tenant-trust">${facts.map((line) => `<li>${esc(line)}</li>`).join("")}</ul></section>`;
+  const open = openNow(hours);
   const openBadge = open === true ? `<span class="tenant-open">Open now</span>` : open === false ? `<span class="tenant-closed">Closed now</span>` : "";
-  const hours = pro.hours && pro.hours.length
-    ? `<section class="tenant-block"><h2>Hours ${openBadge}</h2><ul class="tenant-hours">${pro.hours.map((line) => `<li>${esc(line)}</li>`).join("")}</ul></section>`
+  const hoursHtml = hours.length
+    ? `<section class="tenant-block"><h2>Appointment hours ${openBadge}</h2><ul class="tenant-hours">${hours.map((line) => `<li>${esc(line)}</li>`).join("")}</ul></section>`
     : "";
   const gallery = pro.photos && pro.photos.length
-    ? `<section class="tenant-block"><h2>Portfolio</h2><div class="tenant-gallery">${pro.photos.map((src, index) => `<button class="tenant-shot" type="button" data-full="${esc(src)}" aria-label="Open photo ${index + 1}"><img src="${esc(src)}" alt="${esc(pro.isPreviewSample ? "A private suite at Oh La La " + city : "Work by " + pro.name)}" width="640" height="640" loading="lazy" decoding="async"></button>`).join("")}</div></section>`
+    ? `<section class="tenant-block"><h2>Portfolio</h2><div class="tenant-gallery">${pro.photos.map((src, index) => `<button class="tenant-shot" type="button" data-full="${esc(src)}" aria-label="Open photo ${index + 1}"><img src="${esc(src)}" alt="${esc(pro.isPreviewSample ? "A private suite at Oh La La " + city : "Work by " + pro.name)}" width="640" height="640" sizes="(min-width: 800px) 280px, 46vw" loading="lazy" decoding="async"></button>`).join("")}</div></section>`
     : "";
-  const badges = [
-    ...(pro.languages || []).map((item) => `<span class="pill">${esc(item)}</span>`),
-    ...(pro.payments || []).map((item) => `<span class="pill">${esc(item)}</span>`),
-  ];
-  const factsHtml = badges.length ? `<section class="tenant-block"><h2>Good to know</h2><p class="pills">${badges.join("")}</p></section>` : "";
-  const catLabel = ((pro.categories || []).map((slug) => CATEGORIES[slug] || slug)[0] || "").toLowerCase();
+  const catLabel = specialty.toLowerCase();
   const othersHtml = others && others.length
-    ? `<section class="tenant-block"><h2>More ${catLabel ? esc(catLabel) + " " : ""}pros</h2><ul class="tenant-others">${others.map((item) => `<li><a href="${esc(item.profilePath)}">${esc(item.name)}${item.suite ? " (" + esc(item.suite) + ")" : ""}</a></li>`).join("")}</ul></section>`
+    ? `<section class="tenant-block"><h2>More ${catLabel ? esc(catLabel) + " " : ""}pros</h2><ul class="tenant-others">${others.map((item) => `<li><a href="${esc(item.profilePath)}">${esc(item.name)}${item.suite ? " · " + esc(item.suite) : ""}</a></li>`).join("")}</ul></section>`
     : "";
-  const maps = directionsUrl(suite);
+  const maps = studio.directions || directionsUrl(suite);
+  const lat = Number(studio.lat);
+  const lng = Number(studio.lng);
+  const map = Number.isFinite(lat) && Number.isFinite(lng)
+    ? `<div id="proMap" class="mini-map" data-lat="${lat}" data-lng="${lng}" aria-label="Map of Oh La La ${esc(city)}"></div>`
+    : "";
   const placeType = (pro.categories || []).some((cat) => isHairCategory(cat)) ? "HairSalon" : "HealthAndBeautyBusiness";
+  const telSchema = phoneTel(pro.phone).replace(/^tel:/, "");
+  const hoursSpec = openingHours(hours);
+  const address = {
+    "@type": "PostalAddress",
+    streetAddress: studio.street || "4498 Ladson Rd",
+    addressLocality: city,
+    addressRegion: region,
+    postalCode: "29485",
+    addressCountry: "US",
+  };
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "ProfilePage",
+        "@id": canonical + "#page",
+        url: canonical,
+        name: title,
+        mainEntity: { "@id": canonical + "#person" },
+      },
+      {
         "@type": "Person",
+        "@id": canonical + "#person",
         name: pro.name,
         url: canonical,
-        ...(pro.phone ? { telephone: pro.phone } : {}),
+        ...(specialty ? { jobTitle: specialty } : {}),
+        ...(telSchema ? { telephone: telSchema } : {}),
         ...(photoUrl ? { image: photoUrl } : {}),
-        worksFor: { "@id": "https://ohlalasalonstudio.com" + studio.page + "#studio" },
+        ...(bio ? { description: clipText(bio, 300) } : {}),
+        worksFor: { "@id": canonical + "#business" },
       },
       {
         "@type": [placeType, "LocalBusiness"],
-        "@id": "https://ohlalasalonstudio.com" + studio.page + "#studio",
+        "@id": canonical + "#business",
+        name: business || pro.name,
+        url: canonical,
+        ...(photoUrl ? { image: photoUrl } : {}),
+        ...(telSchema ? { telephone: telSchema } : {}),
+        address,
+        ...(Number.isFinite(lat) && Number.isFinite(lng) ? { geo: { "@type": "GeoCoordinates", latitude: lat, longitude: lng } } : {}),
+        ...(hoursSpec.length ? { openingHoursSpecification: hoursSpec } : {}),
+        ...(services.length ? { knowsAbout: services.map((item) => item.name) } : {}),
+        containedInPlace: { "@id": "https://ohlalasalonstudio.com" + (studio.page || "/locations/summerville") + "#studio" },
+      },
+      {
+        "@type": ["HealthAndBeautyBusiness", "LocalBusiness"],
+        "@id": "https://ohlalasalonstudio.com" + (studio.page || "/locations/summerville") + "#studio",
         name: "Oh La La Salon & Studios",
-        url: "https://ohlalasalonstudio.com" + studio.page,
+        url: "https://ohlalasalonstudio.com" + (studio.page || "/locations/summerville"),
         telephone: "+18434209965",
         image: photoUrl || "https://ohlalasalonstudio.com/images/real/suite-1-desk.webp",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: studio.street,
-          addressLocality: studio.city,
-          addressRegion: studio.region,
-          postalCode: "29485",
-          addressCountry: "US",
-        },
-        geo: { "@type": "GeoCoordinates", latitude: studio.lat, longitude: studio.lng },
+        address,
+        ...(Number.isFinite(lat) && Number.isFinite(lng) ? { geo: { "@type": "GeoCoordinates", latitude: lat, longitude: lng } } : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://ohlalasalonstudio.com/" },
+          { "@type": "ListItem", position: 2, name: "Locations", item: "https://ohlalasalonstudio.com/locations/" },
+          { "@type": "ListItem", position: 3, name: city, item: "https://ohlalasalonstudio.com" + (studio.page || "/locations/summerville") },
+          { "@type": "ListItem", position: 4, name: pro.name, item: canonical },
+        ],
       },
     ],
   };
@@ -200,11 +301,17 @@ export function renderProfile(pro, others) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${pro.isPreviewSample ? '<meta name="robots" content="noindex, nofollow">' : '<link rel="canonical" href="' + esc(canonical) + '">'}
-<meta property="og:title" content="${esc(pro.name + (suite ? " (" + suite + ")" : ""))}">
+<meta property="og:title" content="${esc(titleCore)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:type" content="profile">
-${photoUrl ? `<meta property="og:image" content="${esc(photoUrl)}">` : ""}
+<meta property="og:site_name" content="Oh La La Salon & Studios">
+${photoUrl ? `<meta property="og:image" content="${esc(photoUrl)}">\n<meta property="og:image:alt" content="${esc("Photo of " + pro.name)}">` : ""}
+<meta name="twitter:card" content="${photoUrl ? "summary_large_image" : "summary"}">
+<meta name="twitter:title" content="${esc(titleCore)}">
+<meta name="twitter:description" content="${esc(description)}">
+${photoUrl ? `<meta name="twitter:image" content="${esc(photoUrl)}">` : ""}
+${photoUrl ? `<link rel="preload" as="image" href="${esc(pro.photo)}">` : ""}
 <link rel="stylesheet" href="${cssHref}">
 <link rel="stylesheet" href="${fontHref}">
 <script type="application/ld+json">
@@ -220,35 +327,37 @@ ${header("locations")}
     <div class="wrap tenant-hero-in">
       <div class="tenant-photo">${photo}</div>
       <div class="tenant-id">
-        <p class="crumbs"><a href="/">Home</a> / <a href="/locations/">Locations</a> / <a href="${esc(studio.page)}">${esc(city)}</a> / ${esc(pro.name)}</p>
+        <p class="crumbs"><a href="/">Home</a> / <a href="/locations/">Locations</a> / <a href="${esc(studio.page || "/locations/summerville")}">${esc(city)}</a></p>
         ${sampleNote}
-        <h1>${esc(pro.name)}${suite ? ` <span class="tenant-suite">(${esc(suite)})</span>` : ""}</h1>
-        <p class="tenant-kicker">${esc([business, city + ", " + (studio.region || "")].filter(Boolean).join(" | "))}</p>
+        ${specialty ? `<p class="tenant-specialty">${esc(specialty)}</p>` : ""}
+        <h1>${esc(pro.name)}</h1>
+        <p class="tenant-kicker">${suite ? `<span class="tenant-suite-badge">${esc(suite)}</span>` : ""}${business ? `<span>${esc(business)}</span>` : ""}</p>
+        <p class="tenant-city">${esc(city)}, ${esc(region)}</p>
         ${accepting}
-        <p class="tenant-where"><a href="${esc(studio.page)}">View location</a><br>${esc(studio.address)}${suite ? " · " + esc(suite) : ""}${email ? "<br>" + email : ""}</p>
-        <div class="tenant-actions">${book}${shareBtn}${icons}</div>
+        ${heroActions}
       </div>
     </div>
   </header>
   <div class="wrap tenant-body">
-    ${services}
-    ${bio}
-    <p class="tenant-again"><a class="btn btn-outline" href="${esc(studio.page)}">More pros</a></p>
-    ${hours}
+    ${serviceHtml}
+    ${about}
+    ${trust}
+    ${hoursHtml}
     ${gallery}
-    ${factsHtml}
-    <section class="tenant-block">
-      <h2>Location</h2>
-      <p>${esc(studio.address)}${suite ? " · " + esc(suite) : ""}</p>
-      <div id="proMap" class="mini-map" data-lat="${studio.lat}" data-lng="${studio.lng}" aria-label="Map of Oh La La ${esc(city)}"></div>
-      <p><a class="btn btn-outline" href="${esc(maps)}" target="_blank" rel="noopener">Directions to ${esc(suite || "the studio")}</a></p>
+    <section class="tenant-block" id="visit">
+      <h2>The studio</h2>
+      <p class="tenant-place">Oh La La Salon &amp; Studios</p>
+      <p>${esc(studio.address || "4498 Ladson Rd, Summerville, SC 29485")}${suite ? " · " + esc(suite) : ""}</p>
+      <p>Suite access is open 24 hours, 7 days a week. Appointment times are up to ${esc(first)}.</p>
+      <p class="tenant-back"><a href="${esc(studio.page || "/locations/summerville")}">Back to the ${esc(city)} studio</a></p>
+      ${map}
+      <p><a class="btn btn-outline" href="${esc(maps)}" target="_blank" rel="noopener">Directions</a></p>
     </section>
+    <p class="tenant-rent">Are you a beauty pro? <a href="/#tour">Rent a suite</a></p>
     ${othersHtml}
   </div>
 </main>
-<div class="tenant-bar" role="region" aria-label="Book or contact ${esc(pro.name)}">
-  ${book}${shareBtn}${icons}${call}${text}
-</div>
+${sticky}
 <dialog class="tenant-light" id="tenantLight">
   <button class="tenant-light-x" type="button">Close</button>
   <img alt="" width="720" height="720">
@@ -317,12 +426,6 @@ ${footer({ sticky: false })}
 </script>
 </body>
 </html>`;
-}
-
-function serviceLines(pro) {
-  const detailed = (pro.services || []).filter((item) => item.duration || item.price);
-  if (!detailed.length) return "";
-  return `<ul class="tenant-services">${detailed.map((item) => `<li><span>${esc(item.name)}</span> <span>${esc([item.duration, item.price].filter(Boolean).join(" · "))}</span></li>`).join("")}</ul>`;
 }
 
 export function renderMissing() {

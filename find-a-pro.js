@@ -149,7 +149,7 @@
     if (state.languages.length && !state.languages.some((lang) => (pro.languages || []).includes(lang))) return false;
     if (state.payments.length && !state.payments.some((pay) => (pro.payments || []).includes(pay))) return false;
     if (state.q) {
-      const services = (pro.services || []).map((item) => typeof item === "string" ? item : [item.name, item.duration, item.price].filter(Boolean).join(" "));
+      const services = (pro.services || []).map((item) => typeof item === "string" ? item : [item.name, item.duration].filter(Boolean).join(" "));
       const hay = [pro.name, pro.businessName, ...services, ...(pro.categories || []).map(categoryLabel)].join(" ").toLowerCase();
       if (!hay.includes(state.q.toLowerCase())) return false;
     }

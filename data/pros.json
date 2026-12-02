@@ -13,23 +13,19 @@
     "services": [
       {
         "name": "Balayage",
-        "duration": "2.5 hr",
-        "price": "from $180"
+        "duration": "2.5 hr"
       },
       {
         "name": "Silk press",
-        "duration": "1.5 hr",
-        "price": "from $85"
+        "duration": "1.5 hr"
       },
       {
         "name": "Hand-tied extensions",
-        "duration": "3 hr",
-        "price": "from $350"
+        "duration": "3 hr"
       },
       {
         "name": "Haircut",
-        "duration": "45 min",
-        "price": "from $55"
+        "duration": "45 min"
       }
     ],
     "bio": "Sample stylist focused on lived-in color, silk presses, and extension installs that still feel like your hair. This profile is a placeholder, not a real tenant.",
@@ -44,11 +40,11 @@
     },
     "hours": {
       "Monday": "Closed",
-      "Tuesday": "10:00 AM – 6:00 PM",
-      "Wednesday": "10:00 AM – 6:00 PM",
-      "Thursday": "10:00 AM – 7:00 PM",
-      "Friday": "9:00 AM – 5:00 PM",
-      "Saturday": "9:00 AM – 3:00 PM",
+      "Tuesday": "10:00 AM \u2013 6:00 PM",
+      "Wednesday": "10:00 AM \u2013 6:00 PM",
+      "Thursday": "10:00 AM \u2013 7:00 PM",
+      "Friday": "9:00 AM \u2013 5:00 PM",
+      "Saturday": "9:00 AM \u2013 3:00 PM",
       "Sunday": "Closed"
     },
     "acceptingNewClients": true,
@@ -80,18 +76,15 @@
     "services": [
       {
         "name": "Skin fade",
-        "duration": "45 min",
-        "price": "from $40"
+        "duration": "45 min"
       },
       {
         "name": "Beard trim",
-        "duration": "20 min",
-        "price": "from $20"
+        "duration": "20 min"
       },
       {
         "name": "Hot towel shave",
-        "duration": "30 min",
-        "price": "from $35"
+        "duration": "30 min"
       }
     ],
     "bio": "Sample barber for sharp fades and beard work by appointment. This is practice copy for the directory, not a person who works here.",
@@ -106,11 +99,11 @@
     },
     "hours": {
       "Monday": "Closed",
-      "Tuesday": "9:00 AM – 6:00 PM",
-      "Wednesday": "9:00 AM – 6:00 PM",
-      "Thursday": "9:00 AM – 6:00 PM",
-      "Friday": "9:00 AM – 6:00 PM",
-      "Saturday": "8:00 AM – 2:00 PM",
+      "Tuesday": "9:00 AM \u2013 6:00 PM",
+      "Wednesday": "9:00 AM \u2013 6:00 PM",
+      "Thursday": "9:00 AM \u2013 6:00 PM",
+      "Friday": "9:00 AM \u2013 6:00 PM",
+      "Saturday": "8:00 AM \u2013 2:00 PM",
       "Sunday": "Closed"
     },
     "acceptingNewClients": true,
@@ -144,18 +137,15 @@
     "services": [
       {
         "name": "Fine-line tattoo",
-        "duration": "1–3 hr",
-        "price": "from $150"
+        "duration": "1\u20133 hr"
       },
       {
         "name": "Permanent makeup",
-        "duration": "2 hr",
-        "price": "from $400"
+        "duration": "2 hr"
       },
       {
         "name": "Touch-up",
-        "duration": "45 min",
-        "price": "from $80"
+        "duration": "45 min"
       }
     ],
     "bio": "Sample tattoo artist for fine-line work and soft permanent makeup. Bookings on this page are examples and do not reach a real artist.",
@@ -171,10 +161,10 @@
     "hours": {
       "Monday": "Closed",
       "Tuesday": "Closed",
-      "Wednesday": "12:00 PM – 7:00 PM",
-      "Thursday": "12:00 PM – 7:00 PM",
-      "Friday": "12:00 PM – 7:00 PM",
-      "Saturday": "11:00 AM – 5:00 PM",
+      "Wednesday": "12:00 PM \u2013 7:00 PM",
+      "Thursday": "12:00 PM \u2013 7:00 PM",
+      "Friday": "12:00 PM \u2013 7:00 PM",
+      "Saturday": "11:00 AM \u2013 5:00 PM",
       "Sunday": "Closed"
     },
     "acceptingNewClients": true,
@@ -207,18 +197,15 @@
     "services": [
       {
         "name": "Meal planning session",
-        "duration": "60 min",
-        "price": "from $90"
+        "duration": "60 min"
       },
       {
         "name": "Nutrition coaching",
-        "duration": "45 min",
-        "price": "from $75"
+        "duration": "45 min"
       },
       {
         "name": "Habit check-in",
-        "duration": "30 min",
-        "price": "from $45"
+        "duration": "30 min"
       }
     ],
     "bio": "Sample nutrition coach for practical meal plans and weekly check-ins. This listing shows how a non-beauty suite can appear in the directory.",
@@ -232,11 +219,11 @@
       "website": ""
     },
     "hours": {
-      "Monday": "9:00 AM – 4:00 PM",
-      "Tuesday": "9:00 AM – 4:00 PM",
-      "Wednesday": "9:00 AM – 4:00 PM",
-      "Thursday": "9:00 AM – 4:00 PM",
-      "Friday": "9:00 AM – 1:00 PM",
+      "Monday": "9:00 AM \u2013 4:00 PM",
+      "Tuesday": "9:00 AM \u2013 4:00 PM",
+      "Wednesday": "9:00 AM \u2013 4:00 PM",
+      "Thursday": "9:00 AM \u2013 4:00 PM",
+      "Friday": "9:00 AM \u2013 1:00 PM",
       "Saturday": "Closed",
       "Sunday": "Closed"
     },
@@ -272,23 +259,19 @@
     "services": [
       {
         "name": "Classic lash set",
-        "duration": "90 min",
-        "price": "from $120"
+        "duration": "90 min"
       },
       {
         "name": "Brow lamination",
-        "duration": "45 min",
-        "price": "from $70"
+        "duration": "45 min"
       },
       {
         "name": "Facial",
-        "duration": "60 min",
-        "price": "from $95"
+        "duration": "60 min"
       },
       {
         "name": "Waxing",
-        "duration": "20 min",
-        "price": "from $25"
+        "duration": "20 min"
       }
     ],
     "bio": "Sample lash and skin pro for classic sets, brow lamination, and calm facials. Photos and the name are made up for this preview.",
@@ -303,11 +286,11 @@
     },
     "hours": {
       "Monday": "Closed",
-      "Tuesday": "10:00 AM – 6:00 PM",
-      "Wednesday": "10:00 AM – 6:00 PM",
-      "Thursday": "10:00 AM – 7:00 PM",
-      "Friday": "10:00 AM – 6:00 PM",
-      "Saturday": "9:00 AM – 2:00 PM",
+      "Tuesday": "10:00 AM \u2013 6:00 PM",
+      "Wednesday": "10:00 AM \u2013 6:00 PM",
+      "Thursday": "10:00 AM \u2013 7:00 PM",
+      "Friday": "10:00 AM \u2013 6:00 PM",
+      "Saturday": "9:00 AM \u2013 2:00 PM",
       "Sunday": "Closed"
     },
     "acceptingNewClients": true,
@@ -340,18 +323,15 @@
     "services": [
       {
         "name": "Swedish massage",
-        "duration": "60 min",
-        "price": "from $90"
+        "duration": "60 min"
       },
       {
         "name": "Deep tissue",
-        "duration": "60 min",
-        "price": "from $110"
+        "duration": "60 min"
       },
       {
         "name": "Prenatal massage",
-        "duration": "60 min",
-        "price": "from $105"
+        "duration": "60 min"
       }
     ],
     "bio": "Sample massage therapist for Swedish, deep tissue, and prenatal sessions. No personal phone is listed, so booking falls back to the studio line. Still a sample, not a tenant.",
@@ -365,12 +345,12 @@
       "website": ""
     },
     "hours": {
-      "Monday": "11:00 AM – 6:00 PM",
-      "Tuesday": "11:00 AM – 6:00 PM",
+      "Monday": "11:00 AM \u2013 6:00 PM",
+      "Tuesday": "11:00 AM \u2013 6:00 PM",
       "Wednesday": "Closed",
-      "Thursday": "11:00 AM – 7:00 PM",
-      "Friday": "11:00 AM – 5:00 PM",
-      "Saturday": "10:00 AM – 3:00 PM",
+      "Thursday": "11:00 AM \u2013 7:00 PM",
+      "Friday": "11:00 AM \u2013 5:00 PM",
+      "Saturday": "10:00 AM \u2013 3:00 PM",
       "Sunday": "Closed"
     },
     "acceptingNewClients": false,
