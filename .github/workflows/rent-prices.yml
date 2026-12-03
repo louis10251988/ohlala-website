@@ -1,0 +1,32 @@
+# Status check name to require on main: rent-prices
+name: rent-prices
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  rent-prices:
+    name: rent-prices
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build when the site has a build step
+        run: |
+          if [ -f package.json ] && node -e 'const p=require("./package.json"); if (!p.scripts || !p.scripts.build) process.exit(1)'; then
+            if [ -f package-lock.json ]; then npm ci; else npm install; fi
+            npm run build
+          else
+            echo "No package.json build script. Cloudflare Pages publishes the repository root."
+          fi
+
+      - name: Fail if rent prices appear
+        run: node scripts/check-rent-prices.mjs dist build out .next

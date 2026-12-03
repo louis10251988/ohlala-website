@@ -1,0 +1,7 @@
+# Rent-price allowlist
+#
+# This file ships with no entries. Do not add one unless the owner accepts it.
+# A real entry is a repo-relative path, or path:line, then a reason comment.
+# An entry without a reason comment fails the check. Lines starting with # are comments.
+#
+#   path/to/file.html:12  # reason this match is not a rent price
