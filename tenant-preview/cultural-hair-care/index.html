@@ -273,7 +273,8 @@ h2 {
   scroll-margin-bottom: calc(108px + env(safe-area-inset-bottom));
   animation: rise 0.45s ease both;
 }
-.iggrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+.iggrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+.iggrid .frame img { width: 100%; aspect-ratio: 1; object-fit: cover; height: auto; }
 .iggrid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--soft); }
 
 .layout-studio .svc {
@@ -287,6 +288,26 @@ h2 {
 .svc .meta, .quiet { color: var(--muted); margin: 0.15rem 0; }
 .svc .book { margin-top: 0.35rem; }
 .next { min-height: 1.3em; margin: 0.3rem 0 0; color: var(--muted); font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-content: flex-start;
+  min-height: 6.9rem;
+  margin: 0.45rem 0 0;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
 .note { font-size: 0.9rem; }
 
 .where { margin: 1rem 0; }
@@ -407,10 +428,18 @@ details p { margin: 0 0 0.7rem; }
   padding: 0.2rem 0.4rem;
   border-radius: 4px;
 }
+.ex-sm {
+  left: 0.28rem;
+  bottom: 0.28rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.02em;
+  padding: 0.08rem 0.28rem;
+}
 .trust { font-weight: 600; }
-.svc { display: grid; grid-template-columns: 84px 1fr; column-gap: 0.7rem; }
-.svc-photo { grid-row: 1 / span 6; }
-.svc h3, .svc p, .svc .book { grid-column: 2; }
+.svc { display: grid; grid-template-columns: 112px 1fr; column-gap: 0.7rem; }
+.svc-photo .frame img { width: 112px; height: 112px; object-fit: cover; }
+.svc-photo { grid-row: 1 / span 8; }
+.svc h3, .svc p, .svc .book, .svc .slots { grid-column: 2; }
 .pair-row .frame img { border-radius: 12px; }
 </style>
 </head>
@@ -439,68 +468,68 @@ details p { margin: 0 0 0.7rem; }
   <h2>Before and after</h2>
   <p class="quiet">Example photos. Not this stylist's clients.</p>
   <div class="pair-row">
-    <figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/work-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/work-280.webp" srcset="assets/examples/cultural/work-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Curly hair from behind, shown as a before example." loading="lazy" decoding="async"></picture></span><figcaption>Before</figcaption></figure>
-    <figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/back-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/back-280.webp" srcset="assets/examples/cultural/back-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Finished curls from behind, shown as an after example." loading="lazy" decoding="async"></picture></span><figcaption>After</figcaption></figure>
+    <figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/work-280.avif 280w" sizes="46vw"><img src="assets/examples/cultural/work-280.webp" srcset="assets/examples/cultural/work-280.webp 280w" sizes="46vw" width="280" height="280" alt="Example photo. Curly hair from behind, shown as a before example." loading="lazy" decoding="async"></picture></span><figcaption>Before</figcaption></figure>
+    <figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/back-280.avif 280w" sizes="46vw"><img src="assets/examples/cultural/back-280.webp" srcset="assets/examples/cultural/back-280.webp 280w" sizes="46vw" width="280" height="280" alt="Example photo. Finished curls from behind, shown as an after example." loading="lazy" decoding="async"></picture></span><figcaption>After</figcaption></figure>
   </div>
 </section>
-<section><h2>More examples</h2><div class="iggrid"><figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/iron-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/iron-280.webp" srcset="assets/examples/cultural/iron-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Curls from behind during styling." loading="lazy" decoding="async"></picture></span><figcaption>Example photo</figcaption></figure><figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/back-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/back-280.webp" srcset="assets/examples/cultural/back-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Finished curls from behind." loading="lazy" decoding="async"></picture></span><figcaption>Example photo</figcaption></figure><figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/work-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/work-280.webp" srcset="assets/examples/cultural/work-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Curly hair from behind in progress." loading="lazy" decoding="async"></picture></span><figcaption>Example photo</figcaption></figure></div></section>
+<section><h2>More examples</h2><div class="iggrid"><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/iron-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/iron-280.webp" srcset="assets/examples/cultural/iron-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Curls from behind during styling." loading="lazy" decoding="async"></picture></span></figure><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/back-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/back-280.webp" srcset="assets/examples/cultural/back-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Finished curls from behind." loading="lazy" decoding="async"></picture></span></figure><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/work-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/work-280.webp" srcset="assets/examples/cultural/work-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Curly hair from behind in progress." loading="lazy" decoding="async"></picture></span></figure></div></section>
 <section>
   <h2>Services</h2>
   <p class="ask">What do you want?</p><nav class="picker" aria-label="Choose a service"><a href="#curly-haircut">Curls cut</a><a href="#curl-definition-treatment">Definition</a><a href="#curly-hair-wash-and-style">Wash and style</a><a href="#new-client-consult">Not sure</a></nav>
   <div class="menu"><article class="svc" id="curly-haircut">
-      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/iron-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/iron-280.webp" srcset="assets/examples/cultural/iron-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Curls from behind, being styled." loading="lazy" decoding="async"></picture></span></div>
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/iron-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/iron-280.webp" srcset="assets/examples/cultural/iron-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Curls from behind, being styled." loading="lazy" decoding="async"></picture></span></div>
       <h3>Curly Haircut</h3>
       <p class="meta">60 min</p>
       <p>A haircut for curly or textured hair.</p>
       
       
       <a class="btn btn-solid book" href="/book/cultural-hair-care?service=curly-haircut">Book</a>
-      <p class="next" data-next="curly-haircut"></p>
+      <div class="slots" data-next="curly-haircut"></div>
     </article><article class="svc" id="curly-haircut-and-styling">
-      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/back-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/back-280.webp" srcset="assets/examples/cultural/back-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Finished curls seen from behind." loading="lazy" decoding="async"></picture></span></div>
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/back-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/back-280.webp" srcset="assets/examples/cultural/back-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Finished curls seen from behind." loading="lazy" decoding="async"></picture></span></div>
       <h3>Curly Haircut &amp; Styling</h3>
       <p class="meta">90 min</p>
       <p>A curly haircut and styling.</p>
       
       
       <a class="btn btn-solid book" href="/book/cultural-hair-care?service=curly-haircut-and-styling">Book</a>
-      <p class="next" data-next="curly-haircut-and-styling"></p>
+      <div class="slots" data-next="curly-haircut-and-styling"></div>
     </article><article class="svc" id="curly-hair-wash-and-style">
-      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/work-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/work-280.webp" srcset="assets/examples/cultural/work-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Curly hair from behind during a wash and style." loading="lazy" decoding="async"></picture></span></div>
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/work-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/work-280.webp" srcset="assets/examples/cultural/work-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Curly hair from behind during a wash and style." loading="lazy" decoding="async"></picture></span></div>
       <h3>Curly Hair Wash &amp; Style</h3>
       <p class="meta">60 min</p>
       <p>A wash and style for curly hair.</p>
       
       
       <a class="btn btn-solid book" href="/book/cultural-hair-care?service=curly-hair-wash-and-style">Book</a>
-      <p class="next" data-next="curly-hair-wash-and-style"></p>
+      <div class="slots" data-next="curly-hair-wash-and-style"></div>
     </article><article class="svc" id="curl-definition-treatment">
-      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/iron-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/iron-280.webp" srcset="assets/examples/cultural/iron-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Curls being defined with an iron, seen from behind." loading="lazy" decoding="async"></picture></span></div>
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/iron-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/iron-280.webp" srcset="assets/examples/cultural/iron-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Curls being defined with an iron, seen from behind." loading="lazy" decoding="async"></picture></span></div>
       <h3>Curl Definition Treatment</h3>
       <p class="meta">45 min</p>
       <p>A treatment to define curls.</p>
       
       
       <a class="btn btn-solid book" href="/book/cultural-hair-care?service=curl-definition-treatment">Book</a>
-      <p class="next" data-next="curl-definition-treatment"></p>
+      <div class="slots" data-next="curl-definition-treatment"></div>
     </article><article class="svc" id="hair-hydration-treatment">
-      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/products-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/products-280.webp" srcset="assets/examples/cultural/products-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Hair products used in a hydration treatment." loading="lazy" decoding="async"></picture></span></div>
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/products-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/products-280.webp" srcset="assets/examples/cultural/products-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Hair products used in a hydration treatment." loading="lazy" decoding="async"></picture></span></div>
       <h3>Hair Hydration Treatment</h3>
       <p class="meta">45 min</p>
       <p>A hydration treatment for curly hair.</p>
       
       
       <a class="btn btn-solid book" href="/book/cultural-hair-care?service=hair-hydration-treatment">Book</a>
-      <p class="next" data-next="hair-hydration-treatment"></p>
+      <div class="slots" data-next="hair-hydration-treatment"></div>
     </article><article class="svc" id="new-client-consult">
-      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/back-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/back-280.webp" srcset="assets/examples/cultural/back-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Curls from behind, used as a consult example." loading="lazy" decoding="async"></picture></span></div>
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/back-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/back-280.webp" srcset="assets/examples/cultural/back-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Curls from behind, used as a consult example." loading="lazy" decoding="async"></picture></span></div>
       <h3>New client? Start with a consult</h3>
       <p class="meta">20 min</p>
-      <p>A short first conversation about your hair. Fer has not confirmed this visit yet.</p>
-      <p class="note">Not confirmed yet.</p>
-      <p class="note">Not confirmed yet. What to expect, how long to plan, and how to prepare are not written yet.</p>
+      <p>A short first conversation about your hair.</p>
+      
+      <p class="note draft" hidden>Not confirmed yet. Fer has not confirmed this visit yet. What to expect, how long to plan, and how to prepare are not written yet.</p>
       <a class="btn btn-solid book" href="/book/cultural-hair-care?service=new-client-consult">Book</a>
-      <p class="next" data-next="new-client-consult"></p>
+      <div class="slots" data-next="new-client-consult"></div>
     </article></div>
 </section>
 <section class="where">
@@ -509,7 +538,7 @@ details p { margin: 0 0 0.7rem; }
   
   <table class="hours" id="hours"><caption class="sr-only">Hours</caption><tbody><tr><th scope="row">Monday</th><td>9:00 AM–6:00 PM</td></tr><tr><th scope="row">Tuesday</th><td>9:00 AM–6:00 PM</td></tr><tr><th scope="row">Wednesday</th><td>9:00 AM–6:00 PM</td></tr><tr><th scope="row">Thursday</th><td>9:00 AM–6:00 PM</td></tr><tr><th scope="row">Friday</th><td>9:00 AM–6:00 PM</td></tr><tr><th scope="row">Saturday</th><td>9:00 AM–3:00 PM</td></tr><tr><th scope="row">Sunday</th><td>Closed</td></tr></tbody></table>
   <p id="directions"><a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&query=Oh+La+La+Salon+%26+Studios+4498+Ladson+Rd+Summerville+SC+29485">Directions</a></p>
-  <details><summary>Before you book</summary><p><strong>Where do I go?</strong> Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 12, Summerville SC.</p><p><strong>How do I book?</strong> Tap Book now, pick a service, and choose a time. You book Fer Cevallos directly.</p><p><strong>How long should I plan?</strong> Each service lists its time. A curly haircut is 60 minutes. A curly haircut and styling is 90 minutes.</p><p><strong>Do you speak Spanish?</strong> Yes. English and Spanish.</p></details>
+  <section><h2>Before you book</h2><p><strong>Where do I go?</strong> Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 12, Summerville SC.</p><p><strong>How do I book?</strong> Tap Book now, pick a service, and choose a time. You book Fer Cevallos directly.</p><p><strong>How long should I plan?</strong> Each service lists its time. A curly haircut is 60 minutes. A curly haircut and styling is 90 minutes.</p><p><strong>Do you speak Spanish?</strong> Yes. English and Spanish.</p></section>
 </section>
 <p class="sr-only" id="quick-facts">Fer Cevallos runs Cultural Hair Care. Fer Cevallos specializes in haircuts for curly hair of all textures. English and Spanish. Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 12, Summerville SC. Services: Curly Haircut (60 min), Curly Haircut &amp; Styling (90 min), Curly Hair Wash &amp; Style (60 min), Curl Definition Treatment (45 min), Hair Hydration Treatment (45 min). Hours: Monday 9:00 AM–6:00 PM, Tuesday 9:00 AM–6:00 PM, Wednesday 9:00 AM–6:00 PM, Thursday 9:00 AM–6:00 PM, Friday 9:00 AM–6:00 PM, Saturday 9:00 AM–3:00 PM, Sunday closed. Book at /book/cultural-hair-care. Phone (843) 934-5000. Clients come from Summerville, Ladson, North Charleston. The suite is in Summerville.</p>
 </div>
@@ -522,6 +551,9 @@ details p { margin: 0 0 0.7rem; }
 </nav>
 <script>
 (function(){
+  if (/[?&]draft=1(?:&|$)/.test(location.search)) {
+    document.querySelectorAll(".draft").forEach(function(node){ node.hidden = false; });
+  }
   var bar=document.querySelector(".topbar");
   var mark=document.querySelector(".scrollmark");
   if(bar && mark && "IntersectionObserver" in window){
@@ -555,7 +587,13 @@ details p { margin: 0 0 0.7rem; }
             target.textContent="Next open "+label;
             return;
           }
-          target.textContent=slots.map(function(slot){return slot.label;}).join(" · ");
+          target.textContent="";
+          slots.slice(0, 3).forEach(function(slot){
+            var chip=document.createElement("span");
+            chip.className="chip";
+            chip.textContent=slot.label;
+            target.appendChild(chip);
+          });
         });
         if(!hero) return;
         document.querySelectorAll("[data-hero-book]").forEach(function(book){

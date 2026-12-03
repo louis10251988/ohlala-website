@@ -236,8 +236,8 @@ function beforeAfter(site) {
 
 function gallery(site) {
   if (!site.gallery.length) return "";
-  const shots = site.gallery.map((photo) => `<figure class="shot">${frame(photo, "", false)}${photo.example ? "<figcaption>Example photo</figcaption>" : ""}</figure>`).join("");
-  return `<section><h2>More examples</h2><div class="iggrid">${shots}</div></section>`;
+  const shots = site.gallery.map((photo) => `<figure class="shot">${frame(photo, "", false, true)}</figure>`).join("");
+  return section("More examples", `<div class="iggrid">${shots}</div>`);
 }
 
 function work(site) {
@@ -284,23 +284,55 @@ function who(site) {
 function menu(site, withNext) {
   const rows = site.services.map((service) => {
     const price = site.showPrices && service.price != null ? ` · ${money(service.price)}` : "";
-    const next = withNext ? `<p class="next" data-next="${esc(service.slug)}"></p>` : "";
-    const visit = service.slug === "new-client-consult"
-      ? `<p class="note">${esc(site.firstVisitConfirmed ? site.firstVisit : `Not confirmed yet. ${site.firstVisit || "First visit note is not written yet."}`)}</p>`
+    const next = withNext ? `<div class="slots" data-next="${esc(service.slug)}"></div>` : "";
+    const includes = visitorText(service.includes);
+    const draft = draftCopy(site, service);
+    const visit = service.slug === "new-client-consult" && site.firstVisitConfirmed && site.firstVisit
+      ? `<p class="note">${esc(site.firstVisit)}</p>`
       : "";
-    const flag = service.placeholder ? `<p class="note">Not confirmed yet.</p>` : "";
     return `<article class="svc" id="${esc(service.slug)}">
-      ${service.image ? `<div class="svc-photo">${frame(service.image, "", false)}</div>` : ""}
+      ${service.image ? `<div class="svc-photo">${frame(service.image, "", false, true)}</div>` : ""}
       <h3>${esc(service.name)}</h3>
       <p class="meta">${esc(String(service.durationMin))} min${price}</p>
-      <p>${esc(service.includes)}</p>
-      ${flag}
+      ${includes ? `<p>${esc(includes)}</p>` : ""}
       ${visit}
+      ${draft ? `<p class="note draft" hidden>${esc(draft)}</p>` : ""}
       <a class="btn btn-solid book" href="${esc(bookLink(site, service))}">Book</a>
       ${next}
     </article>`;
   }).join("");
-  return `<div class="menu">${rows}</div>`;
+  return rows ? `<div class="menu">${rows}</div>` : "";
+}
+
+function visitorText(text) {
+  return String(text || "")
+    .split(/(?<=[.!?])\s+/)
+    .map((part) => part.trim())
+    .filter((part) => part && !unconfirmed(part))
+    .join(" ");
+}
+
+function unconfirmed(text) {
+  return /not confirmed|has not confirmed|not written yet/i.test(text);
+}
+
+function draftCopy(site, service) {
+  const parts = [];
+  if (service.placeholder) parts.push("Not confirmed yet.");
+  String(service.includes || "")
+    .split(/(?<=[.!?])\s+/)
+    .map((part) => part.trim())
+    .filter((part) => part && unconfirmed(part))
+    .forEach((part) => parts.push(part));
+  if (service.slug === "new-client-consult" && !site.firstVisitConfirmed) {
+    parts.push(site.firstVisit || "First visit note is not written yet.");
+  }
+  return parts.join(" ");
+}
+
+function section(heading, inner) {
+  if (!String(inner || "").trim()) return "";
+  return `<section>${heading ? `<h2>${esc(heading)}</h2>` : ""}${inner}</section>`;
 }
 
 function hoursTable(site) {
@@ -312,9 +344,11 @@ function hoursTable(site) {
 }
 
 function faqBlock(site) {
-  if (!site.faq.length) return "";
-  const items = site.faq.map((item) => `<p><strong>${esc(item.q)}</strong> ${esc(item.a)}</p>`).join("");
-  return `<details><summary>Before you book</summary>${items}</details>`;
+  const items = site.faq
+    .filter((item) => item && String(item.q || "").trim() && String(item.a || "").trim())
+    .map((item) => `<p><strong>${esc(item.q)}</strong> ${esc(item.a)}</p>`)
+    .join("");
+  return section("Before you book", items);
 }
 
 function icon(path) {
@@ -342,6 +376,9 @@ function slotsScript(site) {
   const api = JSON.stringify(site.apiOrigin);
   return `<script>
 (function(){
+  if (/[?&]draft=1(?:&|$)/.test(location.search)) {
+    document.querySelectorAll(".draft").forEach(function(node){ node.hidden = false; });
+  }
   var bar=document.querySelector(".topbar");
   var mark=document.querySelector(".scrollmark");
   if(bar && mark && "IntersectionObserver" in window){
@@ -375,7 +412,13 @@ function slotsScript(site) {
             target.textContent="Next open "+label;
             return;
           }
-          target.textContent=slots.map(function(slot){return slot.label;}).join(" · ");
+          target.textContent="";
+          slots.slice(0, 3).forEach(function(slot){
+            var chip=document.createElement("span");
+            chip.className="chip";
+            chip.textContent=slot.label;
+            target.appendChild(chip);
+          });
         });
         if(!hero) return;
         document.querySelectorAll("[data-hero-book]").forEach(function(book){
@@ -613,13 +656,13 @@ function srcsetAttr(photo, depth) {
   return items.map((item) => `${depth}assets/${item.src} ${item.w}w`).join(", ");
 }
 
-function frame(photo, depth, eager) {
+function frame(photo, depth, eager, compact) {
   if (!photo) return "";
-  const sizes = eager ? "(min-width: 800px) 420px, 92vw" : "160px";
+  const sizes = eager ? "(min-width: 800px) 420px, 92vw" : (compact ? "(min-width: 800px) 240px, 46vw" : "46vw");
   const avif = photo.sources.filter((item) => item.type === "image/avif");
   const webp = photo.sources.filter((item) => item.type !== "image/avif");
   const loading = eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"';
-  const label = photo.example ? `<span class="ex">Example photo</span>` : "";
+  const label = photo.example ? `<span class="ex${compact ? " ex-sm" : ""}">Example photo</span>` : "";
   const source = avif.length ? `<source type="image/avif" srcset="${esc(srcsetAttr({ sources: avif, src: photo.src, width: photo.width }, depth))}" sizes="${sizes}">` : "";
   return `<span class="frame">${label}<picture>${source}<img src="${depth}assets/${esc(photo.src)}" srcset="${esc(srcsetAttr({ sources: webp, src: photo.src, width: photo.width }, depth))}" sizes="${sizes}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}"${loading}></picture></span>`;
 }
