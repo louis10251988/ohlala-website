@@ -153,7 +153,6 @@ ${home ? homeBody(site) : serviceBody(site, service)}
 </div>
 </main>
 ${bookBar(site)}
-${socialStack(site)}
 ${slotsScript(site)}
 <script type="application/ld+json">
 ${JSON.stringify(home ? homeLd(site, canonical) : serviceLd(site, service, canonical)).replace(/</g, "\\u003c")}
@@ -179,8 +178,9 @@ function topBar(site, depth) {
 function homeBody(site) {
   const heroService = site.services.find((service) => service.slug === site.heroService) || site.services[0];
   return `${hero(site, heroService)}
-${workGallery(site)}
-<section id="services">
+${beforeAfter(site)}
+${gallery(site)}
+<section>
   <h2>Services</h2>
   ${picker(site)}
   ${menu(site, true)}
@@ -188,11 +188,9 @@ ${workGallery(site)}
 <section class="where">
   <h2>Where</h2>
   <p>${esc(locationLine(site.suite))}.</p>
-  ${site.privateSuite ? "<p>Private suite at Oh La La Salon &amp; Studios.</p>" : ""}
-  ${site.licensed ? "<p>Licensed pro.</p>" : ""}
   ${site.parking ? `<p>${esc(site.parking)}</p>` : ""}
   ${hoursTable(site)}
-  <p id="directions"><a href="${DIRECTIONS}">Directions</a></p>
+  <p id="directions"><a class="btn btn-solid" href="${DIRECTIONS}">Directions</a></p>
   ${faqBlock(site)}
 </section>
 <p class="sr-only" id="quick-facts">${esc(quickFacts(site))}</p>`;
@@ -201,32 +199,45 @@ ${workGallery(site)}
 function serviceBody(site, service) {
   return `<header>
   <h1>${esc(service.name)}</h1>
-  <p>${esc(visitorText(service.includes))}</p>
+  <p>${esc(service.includes)}</p>
   <p>${esc(String(service.durationMin))} minutes. ${esc(locationLine(site.suite))}.</p>
-  ${service.placeholder ? `<p class="note draft" hidden>Not confirmed yet.</p>` : ""}
+  ${service.placeholder ? `<p class="note">Placeholder. ${esc(site.proName)} has not confirmed this visit yet.</p>` : ""}
   <p><a class="btn btn-solid" href="${esc(bookLink(site, service))}">Book</a></p>
 </header>`;
 }
 
 function hero(site, service) {
+  const trust = [
+    site.privateSuite ? "Private suite at Oh La La Salon & Studios." : "",
+    site.licensed ? "Licensed pro." : "",
+  ].filter(Boolean).join(" ");
   return `<section class="hero">
   ${frame(site.hero, "", true)}
-  <div class="hero-copy">
-    <h1>${esc(site.proName)}</h1>
-    <p>${esc(site.line || site.bio)}</p>
-    <p><a class="btn btn-solid" data-hero-book href="${esc(bookLink(site, service))}">Book now</a></p>
+  <h1>${esc(site.proName)}</h1>
+  <p>${esc(site.line || site.bio)}</p>
+  ${trust ? `<p class="trust">${esc(trust)}</p>` : ""}
+  <p class="next" data-next="${esc(service.slug)}" data-hero> </p>
+  <p><a class="btn btn-solid" data-hero-book href="${esc(bookLink(site, service))}">Book now</a></p>
+</section>`;
+}
+
+function beforeAfter(site) {
+  const pair = site.beforeAfter;
+  if (!pair.before || !pair.after) return "";
+  return `<section>
+  <h2>Before and after</h2>
+  <p class="quiet">Example photos. Not this stylist's clients.</p>
+  <div class="pair-row">
+    <figure class="shot">${frame(pair.before, "", false)}<figcaption>Before</figcaption></figure>
+    <figure class="shot">${frame(pair.after, "", false)}<figcaption>After</figcaption></figure>
   </div>
 </section>`;
 }
 
-function workGallery(site) {
-  const pair = site.beforeAfter;
-  if (!pair.before || !pair.after) return "";
-  return section("Before and after", `<p class="quiet">Example photos. Not this stylist's clients.</p>
-  <div class="pair-row pair-compact">
-    <figure class="shot">${frame(pair.before, "", false, true)}<figcaption>Before</figcaption></figure>
-    <figure class="shot">${frame(pair.after, "", false, true)}<figcaption>After</figcaption></figure>
-  </div>`);
+function gallery(site) {
+  if (!site.gallery.length) return "";
+  const shots = site.gallery.map((photo) => `<figure class="shot">${frame(photo, "", false, true)}</figure>`).join("");
+  return section("More examples", `<div class="iggrid">${shots}</div>`);
 }
 
 function work(site) {
@@ -274,13 +285,16 @@ function menu(site, withNext) {
   const rows = site.services.map((service) => {
     const price = site.showPrices && service.price != null ? ` · ${money(service.price)}` : "";
     const next = withNext ? `<div class="slots" data-next="${esc(service.slug)}"></div>` : "";
+    const includes = visitorText(service.includes);
     const draft = draftCopy(site, service);
     const visit = service.slug === "new-client-consult" && site.firstVisitConfirmed && site.firstVisit
       ? `<p class="note">${esc(site.firstVisit)}</p>`
       : "";
     return `<article class="svc" id="${esc(service.slug)}">
+      ${service.image ? `<div class="svc-photo">${frame(service.image, "", false, true)}</div>` : ""}
       <h3>${esc(service.name)}</h3>
       <p class="meta">${esc(String(service.durationMin))} min${price}</p>
+      ${includes ? `<p>${esc(includes)}</p>` : ""}
       ${visit}
       ${draft ? `<p class="note draft" hidden>${esc(draft)}</p>` : ""}
       <a class="btn btn-solid book" href="${esc(bookLink(site, service))}">Book</a>
@@ -351,24 +365,6 @@ function bookBar(site) {
   ${ig}
   <a class="btn btn-solid" href="${esc(site.bookBase)}">Book now</a>
 </nav>`;
-}
-
-function socialStack(site) {
-  const items = [
-    ["instagram", "Instagram", '<path fill="currentColor" d="M8 3.5h8A4.5 4.5 0 0 1 20.5 8v8a4.5 4.5 0 0 1-4.5 4.5H8A4.5 4.5 0 0 1 3.5 16V8A4.5 4.5 0 0 1 8 3.5zm8 1.8H8A2.7 2.7 0 0 0 5.3 8v8A2.7 2.7 0 0 0 8 18.7h8A2.7 2.7 0 0 0 18.7 16V8A2.7 2.7 0 0 0 16 5.3zM12 8.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 1.7a2.1 2.1 0 1 0 2.1 2.1A2.1 2.1 0 0 0 12 9.9zm4.4-2.6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/>'],
-    ["facebook", "Facebook", '<path fill="currentColor" d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/>'],
-    ["tiktok", "TikTok", '<path fill="currentColor" d="M14 3h2.2a5.2 5.2 0 0 0 3.8 3.6v2.3a7.4 7.4 0 0 1-3.8-1.1v6.6a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v2.5a3.1 3.1 0 1 0 2.2 3V3z"/>'],
-    ["youtube", "YouTube", '<path fill="currentColor" d="M22 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C18.2 5.4 12 5.4 12 5.4s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 9 2 12.2 2 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM9.8 15.5v-6.6l6 3.3-6 3.3z"/>'],
-    ["google", "Google", '<path fill="currentColor" d="M12 5.2a6.8 6.8 0 1 0 4.7 11.8l-1.9-1.9a4 4 0 1 1 1.1-3.9H12V8.8h7.6A8.2 8.2 0 0 1 12 20.2 8.2 8.2 0 1 1 12 5.2z"/>'],
-    ["pinterest", "Pinterest", '<path fill="currentColor" d="M12 3.2A8.8 8.8 0 0 0 8.1 19c.1-.7.4-1.8.7-2.6l2.2-8.4s-.5-1.1-.5-2.6c0-2.4 1.4-4.2 3.1-4.2 1.5 0 2.2 1.1 2.2 2.4 0 1.5-1 3.7-1.5 5.7-.4 1.7.9 3.1 2.6 3.1 3.1 0 5.2-4 5.2-8.7 0-3.6-2.4-6.3-6.8-6.3-5 0-8 3.7-8 7.8 0 1.4.4 2.4 1.1 3.2.3.3.3.4.2.8l-.4 1.5c-.1.3-.3.4-.6.3-1.8-.7-2.6-2.7-2.6-4.9 0-3.6 3-8 8.5-8 4.5 0 7.5 3.3 7.5 6.8 0 4.7-2.6 8.2-6.4 8.2-1.3 0-2.5-.7-2.9-1.5l-.8 3.1c-.3 1.1-1 2.4-1.5 3.2A8.8 8.8 0 1 0 12 3.2z"/>'],
-  ];
-  const links = items.map(([key, label, path]) => {
-    const href = safeHttp(site.socials && site.socials[key]);
-    if (!href) return "";
-    return `<a class="soc" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(label)}">${icon(path)}</a>`;
-  }).filter(Boolean);
-  if (!links.length) return "";
-  return `<nav class="socials" aria-label="Social">${links.join("")}</nav>`;
 }
 
 function bookLink(site, service) {
@@ -485,7 +481,7 @@ function serviceLd(site, service, canonical) {
 }
 
 function businessNode(site) {
-  const sameAs = ["instagram", "facebook", "tiktok", "youtube", "google", "pinterest"].map((key) => safeHttp(site.socials[key])).filter(Boolean);
+  const sameAs = ["instagram", "tiktok", "facebook"].map((key) => site.socials[key]).filter(Boolean);
   const hours = site.hours.filter((row) => row.opens && row.closes).map((row) => ({
     "@type": "OpeningHoursSpecification",
     dayOfWeek: row.day,
