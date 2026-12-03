@@ -6,6 +6,9 @@
 //   - /week, /wk, "per week", "a week", or "weekly" on the same line as a number
 //   - 200, 300, 310, 400, 420, or 500 on the same line as a dollar sign or one of those week phrases
 //
+// Hours of operation are not prices. A number in "N days a week", "N hours a day",
+// or "N hours, N days a week" does not count when that phrase has no dollar sign.
+//
 // "Same line" and within NEAR characters. A dollar sign that starts a ${ template is not a price.
 // Week phrases match inside WEEKLY_RENT (the underscore does not hide the word).
 //
@@ -43,6 +46,14 @@ const WEEK_RE = new RegExp(
   "gi",
 );
 const NUMBER_RE = /\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g;
+const HOURS_RE = new RegExp(
+  [
+    "\\b\\d+\\s+hours?\\s*,\\s*\\d+\\s+days?\\s+a\\s+weeks?\\b",
+    "\\b\\d+\\s+days?\\s+a\\s+weeks?\\b",
+    "\\b\\d+\\s+hours?\\s+a\\s+days?\\b",
+  ].join("|"),
+  "gi",
+);
 const WATCH = new Set(["200", "300", "310", "400", "420", "500"]);
 
 export function loadAllowlist(filePath) {
@@ -106,7 +117,28 @@ function weekPhrases(line) {
   return found;
 }
 
-function countsForPhrase(phrase, number) {
+function hoursSpans(line) {
+  const found = [];
+  for (const match of line.matchAll(HOURS_RE)) {
+    if (match[0].includes("$")) continue;
+    const start = match.index;
+    const end = start + match[0].length;
+    if (found.some((span) => start < span.end && end > span.start)) continue;
+    found.push({ start, end });
+  }
+  return found;
+}
+
+function isHoursNumber(number, hours) {
+  return hours.some((span) => number.start >= span.start && number.end <= span.end);
+}
+
+function isHoursPhrase(phrase, hours) {
+  return hours.some((span) => phrase.start >= span.start && phrase.end <= span.end);
+}
+
+function countsForPhrase(phrase, number, hours) {
+  if (isHoursNumber(number, hours)) return false;
   if (/^weekly$/i.test(phrase.text)) {
     const digits = number.text.replace(/[^\d]/g, "");
     if (digits.length < 2) return false;
@@ -147,10 +179,12 @@ export function findRentPrices(text) {
     const spans = [];
     const numbers = numbersIn(line);
     const phrases = weekPhrases(line);
+    const hours = hoursSpans(line);
+    const pricePhrases = phrases.filter((phrase) => !isHoursPhrase(phrase, hours));
 
     for (const match of line.matchAll(DOLLAR_RE)) {
       const span = { start: match.index, end: match.index + match[0].length };
-      const phrase = phrases.find((item) => gap(span, item) <= 8);
+      const phrase = pricePhrases.find((item) => gap(span, item) <= 8);
       if (phrase) {
         span.start = Math.min(span.start, phrase.start);
         span.end = Math.max(span.end, phrase.end);
@@ -158,8 +192,8 @@ export function findRentPrices(text) {
       spans.push(span);
     }
 
-    for (const phrase of phrases) {
-      const near = numbers.filter((item) => gap(phrase, item) <= NEAR && countsForPhrase(phrase, item));
+    for (const phrase of pricePhrases) {
+      const near = numbers.filter((item) => gap(phrase, item) <= NEAR && countsForPhrase(phrase, item, hours));
       if (!near.length) continue;
       const span = tightSpan(phrase, near);
       const coversNumber = near.some((item) => item.start < span.end && item.end > span.start);
@@ -171,7 +205,7 @@ export function findRentPrices(text) {
       const bare = number.text.replace(/,/g, "").replace(/\.\d+$/, "");
       if (!WATCH.has(bare)) continue;
       const dollars = currencyDollars(line).map((start) => ({ start, end: start + 1 }));
-      const triggers = [...dollars, ...phrases].filter((item) => gap(number, item) <= NEAR);
+      const triggers = [...dollars, ...pricePhrases].filter((item) => gap(number, item) <= NEAR);
       if (!triggers.length) continue;
       spans.push(tightSpan(number, triggers));
     }
