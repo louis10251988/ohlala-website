@@ -96,7 +96,7 @@ for (const pro of pros) {
   const photo = pro.photo
     ? `<img src="${esc(pro.photo)}" alt="Portrait of ${esc(pro.name)}" width="480" height="640">`
     : `<div class="mono" aria-hidden="true">${esc(initials(pro.name))}</div>`;
-  const services = serviceItems(pro.services).map((service) => `<li><span>${esc(service.name)}</span><span>${[service.duration, service.price].filter(Boolean).map(esc).join(" · ")}</span></li>`).join("");
+  const services = serviceItems(pro.services).map((service) => `<li><span>${esc(service.name)}</span><span>${esc(service.duration || "")}</span></li>`).join("");
   const photos = (pro.photos || []).slice(0, 9).map((src, i) => `<button type="button" class="shot" data-full="${esc(src)}"><img src="${esc(src)}" alt="Sample portfolio image ${i + 1} for ${esc(pro.name)}" width="400" height="400" loading="lazy"><span class="sample-quiet">Sample</span></button>`).join("");
   const hours = DAYS.map((day) => `<tr data-day="${day}"><th scope="row">${day}</th><td>${esc(pro.hours[day] || "Closed")}</td></tr>`).join("");
   const primaryCat = categoryLabel((pro.categories || [])[0]);

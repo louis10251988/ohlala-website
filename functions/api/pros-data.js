@@ -67,15 +67,63 @@ export function profileSlug(name, suite, used) {
   return slug;
 }
 
+const MONEY = /(?:\bfrom\s*)?\$\s?\d[\d,]*(?:\.\d{2})?/gi;
+
+/** Prices stay in Notion. The public site never prints them. */
+export function stripMoney(value) {
+  return String(value || "")
+    .replace(MONEY, " ")
+    .replace(/\s*[·|]\s*$/g, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/^[\s·|]+|[\s·|]+$/g, "")
+    .trim();
+}
+
+function splitServiceChunks(value) {
+  const chunks = [];
+  for (const line of String(value || "").split(/\n+/)) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    let pieces = trimmed.split(/(?<=\$\s?\d[\d,]*(?:\.\d{2})?)\s+(?=[A-Z])/);
+    if (pieces.length === 1) {
+      const durations = trimmed.match(/\d+(?:\.\d+)?(?:\s*[–-]\s*\d+(?:\.\d+)?)?\s*(?:min|mins|minutes|hr|hrs|hour|hours)/gi) || [];
+      if (durations.length > 1) {
+        pieces = trimmed.split(/(?<=(?:min|mins|minutes|hr|hrs|hour|hours))\s+(?=[A-Z])/);
+      }
+    }
+    chunks.push(...pieces);
+  }
+  return chunks.map((part) => part.trim()).filter(Boolean);
+}
+
+function parseChunk(chunk) {
+  const dotted = chunk.split("·").map((part) => stripMoney(part)).filter(Boolean);
+  if (chunk.includes("·") && dotted.length) {
+    const item = { name: dotted[0] };
+    if (dotted[1]) item.duration = dotted[1];
+    return item.name ? item : null;
+  }
+  const clean = stripMoney(chunk);
+  const timed = clean.match(/^(.*?)(?:\s+(\d+(?:\.\d+)?(?:\s*[–-]\s*\d+(?:\.\d+)?)?\s*(?:min|mins|minutes|hr|hrs|hour|hours)))\s*$/i);
+  if (timed && timed[1].trim()) return { name: timed[1].trim(), duration: timed[2].trim() };
+  const bare = clean.match(/^(.*\D)\s+(\d{2,3})\s*$/);
+  if (bare && bare[1].trim().length > 2) return { name: bare[1].trim(), duration: bare[2] + " min" };
+  return clean ? { name: clean } : null;
+}
+
 export function parseServices(value) {
-  return String(value || "").split("\n").map((line) => {
-    const parts = line.split("·").map((part) => part.trim());
-    if (!parts[0]) return null;
-    const item = { name: parts[0] };
-    if (parts[1]) item.duration = parts[1];
-    if (parts[2]) item.price = parts[2];
-    return item;
-  }).filter(Boolean);
+  return splitServiceChunks(value).map(parseChunk).filter(Boolean);
+}
+
+const DAY_SPLIT = /(?=(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s*:)/i;
+
+export function normalizeHours(lines) {
+  const out = [];
+  for (const line of lines || []) {
+    const bits = String(line).split(DAY_SPLIT).map((part) => part.replace(/[.\s]+$/g, "").trim()).filter(Boolean);
+    out.push(...bits);
+  }
+  return out;
 }
 
 export function parseLines(value) {
@@ -108,8 +156,8 @@ function mapPage(page, used) {
     photos,
     categories: labelCategories(textOf(props.Categories) || []),
     services: parseServices(textOf(props.Services)),
-    bio: textOf(props.Bio).trim(),
-    hours: parseLines(textOf(props.Hours)),
+    bio: stripMoney(textOf(props.Bio)),
+    hours: normalizeHours(parseLines(textOf(props.Hours))),
     languages: textOf(props.Languages) || [],
     payments: textOf(props.Payments) || [],
     acceptingNewClients: !!textOf(props["Accepting New Clients"]),
@@ -138,6 +186,12 @@ export function toCard(profile) {
   delete card.hours;
   delete card.photos;
   delete card.studio;
+  card.services = (card.services || []).map((item) => {
+    const name = stripMoney(item && item.name);
+    const duration = stripMoney(item && item.duration);
+    if (!name) return null;
+    return duration ? { name, duration } : { name };
+  }).filter(Boolean);
   return card;
 }
 
@@ -255,9 +309,9 @@ export function previewSamples() {
     photos: ["/images/real/suite-1.webp", "/images/real/studio-photoshoot-1.webp"],
     categories: ["Hair stylist"],
     services: [
-      { name: "Lived-in color", duration: "2.5 hr", price: "from $180" },
-      { name: "Haircut", duration: "45 min", price: "from $55" },
-      { name: "Gloss", duration: "45 min", price: "from $65" },
+      { name: "Lived-in color", duration: "2.5 hr" },
+      { name: "Haircut", duration: "45 min" },
+      { name: "Gloss", duration: "45 min" },
     ],
     bio: "Camille works one-on-one in a private suite at Oh La La Summerville. She focuses on soft color, healthy hair, and cuts that are easy to live with between visits.",
     hours: [
@@ -279,7 +333,7 @@ export function previewSamples() {
     photo: "/images/real/tenant-station-1.webp",
     photos: ["/images/real/suite-1-desk.webp"],
     categories: ["Hair stylist"],
-    services: [{ name: "Blowout", duration: "45 min", price: "from $45" }],
+    services: [{ name: "Blowout", duration: "45 min" }],
     bio: "Avery styles hair in a private suite down the hall, with time set aside for each client.",
     hours: ["Monday: 11:00 AM – 7:00 PM", "Tuesday: 11:00 AM – 7:00 PM", "Sunday: Closed"],
     slug: "avery-lane-suite-8",
