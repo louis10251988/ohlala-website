@@ -13,6 +13,7 @@ import {
 import { buildIcs } from "../../../booking/lib/ics.js";
 import { safeEqual } from "../../../booking/lib/text.js";
 import { loadRecord, saveRecord, storeKind } from "./persist.js";
+import { nextOpenings } from "../../../booking/lib/next.js";
 
 const PUBLIC_OPS = new Set([
   "book", "cancel", "reschedule", "addReview", "joinWaitlist", "votePoll",
@@ -54,6 +55,9 @@ export async function onRequest(context) {
     }
     if (request.method === "GET" && rest[0] === "t" && rest[2] === "public") {
       return publicView(env, rest[1], url.searchParams.get("service") || "");
+    }
+    if (request.method === "GET" && rest[0] === "t" && rest[2] === "next") {
+      return nextView(env, rest[1], url.searchParams.get("service") || "");
     }
     if (request.method === "GET" && rest[0] === "t" && rest[2] === "state") {
       return ownerState(env, request, rest[1]);
@@ -122,6 +126,12 @@ async function publicView(env, slug, serviceSlug) {
   const { state } = await baseState(env, slug, null);
   if (!state) return json({ ok: false, message: "That studio page was not found." }, 404);
   return json({ ok: true, public: toPublic(state, { serviceSlug }), persisted: !!storeKind(env) });
+}
+
+async function nextView(env, slug, serviceId) {
+  const { state } = await baseState(env, slug, null);
+  if (!state) return json({ ok: false, message: "That studio page was not found." }, 404);
+  return json({ ok: true, slots: nextOpenings(state, serviceId, Date.now(), 3) });
 }
 
 async function ownerState(env, request, slug) {
