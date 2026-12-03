@@ -106,7 +106,7 @@ function bookingHref(pro) {
 }
 
 const ACTION_ICONS = {
-  Call: '<svg class="tenant-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h2.8l1.2 3.2-2 1.2a12 12 0 0 0 5.1 5.1l1.2-2 3.2 1.2V15a2 2 0 0 1-2.2 2A14.5 14.5 0 0 1 5 6.7 2 2 0 0 1 7 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  Call: '<svg class="tenant-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h2.2a1 1 0 0 1 1 .85l.4 2.4a1 1 0 0 1-.5 1L8.6 8.7a12.5 12.5 0 0 0 6.7 6.7l1-1.5a1 1 0 0 1 1-.5l2.4.4a1 1 0 0 1 .85 1V17.5A1.5 1.5 0 0 1 19.5 19 15.5 15.5 0 0 1 5 4.5 1.5 1.5 0 0 1 6.5 3.5H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
   Text: '<svg class="tenant-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H9.5L5.5 19v-3.5H5a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
   Instagram: '<svg class="tenant-action-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="7.5" r="1" fill="currentColor"/></svg>',
   TikTok: '<svg class="tenant-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.2 3.5c.4 2.2 1.7 3.7 3.8 4v2.2c-1.4 0-2.6-.4-3.8-1.2v6.2a4.8 4.8 0 1 1-4.8-4.8c.3 0 .5 0 .8.1v2.3a2.5 2.5 0 1 0 1.8 2.4V3.5h2.2z"/></svg>',

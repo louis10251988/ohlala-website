@@ -556,13 +556,8 @@ a.pill-cta,a.pill-cta:link,a.pill-cta:visited,a.pill-cta:hover{text-decoration:n
 .tenant-actions .tenant-action:not(.btn-primary){width:44px;height:44px;padding:0;border-radius:12px}
 .tenant-actions .tenant-share-btn{min-height:44px}
 .tenant-actions .tenant-action:not(.btn-primary) .tenant-action-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
-@media(min-width:760px){
+@media(min-width:700px){
   .tenant-actions{overflow:visible}
-  .tenant-actions .tenant-action{font-size:14px}
-  .tenant-actions .tenant-action:not(.btn-primary){width:auto;height:auto;padding:0 12px;border-radius:10px}
-  .tenant-actions .tenant-action:not(.btn-primary) .tenant-action-label{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto}
-  .tenant-actions .tenant-action-icon{display:none}
-  .tenant-actions .btn-primary{min-width:0;padding:0 16px}
 }
 .tenant-body{padding-bottom:28px}
 .tenant-block{margin-top:28px}
