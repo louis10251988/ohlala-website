@@ -28,11 +28,15 @@ export function buildSite(config, mode) {
     "robots.txt": robots(site),
     "sitemap.xml": sitemap(site),
     "llms.txt": llms(site),
-    "index.html": page(site, ""),
+    "index.html": page(site, { kind: "home" }),
   };
+  for (const kind of ["gallery", "services", "faq", "location"]) {
+    if (!sectionReady(site, kind)) continue;
+    files[`${kind}/index.html`] = page(site, { kind });
+  }
   for (const service of site.services) {
     if (service.placeholder) continue;
-    files[`services/${service.slug}/index.html`] = page(site, service);
+    files[`services/${service.slug}/index.html`] = page(site, { kind: "service", service });
   }
   const copies = {};
   if (site.icon) copies["assets/apple-touch-icon.png"] = site.icon;
@@ -109,17 +113,38 @@ function normalize(config, mode) {
   };
 }
 
-function page(site, service) {
-  const home = !service;
-  const depth = home ? "" : "../../";
-  const path = home ? "" : `services/${service.slug}/`;
-  const title = home
+function sectionReady(site, kind) {
+  if (kind === "gallery") return hasGallery(site);
+  if (kind === "services") return site.services.length > 0;
+  if (kind === "faq") return realFaq(site).length > 0;
+  if (kind === "location") return true;
+  if (kind === "about") return Boolean(about(site));
+  return false;
+}
+
+function hasGallery(site) {
+  const pair = site.beforeAfter || {};
+  return Boolean((pair.before && pair.after) || (site.gallery && site.gallery.length));
+}
+
+function page(site, view) {
+  const kind = view.kind;
+  const service = view.service;
+  const depth = kind === "home" ? "" : kind === "service" ? "../../" : "../";
+  const path = kind === "home" ? "" : kind === "service" ? `services/${service.slug}/` : `${kind}/`;
+  const title = kind === "home"
     ? `${site.proName} | ${site.businessName} | ${CITY}, ${REGION}`
-    : `${service.name} | ${site.businessName} | ${CITY}, ${REGION}`;
-  const description = home
-    ? `${site.line} ${locationLine(site.suite)}.`
-    : `${service.name} with ${site.proName} takes ${service.durationMin} minutes. ${service.includes} ${locationLine(site.suite)}.`;
+    : kind === "service"
+      ? `${service.name} | ${site.businessName} | ${CITY}, ${REGION}`
+      : `${labelFor(kind)} | ${site.businessName} | ${CITY}, ${REGION}`;
+  const description = metaDescription(site, kind, service);
   const canonical = site.origin + "/" + path;
+  const body = kind === "home"
+    ? homeBody(site)
+    : kind === "service"
+      ? serviceBody(site, service)
+      : sectionBody(site, kind, depth);
+  const ld = kind === "service" ? serviceLd(site, service, canonical) : pageLd(site, kind, canonical, title);
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -134,7 +159,7 @@ ${site.noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta nam
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.businessName)}">
-${home && site.hero ? `<link rel="preload" as="image" href="${depth}assets/${esc(site.hero.src.replace(/\.webp$/, ".avif"))}" type="image/avif" fetchpriority="high">\n` : ""}<meta name="twitter:card" content="summary">
+${kind === "home" && site.hero ? `<link rel="preload" as="image" href="${depth}assets/${esc(site.hero.src.replace(/\.webp$/, ".avif"))}" type="image/avif" fetchpriority="high">\n` : ""}<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="theme-color" content="${esc(site.colors.accent)}">
@@ -142,63 +167,98 @@ ${home && site.hero ? `<link rel="preload" as="image" href="${depth}assets/${esc
 <link rel="apple-touch-icon" href="${depth}assets/apple-touch-icon.png">
 <link rel="manifest" href="${depth}manifest.webmanifest">
 <style>${cssFor(site).replace(/<\/style/gi, "<\\/style")}</style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="layout-${site.layout}" data-book="${esc(site.bookingSlug)}">
 ${site.demo ? `<p class="demo-flag">Demo site. ${esc(site.businessName)} is made up.</p>` : ""}
 <a class="skip" href="#main">Skip to content</a>
-${topBar(site, depth)}
+${topBar(site, depth, kind)}
 <main id="main">
 <div class="wrap">
-${home ? homeBody(site) : serviceBody(site, service)}
+${body}
+<p class="sr-only">${esc(locationLine(site.suite))}.</p>
 </div>
 </main>
 ${bookBar(site)}
 ${slotsScript(site)}
 <script type="application/ld+json">
-${JSON.stringify(home ? homeLd(site, canonical) : serviceLd(site, service, canonical)).replace(/</g, "\\u003c")}
+${JSON.stringify(ld).replace(/</g, "\\u003c")}
 </script>
 </body>
 </html>
 `;
 }
 
-function topBar(site, depth) {
+function labelFor(kind) {
+  return { gallery: "Gallery", services: "Services", faq: "FAQ", location: "Location", about: "About" }[kind] || kind;
+}
+
+function metaDescription(site, kind, service) {
+  const where = locationLine(site.suite);
+  if (kind === "home") return `${site.line} ${where}.`;
+  if (kind === "service") return `${service.name} with ${site.proName} takes ${service.durationMin} minutes. ${service.includes} ${where}.`;
+  if (kind === "gallery") return `Photos for ${site.businessName}. ${where}.`;
+  if (kind === "services") return `Services with ${site.proName} at ${site.businessName}. ${where}.`;
+  if (kind === "faq") return `Questions before you book with ${site.proName}. ${where}.`;
+  return `${where}.`;
+}
+
+function menuItems(site) {
+  return ["about", "gallery", "services", "faq", "location"]
+    .filter((id) => sectionReady(site, id))
+    .map((id) => ({ id, label: labelFor(id) }));
+}
+
+function menuHref(depth, item) {
+  if (item.id === "about") return `${depth || "./"}#about`;
+  return `${depth}${item.id}/`;
+}
+
+function menuMark(kind) {
+  if (kind === "home") return "about";
+  if (kind === "service") return "services";
+  return kind;
+}
+
+function menuControl(className) {
+  return `<span class="${className}"><span class="burger" aria-hidden="true"></span>Menu</span>`;
+}
+
+function topBar(site, depth, kind) {
   const service = site.services.find((item) => item.slug === site.heroService) || site.services[0];
   const mark = site.logo && site.logo.type === "mark" ? `<span class="topbar-mark">${flower(site.colors)}</span>` : "";
+  const current = menuMark(kind);
+  const links = menuItems(site).map((item) => {
+    const here = item.id === current ? ` aria-current="page"` : "";
+    return `<a href="${esc(menuHref(depth, item))}"${here}>${esc(item.label)}</a>`;
+  }).join("");
   return `<header class="topbar">
   <div class="topbar-inner">
     <a class="topbar-brand" href="${depth || "./"}">${mark}<span class="topbar-name">${esc(site.businessName)}</span></a>
-    <a class="topbar-book btn btn-solid bar-book" data-hero-book data-next="${esc(service.slug)}" href="${esc(bookLink(site, service))}"><span data-bar-short>Book</span><span class="hero-book-hold" aria-hidden="true">Book 00:00 AM</span></a>
+    <div class="sitemenu">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu">${menuControl("menu-face")}</button>
+      <details class="menu-fallback">
+        <summary class="menu-summary">${menuControl("menu-face")}</summary>
+        <nav id="site-menu" class="menu-panel" aria-label="Pages">${links}</nav>
+      </details>
+    </div>
+    <a class="topbar-book btn btn-solid" href="${esc(bookLink(site, service))}">Book Now</a>
   </div>
 </header>
 <div class="scrollmark" aria-hidden="true"></div>`;
 }
 
 function homeBody(site) {
-  const aboutHtml = about(site);
-  const galleryHtml = gallery(site);
-  const serviceRows = menu(site, true);
-  const servicesHtml = serviceRows
-    ? `<section id="services"><h2>Services</h2>${picker(site)}${serviceRows}</section>`
-    : "";
-  const faqHtml = faqBlock(site);
-  const locationHtml = location(site);
-  const nav = jumpNav([
-    { id: "about", label: "About", html: aboutHtml },
-    { id: "gallery", label: "Gallery", html: galleryHtml },
-    { id: "services", label: "Services", html: servicesHtml },
-    { id: "faq", label: "FAQ", html: faqHtml },
-    { id: "location", label: "Location", html: locationHtml },
-  ]);
   return `${hero(site)}
-${nav}
-${beforeAfter(site)}
-${aboutHtml}
-${galleryHtml}
-${servicesHtml}
-${faqHtml}
-${locationHtml}
+${about(site)}
 <p class="sr-only" id="quick-facts">${esc(quickFacts(site))}</p>`;
+}
+
+function sectionBody(site, kind, depth) {
+  if (kind === "gallery") return galleryBody(site, depth);
+  if (kind === "services") return servicesBody(site, depth);
+  if (kind === "faq") return faqBlock(site);
+  return location(site);
 }
 
 function serviceBody(site, service) {
@@ -225,12 +285,6 @@ function hero(site) {
 </section>`;
 }
 
-function jumpNav(items) {
-  const links = items.filter((item) => item.html).map((item) => `<a href="#${item.id}">${esc(item.label)}</a>`).join("");
-  if (!links) return "";
-  return `<nav class="jumps" aria-label="On this page">${links}</nav>`;
-}
-
 function about(site) {
   const bio = visitorText(site.bio) || visitorText(site.line);
   if (!bio) return "";
@@ -241,27 +295,36 @@ function about(site) {
   return `<section id="about"><h2>About</h2>${parts.join("")}</section>`;
 }
 
-function beforeAfter(site) {
+function galleryBody(site, depth) {
+  const slides = beforeAfter(site, depth);
+  const shots = site.gallery.length
+    ? `<div class="iggrid">${site.gallery.map((photo) => `<figure class="shot">${frame(photo, depth, false, true)}</figure>`).join("")}</div>`
+    : "";
+  if (!slides && !shots) return "";
+  return `<section id="gallery"><h1>Gallery</h1>${slides}${shots}</section>`;
+}
+
+function servicesBody(site, depth) {
+  const rows = menu(site, true, depth);
+  if (!rows) return "";
+  return `<section id="services"><h1>Services</h1>${picker(site)}${rows}</section>`;
+}
+
+function beforeAfter(site, depth) {
   const pair = site.beforeAfter;
   if (!pair.before || !pair.after) return "";
-  return `<section id="before-after">
+  return `<div id="before-after">
   <h2>Before and after</h2>
   <p class="quiet">Example photos. Not this stylist's clients.</p>
   <div class="ba-track" tabindex="0" aria-label="Before and after">
-    <figure class="ba-slide shot" id="ba-before">${frame(pair.before, "", false)}<figcaption>Before</figcaption></figure>
-    <figure class="ba-slide shot" id="ba-after">${frame(pair.after, "", false)}<figcaption>After</figcaption></figure>
+    <figure class="ba-slide shot" id="ba-before">${frame(pair.before, depth, true)}<figcaption>Before</figcaption></figure>
+    <figure class="ba-slide shot" id="ba-after">${frame(pair.after, depth, false)}<figcaption>After</figcaption></figure>
   </div>
   <div class="ba-dots">
     <a href="#ba-before" aria-label="Before" aria-current="true"></a>
     <a href="#ba-after" aria-label="After"></a>
   </div>
-</section>`;
-}
-
-function gallery(site) {
-  if (!site.gallery.length) return "";
-  const shots = site.gallery.map((photo) => `<figure class="shot">${frame(photo, "", false, true)}</figure>`).join("");
-  return `<section id="gallery"><h2>Gallery</h2><div class="iggrid">${shots}</div></section>`;
+</div>`;
 }
 
 function work(site) {
@@ -305,7 +368,7 @@ function who(site) {
   </section>`;
 }
 
-function menu(site, withNext) {
+function menu(site, withNext, depth) {
   const rows = site.services.map((service) => {
     const price = site.showPrices && service.price != null ? ` · ${money(service.price)}` : "";
     const next = withNext ? `<div class="slots" data-next="${esc(service.slug)}"></div>` : "";
@@ -315,7 +378,7 @@ function menu(site, withNext) {
       ? `<p class="note">${esc(site.firstVisit)}</p>`
       : "";
     return `<article class="svc" id="${esc(service.slug)}">
-      ${service.image ? `<div class="svc-photo">${frame(service.image, "", false, true)}</div>` : ""}
+      ${service.image ? `<div class="svc-photo">${frame(service.image, depth || "", false, true)}</div>` : ""}
       <h3>${esc(service.name)}</h3>
       <p class="meta">${esc(String(service.durationMin))} min${price}</p>
       ${includes ? `<p>${esc(includes)}</p>` : ""}
@@ -376,12 +439,12 @@ function faqBlock(site) {
     .map((item) => `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`)
     .join("");
   if (!items) return "";
-  return `<section id="faq"><h2>FAQ</h2>${items}</section>`;
+  return `<section id="faq"><h1>FAQ</h1>${items}</section>`;
 }
 
 function location(site) {
   return `<section id="location" class="where">
-  <h2>Location</h2>
+  <h1>Location</h1>
   <p>${esc(locationLine(site.suite))}.</p>
   ${site.parking ? `<p>${esc(site.parking)}</p>` : ""}
   ${hoursTable(site)}
@@ -402,7 +465,7 @@ function bookBar(site) {
   <a class="dock-link" href="tel:${esc(site.phoneTel)}">${icon('<path fill="currentColor" d="M6.6 3.8c.3-.3.8-.4 1.2-.2l2.1.9c.4.2.7.6.7 1.1l-.1 2.2c0 .4-.2.7-.6.9L8.7 10a12 12 0 0 0 5.3 5.3l.7-1.2c.2-.4.5-.6.9-.6l2.2-.1c.5 0 .9.3 1.1.7l.9 2.1c.2.4.1.9-.2 1.2l-1.3 1.3c-.3.3-.8.5-1.3.4C9.8 18.4 5.6 14.2 4.9 7.1c-.1-.5.1-1 .4-1.3z"/>')}<span>Call</span></a>
   <a class="dock-link" href="${DIRECTIONS}">${icon('<path fill="currentColor" d="M12 2.8a6.2 6.2 0 0 0-6.2 6.2c0 4.6 6.2 12.2 6.2 12.2s6.2-7.6 6.2-12.2A6.2 6.2 0 0 0 12 2.8zm0 8.4a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/>')}<span>Directions</span></a>
   ${ig}
-  <a class="btn btn-solid bar-book" data-hero-book data-next="${esc(service.slug)}" href="${esc(bookLink(site, service))}"><span data-bar-long>Book now</span></a>
+  <a class="btn btn-solid bar-book" href="${esc(bookLink(site, service))}">Book Now</a>
 </nav>`;
 }
 
@@ -421,6 +484,33 @@ function slotsScript(site) {
   var bar=document.querySelector(".topbar");
   var mark=document.querySelector(".scrollmark");
   document.documentElement.classList.add("js");
+  var menu=document.querySelector(".sitemenu");
+  var menuBtn=menu&&menu.querySelector(".menu-btn");
+  var menuNav=document.getElementById("site-menu");
+  var menuDetails=menu&&menu.querySelector(".menu-fallback");
+  function setMenu(open){
+    if(!menuBtn) return;
+    menu.classList.toggle("is-open", open);
+    if(menuDetails) menuDetails.open=open;
+    menuBtn.setAttribute("aria-expanded", open?"true":"false");
+  }
+  if(menu&&menuBtn){
+    menuBtn.addEventListener("click", function(){
+      setMenu(menuBtn.getAttribute("aria-expanded")!=="true");
+    });
+    document.addEventListener("click", function(event){
+      if(!menu.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener("keydown", function(event){
+      if(event.key==="Escape" && menuBtn.getAttribute("aria-expanded")==="true"){
+        setMenu(false);
+        menuBtn.focus();
+      }
+    });
+    if(menuNav) menuNav.addEventListener("click", function(event){
+      if(event.target.closest("a")) setMenu(false);
+    });
+  }
   var track=document.querySelector(".ba-track");
   if(track && "IntersectionObserver" in window){
     var slides=[].slice.call(track.querySelectorAll(".ba-slide"));
@@ -436,26 +526,6 @@ function slotsScript(site) {
       });
     }, {root:track, threshold:0.6});
     slides.forEach(function(slide){ watch.observe(slide); });
-  }
-  var jumps=document.querySelector(".jumps");
-  if(jumps && "IntersectionObserver" in window){
-    var sections=[].slice.call(jumps.querySelectorAll("a")).map(function(link){
-      return document.getElementById((link.getAttribute("href")||"").slice(1));
-    }).filter(Boolean);
-    var onScreen=new Set();
-    var spot=new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting) onScreen.add(entry.target);
-        else onScreen.delete(entry.target);
-      });
-      var active=sections.find(function(section){ return onScreen.has(section); })||null;
-      [].slice.call(jumps.querySelectorAll("a")).forEach(function(link){
-        var on=active && link.getAttribute("href")==="#"+active.id;
-        if(on) link.setAttribute("aria-current","true");
-        else link.removeAttribute("aria-current");
-      });
-    }, {rootMargin:"-40% 0px -45% 0px", threshold:0});
-    sections.forEach(function(section){ spot.observe(section); });
   }
   if(bar && mark && "IntersectionObserver" in window){
     new IntersectionObserver(function(entries){
@@ -475,23 +545,8 @@ function slotsScript(site) {
       .then(function(data){
         var slots=(data&&data.slots)||[];
         if(!slots.length) return;
-        var hero=false;
         document.querySelectorAll("[data-next]").forEach(function(target){
           if(target.getAttribute("data-next")!==id) return;
-          if(target.hasAttribute("data-hero")){
-            hero=true;
-            var label=slots[0].label;
-            if(target.classList.contains("topbar-next")){
-              var bits=label.split(" ");
-              if(bits.length>=3) label=bits[0].replace(",","")+" "+bits.slice(-2).join(" ");
-            }
-            target.textContent="Next open "+label;
-            return;
-          }
-          if(target.hasAttribute("data-hero-book")){
-            hero=true;
-            return;
-          }
           target.textContent="";
           slots.slice(0, 3).forEach(function(slot){
             var chip=document.createElement("span");
@@ -500,46 +555,28 @@ function slotsScript(site) {
             target.appendChild(chip);
           });
         });
-        if(!hero) return;
-        var bits=slots[0].label.split(" ");
-        var short=slots[0].label;
-        if(bits.length>=3) short=bits[0].replace(",","")+" "+bits.slice(-2).join(" ");
-        var clock=bits.length>=2 ? bits.slice(-2).join(" ") : short;
-        document.querySelectorAll("[data-book-label]").forEach(function(node){
-          node.textContent="Book "+short;
-        });
-        document.querySelectorAll("[data-bar-long]").forEach(function(node){
-          node.textContent="Book "+short;
-          var btn=node.parentElement;
-          if(btn && btn.scrollWidth>btn.clientWidth+1) node.textContent="Book "+clock;
-        });
-        document.querySelectorAll("[data-bar-short]").forEach(function(node){
-          node.textContent="Book "+clock;
-        });
-        document.querySelectorAll("[data-hero-book]").forEach(function(book){
-          var href=book.getAttribute("href")||"";
-          if(href.indexOf("start=")===-1) book.href=href+"&start="+encodeURIComponent(slots[0].start);
-        });
       }).catch(function(){});
   });
 })();
 </script>`;
 }
 
-function homeLd(site, canonical) {
-  const business = businessNode(site);
-  const faqs = realFaq(site).map((item) => ({
-    "@type": "Question",
-    name: item.q,
-    acceptedAnswer: { "@type": "Answer", text: item.a },
-  }));
-  const graph = [
-    business,
-    { "@type": "Person", name: site.proName, url: site.origin + "/", worksFor: { "@id": site.origin + "/#business" } },
-    { "@type": "WebPage", url: canonical, name: site.businessName, about: { "@id": site.origin + "/#business" } },
-  ];
-  if (faqs.length) {
-    graph.push({ "@type": "FAQPage", mainEntity: faqs });
+function pageLd(site, kind, canonical, title) {
+  const graph = [];
+  if (kind === "home" || kind === "location") graph.push(businessNode(site));
+  if (kind === "home") {
+    graph.push({ "@type": "Person", name: site.proName, url: site.origin + "/", worksFor: { "@id": site.origin + "/#business" } });
+  }
+  graph.push({ "@type": "WebPage", url: canonical, name: title, isPartOf: site.origin + "/", about: { "@id": site.origin + "/#business" } });
+  if (kind === "faq") {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: realFaq(site).map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    });
   }
   return { "@context": "https://schema.org", "@graph": graph };
 }
@@ -673,6 +710,7 @@ Instagram: ${site.socials.instagram || ""}
 
 function sitemap(site) {
   const urls = [`  <url><loc>${site.origin}/</loc></url>`]
+    .concat(["gallery", "services", "faq", "location"].filter((kind) => sectionReady(site, kind)).map((kind) => `  <url><loc>${site.origin}/${kind}/</loc></url>`))
     .concat(site.services.filter((service) => !service.placeholder).map((service) => `  <url><loc>${site.origin}/services/${service.slug}/</loc></url>`));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
 }

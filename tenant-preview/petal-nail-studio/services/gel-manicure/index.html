@@ -106,7 +106,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; }
   align-items: center;
   gap: 0.4rem;
   min-width: 0;
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-height: 44px;
   color: inherit;
   text-decoration: none;
@@ -125,16 +125,72 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; }
 }
 
 .topbar-book.btn {
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
   flex: 0 0 auto;
   width: max-content;
   align-self: center;
+  margin-left: auto;
   min-height: 36px;
   padding: 0.25rem 0.7rem;
   font-size: 0.85rem;
+  white-space: nowrap;
 }
-.topbar-book > span { grid-area: 1 / 1; white-space: nowrap; }
+.sitemenu { position: relative; flex: none; }
+.menu-btn, .menu-summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0.15rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.menu-summary { display: inline-flex; align-items: center; }
+.menu-summary::-webkit-details-marker { display: none; }
+.menu-btn { display: none; align-items: center; }
+.js .menu-summary { display: none; }
+.js .menu-btn { display: inline-flex; }
+.menu-face { display: inline-flex; align-items: center; gap: 0.4rem; }
+.burger {
+  width: 14px;
+  height: 10px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 100% 2px,
+    linear-gradient(currentColor, currentColor) 0 50% / 100% 2px,
+    linear-gradient(currentColor, currentColor) 0 100% / 100% 2px;
+  background-repeat: no-repeat;
+}
+.menu-panel {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  min-width: 11.5rem;
+  margin: 0;
+  padding: 0.35rem;
+  background: var(--bg);
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(27, 25, 22, 0.16);
+}
+.menu-fallback[open] .menu-panel { display: flex; flex-direction: column; }
+.menu-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.2rem 0.75rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+}
+.menu-panel a[aria-current="page"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
 @media (max-width: 799px) {
   .topbar-book.btn { display: none; }
 }
@@ -486,44 +542,8 @@ details p { margin: 0 0 0.7rem; }
   color: var(--muted);
   font-size: 0.875rem;
 }
-.hero-book-hold { visibility: hidden; }
-.jumps {
-  position: sticky;
-  top: calc(54px + env(safe-area-inset-top));
-  z-index: 25;
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 0.4rem;
-  overflow-x: auto;
-  max-width: 100%;
-  min-height: 48px;
-  margin: 0 0 0.85rem;
-  padding: 0.25rem 0;
-  background: var(--bg);
-  scrollbar-width: none;
-}
-.jumps::-webkit-scrollbar { display: none; }
-.jumps a {
-  flex: 0 0 auto;
-  min-height: 36px;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  text-decoration: none;
-  color: var(--ink);
-  background: var(--bg);
-  font-size: 0.82rem;
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-}
-.jumps a[aria-current="true"] {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-color: transparent;
-}
 #about, #gallery, #services, #faq, #location, #before-after {
-  scroll-margin-top: calc(112px + env(safe-area-inset-top));
+  scroll-margin-top: calc(64px + env(safe-area-inset-top));
   scroll-margin-bottom: calc(108px + env(safe-area-inset-bottom));
 }
 .ba-track {
@@ -577,6 +597,7 @@ details p { margin: 0 0 0.7rem; }
 .svc h3, .svc p, .svc .book, .svc .slots { grid-column: 2; }
 .pair-row .frame img { border-radius: 12px; }
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="layout-studio" data-book="petal-nail-studio">
 <p class="demo-flag">Demo site. Petal Nail Studio is made up.</p>
@@ -584,7 +605,14 @@ details p { margin: 0 0 0.7rem; }
 <header class="topbar">
   <div class="topbar-inner">
     <a class="topbar-brand" href="../../"><span class="topbar-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Petal mark"><rect width="64" height="64" rx="8" fill="#1C5C40"/><g fill="#F4FBF6"><ellipse cx="32" cy="16" rx="7" ry="10"/><ellipse cx="46" cy="28" rx="7" ry="10" transform="rotate(72 46 28)"/><ellipse cx="40" cy="46" rx="7" ry="10" transform="rotate(144 40 46)"/><ellipse cx="24" cy="46" rx="7" ry="10" transform="rotate(216 24 46)"/><ellipse cx="18" cy="28" rx="7" ry="10" transform="rotate(288 18 28)"/></g><circle cx="32" cy="33" r="5" fill="#E4C27A"/></svg></span><span class="topbar-name">Petal Nail Studio</span></a>
-    <a class="topbar-book btn btn-solid bar-book" data-hero-book data-next="gel-manicure" href="/book/petal-nail-studio?service=gel-manicure"><span data-bar-short>Book</span><span class="hero-book-hold" aria-hidden="true">Book 00:00 AM</span></a>
+    <div class="sitemenu">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu"><span class="menu-face"><span class="burger" aria-hidden="true"></span>Menu</span></button>
+      <details class="menu-fallback">
+        <summary class="menu-summary"><span class="menu-face"><span class="burger" aria-hidden="true"></span>Menu</span></summary>
+        <nav id="site-menu" class="menu-panel" aria-label="Pages"><a href="../../#about">About</a><a href="../../gallery/">Gallery</a><a href="../../services/" aria-current="page">Services</a><a href="../../faq/">FAQ</a><a href="../../location/">Location</a></nav>
+      </details>
+    </div>
+    <a class="topbar-book btn btn-solid" href="/book/petal-nail-studio?service=gel-manicure">Book Now</a>
   </div>
 </header>
 <div class="scrollmark" aria-hidden="true"></div>
@@ -597,13 +625,14 @@ details p { margin: 0 0 0.7rem; }
   
   <p><a class="btn btn-solid" href="/book/petal-nail-studio?service=gel-manicure">Book</a></p>
 </header>
+<p class="sr-only">Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 18, Summerville SC.</p>
 </div>
 </main>
 <nav class="bookbar" aria-label="Contact and booking">
   <a class="dock-link" href="tel:+18435550144"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 3.8c.3-.3.8-.4 1.2-.2l2.1.9c.4.2.7.6.7 1.1l-.1 2.2c0 .4-.2.7-.6.9L8.7 10a12 12 0 0 0 5.3 5.3l.7-1.2c.2-.4.5-.6.9-.6l2.2-.1c.5 0 .9.3 1.1.7l.9 2.1c.2.4.1.9-.2 1.2l-1.3 1.3c-.3.3-.8.5-1.3.4C9.8 18.4 5.6 14.2 4.9 7.1c-.1-.5.1-1 .4-1.3z"/></svg><span>Call</span></a>
   <a class="dock-link" href="https://www.google.com/maps/search/?api=1&query=Oh+La+La+Salon+%26+Studios+4498+Ladson+Rd+Summerville+SC+29485"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8a6.2 6.2 0 0 0-6.2 6.2c0 4.6 6.2 12.2 6.2 12.2s6.2-7.6 6.2-12.2A6.2 6.2 0 0 0 12 2.8zm0 8.4a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/></svg><span>Directions</span></a>
   <a class="dock-link" href="https://www.instagram.com/petalnails.example"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 3.5h8A4.5 4.5 0 0 1 20.5 8v8a4.5 4.5 0 0 1-4.5 4.5H8A4.5 4.5 0 0 1 3.5 16V8A4.5 4.5 0 0 1 8 3.5zm8 1.8H8A2.7 2.7 0 0 0 5.3 8v8A2.7 2.7 0 0 0 8 18.7h8A2.7 2.7 0 0 0 18.7 16V8A2.7 2.7 0 0 0 16 5.3zM12 8.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 1.7a2.1 2.1 0 1 0 2.1 2.1A2.1 2.1 0 0 0 12 9.9zm4.4-2.6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg><span>Instagram</span></a>
-  <a class="btn btn-solid bar-book" data-hero-book data-next="gel-manicure" href="/book/petal-nail-studio?service=gel-manicure"><span data-bar-long>Book now</span></a>
+  <a class="btn btn-solid bar-book" href="/book/petal-nail-studio?service=gel-manicure">Book Now</a>
 </nav>
 <script>
 (function(){
@@ -613,6 +642,33 @@ details p { margin: 0 0 0.7rem; }
   var bar=document.querySelector(".topbar");
   var mark=document.querySelector(".scrollmark");
   document.documentElement.classList.add("js");
+  var menu=document.querySelector(".sitemenu");
+  var menuBtn=menu&&menu.querySelector(".menu-btn");
+  var menuNav=document.getElementById("site-menu");
+  var menuDetails=menu&&menu.querySelector(".menu-fallback");
+  function setMenu(open){
+    if(!menuBtn) return;
+    menu.classList.toggle("is-open", open);
+    if(menuDetails) menuDetails.open=open;
+    menuBtn.setAttribute("aria-expanded", open?"true":"false");
+  }
+  if(menu&&menuBtn){
+    menuBtn.addEventListener("click", function(){
+      setMenu(menuBtn.getAttribute("aria-expanded")!=="true");
+    });
+    document.addEventListener("click", function(event){
+      if(!menu.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener("keydown", function(event){
+      if(event.key==="Escape" && menuBtn.getAttribute("aria-expanded")==="true"){
+        setMenu(false);
+        menuBtn.focus();
+      }
+    });
+    if(menuNav) menuNav.addEventListener("click", function(event){
+      if(event.target.closest("a")) setMenu(false);
+    });
+  }
   var track=document.querySelector(".ba-track");
   if(track && "IntersectionObserver" in window){
     var slides=[].slice.call(track.querySelectorAll(".ba-slide"));
@@ -628,26 +684,6 @@ details p { margin: 0 0 0.7rem; }
       });
     }, {root:track, threshold:0.6});
     slides.forEach(function(slide){ watch.observe(slide); });
-  }
-  var jumps=document.querySelector(".jumps");
-  if(jumps && "IntersectionObserver" in window){
-    var sections=[].slice.call(jumps.querySelectorAll("a")).map(function(link){
-      return document.getElementById((link.getAttribute("href")||"").slice(1));
-    }).filter(Boolean);
-    var onScreen=new Set();
-    var spot=new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting) onScreen.add(entry.target);
-        else onScreen.delete(entry.target);
-      });
-      var active=sections.find(function(section){ return onScreen.has(section); })||null;
-      [].slice.call(jumps.querySelectorAll("a")).forEach(function(link){
-        var on=active && link.getAttribute("href")==="#"+active.id;
-        if(on) link.setAttribute("aria-current","true");
-        else link.removeAttribute("aria-current");
-      });
-    }, {rootMargin:"-40% 0px -45% 0px", threshold:0});
-    sections.forEach(function(section){ spot.observe(section); });
   }
   if(bar && mark && "IntersectionObserver" in window){
     new IntersectionObserver(function(entries){
@@ -667,23 +703,8 @@ details p { margin: 0 0 0.7rem; }
       .then(function(data){
         var slots=(data&&data.slots)||[];
         if(!slots.length) return;
-        var hero=false;
         document.querySelectorAll("[data-next]").forEach(function(target){
           if(target.getAttribute("data-next")!==id) return;
-          if(target.hasAttribute("data-hero")){
-            hero=true;
-            var label=slots[0].label;
-            if(target.classList.contains("topbar-next")){
-              var bits=label.split(" ");
-              if(bits.length>=3) label=bits[0].replace(",","")+" "+bits.slice(-2).join(" ");
-            }
-            target.textContent="Next open "+label;
-            return;
-          }
-          if(target.hasAttribute("data-hero-book")){
-            hero=true;
-            return;
-          }
           target.textContent="";
           slots.slice(0, 3).forEach(function(slot){
             var chip=document.createElement("span");
@@ -691,26 +712,6 @@ details p { margin: 0 0 0.7rem; }
             chip.textContent=slot.label;
             target.appendChild(chip);
           });
-        });
-        if(!hero) return;
-        var bits=slots[0].label.split(" ");
-        var short=slots[0].label;
-        if(bits.length>=3) short=bits[0].replace(",","")+" "+bits.slice(-2).join(" ");
-        var clock=bits.length>=2 ? bits.slice(-2).join(" ") : short;
-        document.querySelectorAll("[data-book-label]").forEach(function(node){
-          node.textContent="Book "+short;
-        });
-        document.querySelectorAll("[data-bar-long]").forEach(function(node){
-          node.textContent="Book "+short;
-          var btn=node.parentElement;
-          if(btn && btn.scrollWidth>btn.clientWidth+1) node.textContent="Book "+clock;
-        });
-        document.querySelectorAll("[data-bar-short]").forEach(function(node){
-          node.textContent="Book "+clock;
-        });
-        document.querySelectorAll("[data-hero-book]").forEach(function(book){
-          var href=book.getAttribute("href")||"";
-          if(href.indexOf("start=")===-1) book.href=href+"&start="+encodeURIComponent(slots[0].start);
         });
       }).catch(function(){});
   });
