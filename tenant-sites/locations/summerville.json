@@ -1,0 +1,13 @@
+{
+  "id": "summerville",
+  "name": "Oh La La Salon & Studios",
+  "street": "4498 Ladson Rd",
+  "city": "Summerville",
+  "region": "SC",
+  "postal": "29485",
+  "country": "US",
+  "lat": 32.958014,
+  "lng": -80.15923,
+  "site": "https://ohlalasalonstudio.com",
+  "areas": ["Summerville", "Ladson", "North Charleston"]
+}

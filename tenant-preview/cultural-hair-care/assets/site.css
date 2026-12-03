@@ -4,6 +4,8 @@
   --accent:#6E2F2A;--accent-ink:#FFF8F4;
   --bar:#F4EFE8;--bar-ink:#1B1916;
   --display:Palatino Linotype, Palatino, Book Antiqua, Georgia, serif;--body:Avenir Next, Segoe UI, Helvetica, Arial, sans-serif;
+  --space-1:0.25rem;--space-2:0.5rem;--space-3:0.75rem;--space-4:1rem;--space-5:1.5rem;
+  --text-sm:0.85rem;--text-md:1.05rem;--text-lg:1.35rem;--tap:44px;
 }
 *,
 *::before,
@@ -16,7 +18,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--body);
-  font-size: 1.05rem;
+  font-size: var(--text-md);
   line-height: 1.45;
   padding-top: calc(54px + env(safe-area-inset-top));
   padding-bottom: calc(96px + env(safe-area-inset-bottom));
@@ -607,6 +609,32 @@ details p { margin: 0 0 0.7rem; }
   background: var(--line);
 }
 .ba-dots a[aria-current="true"]::before { background: var(--accent); }
+.slide-toggle {
+  width: var(--tap);
+  height: var(--tap);
+  min-height: var(--tap);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-sm);
+}
+.lang { display: flex; flex: none; }
+.lang button {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.lang button[aria-pressed="true"] { text-decoration: underline; }
+.trust-mark { font-weight: 600; margin: 0.35rem 0 0.15rem; }
+.trust-address { margin: 0 0 0.6rem; color: var(--muted); font-size: var(--text-sm); }
+.draft-note { margin: 0.35rem 0 0; color: var(--muted); font-size: var(--text-sm); }
+.hero-status { margin-top: 0.15rem; }
 .hero .ex {
   font-size: 0.58rem;
   letter-spacing: 0.02em;

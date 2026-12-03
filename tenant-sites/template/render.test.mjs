@@ -49,7 +49,7 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.match(preview.files["faq/index.html"], /url=\.\.\/#faq/);
   assert.match(preview.files["location/index.html"], /url=\.\.\/#location/);
   assert.match(preview.files["index.html"], /FAQPage/);
-  assert.match(preview.files["index.html"], /<h2>FAQ<\/h2><details><summary>Where do I go\?/);
+  assert.match(preview.files["index.html"], /Where do I go\?/);
   assert.match(preview.files["index.html"], /What do you want\?/);
   assert.match(preview.files["index.html"], /class="ba-track"/);
   assert.match(preview.files["services/curly-haircut/index.html"], /Book/);

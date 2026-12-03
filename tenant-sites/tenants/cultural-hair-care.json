@@ -1,5 +1,6 @@
 {
   "slug": "cultural-hair-care",
+  "locationId": "summerville",
   "demo": false,
   "businessName": "Cultural Hair Care",
   "proName": "Fer Cevallos",
@@ -74,6 +75,42 @@
     "English",
     "Spanish"
   ],
+  "i18n": {
+    "es": {
+      "status": "draft",
+      "strings": {
+        "tagline": "Especialista en cabello rizado · Inglés y español",
+        "bio": "Cultural Hair Care es el estudio de cabello rizado de Fer Cevallos dentro de Oh La La Salon & Studios. Se especializa en cortes para cabello rizado de todas las texturas, enseña a las mujeres a peinar y cuidar sus rizos naturales, y ofrece productos para mantener el cabello sano en casa.",
+        "trust": "Suite privada en Oh La La Salon & Studios.",
+        "ask": "¿Qué quieres?",
+        "goal.curly-haircut": "Corte de rizos",
+        "goal.curl-definition-treatment": "Definición",
+        "goal.curly-hair-wash-and-style": "Lavado y peinado",
+        "goal.new-client-consult": "No estoy segura",
+        "svc.curly-haircut.name": "Corte para cabello rizado",
+        "svc.curly-haircut.includes": "Un corte para cabello rizado o con textura.",
+        "svc.curly-haircut-and-styling.name": "Corte y peinado para cabello rizado",
+        "svc.curly-haircut-and-styling.includes": "Un corte y peinado para cabello rizado.",
+        "svc.curly-hair-wash-and-style.name": "Lavado y peinado para cabello rizado",
+        "svc.curly-hair-wash-and-style.includes": "Un lavado y peinado para cabello rizado.",
+        "svc.curl-definition-treatment.name": "Tratamiento de definición de rizos",
+        "svc.curl-definition-treatment.includes": "Un tratamiento para definir los rizos.",
+        "svc.hair-hydration-treatment.name": "Tratamiento de hidratación",
+        "svc.hair-hydration-treatment.includes": "Un tratamiento de hidratación para cabello rizado.",
+        "svc.new-client-consult.name": "¿Cliente nueva? Empieza con una consulta",
+        "faq.0.q": "¿A dónde voy?",
+        "faq.0.a": "Dentro de Oh La La Salon & Studios, 4498 Ladson Rd, Suite 12, Summerville SC.",
+        "faq.1.q": "¿Cómo reservo?",
+        "faq.1.a": "Toca Reservar, elige un servicio y una hora. Reservas directamente con Fer Cevallos.",
+        "faq.2.q": "¿Cuánto tiempo debo planear?",
+        "faq.2.a": "Cada servicio indica su tiempo. Un corte para cabello rizado dura 60 minutos. Un corte y peinado dura 90 minutos.",
+        "faq.3.q": "¿Hablas español?",
+        "faq.3.a": "Sí. Inglés y español.",
+        "where": "Dentro de Oh La La Salon & Studios, 4498 Ladson Rd, Suite 12, Summerville SC",
+        "langs": "Inglés y español."
+      }
+    }
+  },
   "payments": [
     "Card",
     "Cash"

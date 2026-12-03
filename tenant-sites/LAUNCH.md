@@ -4,6 +4,24 @@ Each pro gets a separate site on a domain they use with clients. The site is not
 
 Do this later, when a pro is ready. This file does not buy a domain, connect DNS, or deploy.
 
+## New tenant site in minutes
+
+```bash
+npm run new-tenant -- --slug studio-name --name "Studio Name" --pro "Pro Name"
+npm run check-tenants
+node tenant-sites/template/build.mjs --slug studio-name
+```
+
+`check-tenants` is the CI check. It requires a slug, business name, pro name, suite, `locationId`, services, valid hex colors with WCAG AA contrast, and hours that close after they open. A new Oh La La address is one file in `tenant-sites/locations/`. Point the tenant `locationId` at it. The page reads the salon name and street from that file.
+
+Colors that fail contrast are replaced at build with a readable fallback. Fix them in the tenant file so CI stays green.
+
+Spanish copy lives in `i18n.es`. `"status": "draft"` shows the language toggle and “Traducción en revisión” on preview builds only. Set `"status": "reviewed"` before a production build should show it.
+
+Book, Call, Directions, and Instagram taps dispatch `tenant-event` on `window` with `{ type, path }`. No cookies and no personal data. To connect Cloudflare Web Analytics later, listen for that event. This repo does not load the analytics script.
+
+Share images are `assets/og.png`, 1200×630, made from the hero photo and the business name.
+
 ## 1. Add the pro
 
 Copy `tenant-sites/tenants/cultural-hair-care.json` to `tenant-sites/tenants/<slug>.json`. Fill in only facts the pro gave you. Leave `showPrices` false until they ask to print prices. Leave a price null when they did not give one.

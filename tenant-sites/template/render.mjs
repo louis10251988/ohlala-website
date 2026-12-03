@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+const HERE = dirname(fileURLToPath(import.meta.url));
+
 const STUDIO = "Oh La La Salon & Studios";
 const STREET = "4498 Ladson Rd";
 const CITY = "Summerville";
@@ -15,8 +17,98 @@ const AREAS = ["Summerville", "Ladson", "North Charleston"];
 
 const CSS = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "site.css"), "utf8");
 
-export function locationLine(suite) {
-  return `Inside ${STUDIO}, ${STREET}, Suite ${suite}, ${CITY} ${REGION}`;
+const UI_ES = {
+  about: "Acerca de",
+  gallery: "Galería",
+  services: "Servicios",
+  location: "Ubicación",
+  faq: "Preguntas",
+  book: "Reservar",
+  bookNow: "Reservar ahora",
+  call: "Llamar",
+  directions: "Cómo llegar",
+  instagram: "Instagram",
+  map: "Mapa",
+  example: "Foto de ejemplo",
+  before: "Antes",
+  after: "Después",
+  photo: "Foto",
+  ask: "¿Qué quieres?",
+  open: "Abierto ahora",
+  pause: "Pausar diapositivas",
+  play: "Reproducir diapositivas",
+  draft: "Traducción en revisión",
+  closed: "Cerrado",
+  Monday: "Lunes",
+  Tuesday: "Martes",
+  Wednesday: "Miércoles",
+  Thursday: "Jueves",
+  Friday: "Viernes",
+  Saturday: "Sábado",
+  Sunday: "Domingo",
+};
+
+export function loadLocation(id) {
+  const file = join(HERE, "..", "locations", `${id}.json`);
+  return JSON.parse(readFileSync(file, "utf8"));
+}
+
+export function locationLine(site) {
+  const loc = site.location;
+  if (!loc) return `Inside ${STUDIO}, ${STREET}, Suite ${site.suite || site}, ${CITY} ${REGION}`;
+  return `Inside ${loc.name}, ${loc.street}, Suite ${site.suite}, ${loc.city} ${loc.region}`;
+}
+
+function ogImage(site, depth) {
+  const path = `${depth}assets/og.png`;
+  return site.mode === "standalone" ? `${site.origin}/assets/og.png` : path;
+}
+
+function mapsLink(site) {
+  const loc = site.location;
+  const query = `${loc.name} ${loc.street} ${loc.city} ${loc.region} ${loc.postal}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+function translationOn(config, mode) {
+  const langs = (config.languages || []).map((item) => String(item).toLowerCase());
+  const es = config.i18n && config.i18n.es;
+  if (!es || !langs.includes("english") || !langs.includes("spanish")) return false;
+  if (es.status === "reviewed") return true;
+  return es.status === "draft" && mode === "preview";
+}
+
+function channel(hex, index) {
+  const value = parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16) / 255;
+  return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+}
+
+export function contrastRatio(a, b) {
+  const lum = (hex) => 0.2126 * channel(hex, 0) + 0.7152 * channel(hex, 1) + 0.0722 * channel(hex, 2);
+  const left = lum(a);
+  const right = lum(b);
+  const [hi, lo] = left > right ? [left, right] : [right, left];
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+function safeColors(colors) {
+  const next = { ...colors };
+  if (!next || contrastRatio(next.ink, next.bg) < 4.5) {
+    next.ink = "#1B1916";
+    next.bg = "#F4EFE8";
+  }
+  if (!next.accent || contrastRatio(next.accent, next.accentInk) < 4.5) {
+    next.accent = "#6E2F2A";
+    next.accentInk = "#FFF8F4";
+  }
+  return next;
+}
+
+function tx(site, key, text) {
+  if (!site.showEs) return esc(text);
+  const es = site.esStrings[key];
+  if (!es) return esc(text);
+  return `<span data-i18n="${esc(key)}" data-en="${esc(text)}">${esc(text)}</span>`;
 }
 
 export function buildSite(config, mode) {
@@ -81,6 +173,9 @@ function normalize(config, mode) {
     apiOrigin: mode === "standalone" ? STUDIO_SITE : "",
     hours: config.hours || [],
     languages: config.languages || [],
+    location: loadLocation(required(config.locationId, "location id")),
+    showEs: translationOn(config, mode),
+    esStrings: Object.assign({}, UI_ES, (config.i18n && config.i18n.es && config.i18n.es.strings) || {}),
     payments: config.payments || [],
     socials: config.socials || {},
     reviews: config.reviewsReal ? (config.reviews || []) : [],
@@ -106,7 +201,7 @@ function normalize(config, mode) {
     gallery: (config.gallery || []).map(imageOf).filter(Boolean),
     faq: (config.faq || []).slice(0, 4),
     photos: config.photos || {},
-    colors: config.colors,
+    colors: safeColors(config.colors),
     fonts: config.fonts,
     logo: config.logo,
     layout: config.layout === "studio" ? "studio" : "editorial",
@@ -145,7 +240,7 @@ function page(site, view) {
   const body = kind === "home" ? homeBody(site) : serviceBody(site, service);
   const ld = kind === "service" ? serviceLd(site, service, canonical) : pageLd(site, kind, canonical, title);
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en"${site.showEs ? ' data-bilingual="1"' : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -158,7 +253,7 @@ ${site.noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta nam
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.businessName)}">
-${kind === "home" && site.hero ? `<link rel="preload" as="image" href="${depth}assets/${esc(site.hero.src.replace(/\.webp$/, ".avif"))}" type="image/avif" fetchpriority="high">\n` : ""}<meta name="twitter:card" content="summary">
+${kind === "home" ? `<meta property="og:image" content="${esc(ogImage(site, depth))}">\n<meta name="twitter:image" content="${esc(ogImage(site, depth))}">\n` : ""}${site.showEs ? `<link rel="alternate" hreflang="en" href="${esc(canonical)}">\n<link rel="alternate" hreflang="es" href="${esc(canonical)}">\n<link rel="alternate" hreflang="x-default" href="${esc(canonical)}">\n` : ""}${kind === "home" && site.hero ? `<link rel="preload" as="image" href="${depth}assets/${esc(site.hero.src.replace(/\.webp$/, ".avif"))}" type="image/avif" fetchpriority="high">\n` : ""}<meta name="twitter:card" content="${kind === "home" ? "summary_large_image" : "summary"}">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="theme-color" content="${esc(site.colors.accent)}">
@@ -175,10 +270,11 @@ ${topBar(site, depth)}
 <main id="main">
 <div class="wrap">
 ${body}
-<p class="sr-only">${esc(locationLine(site.suite))}.</p>
+<p class="sr-only">${esc(locationLine(site))}.</p>
 </div>
 </main>
 ${bookBar(site)}
+${site.showEs ? `<script type="application/json" id="i18n-es">${JSON.stringify(site.esStrings).replace(/</g, "\\u003c")}</script>` : ""}
 ${slotsScript(site)}
 <script type="application/ld+json">
 ${JSON.stringify(ld).replace(/</g, "\\u003c")}
@@ -193,7 +289,7 @@ function labelFor(kind) {
 }
 
 function metaDescription(site, kind, service) {
-  const where = locationLine(site.suite);
+  const where = locationLine(site);
   if (kind === "home") return `${site.line} ${where}.`;
   if (kind === "service") return `${service.name} with ${site.proName} takes ${service.durationMin} minutes. ${service.includes} ${where}.`;
   if (kind === "gallery") return `Photos for ${site.businessName}. ${where}.`;
@@ -223,7 +319,7 @@ function redirectPage(site, kind) {
 <title>${esc(labelFor(kind))} | ${esc(site.businessName)}</title>
 </head>
 <body>
-<p class="sr-only">${esc(locationLine(site.suite))}.</p>
+<p class="sr-only">${esc(locationLine(site))}.</p>
 <p><a href="../#${kind}">${esc(labelFor(kind))}</a></p>
 </body>
 </html>
@@ -254,12 +350,14 @@ function hoursAttr(site) {
 
 function topBar(site, depth) {
   const mark = site.logo && site.logo.type === "mark" ? `<span class="topbar-mark">${flower(site.colors)}</span>` : "";
-  const links = menuItems(site).map((item) => `<a href="${esc(menuHref(depth, item))}">${esc(item.label)}</a>`).join("");
+  const links = menuItems(site).map((item) => `<a href="${esc(menuHref(depth, item))}">${tx(site, item.id, item.label)}</a>`).join("");
+  const lang = site.showEs ? `<div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>` : "";
   const status = confirmedHours(site) ? statusSlot() : "";
   return `<header class="topbar">
   <div class="topbar-inner">
     <a class="topbar-brand" href="${depth || "./"}">${mark}<span class="topbar-name">${esc(site.businessName)}</span></a>
     <div class="topbar-tools">
+      ${lang}
       <div class="sitemenu">
         <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">${menuIcon()}</button>
         <details class="menu-fallback">
@@ -286,7 +384,7 @@ function serviceBody(site, service) {
   return `<header>
   <h1>${esc(service.name)}</h1>
   <p>${esc(service.includes)}</p>
-  <p>${esc(String(service.durationMin))} minutes. ${esc(locationLine(site.suite))}.</p>
+  <p>${esc(String(service.durationMin))} minutes. ${esc(locationLine(site))}.</p>
   ${service.placeholder ? `<p class="note">Placeholder. ${esc(site.proName)} has not confirmed this visit yet.</p>` : ""}
   <p><a class="btn btn-solid" href="${esc(bookLink(site, service))}">Book</a></p>
 </header>`;
@@ -304,33 +402,40 @@ function hero(site) {
   if (pair.before) slides.push({ photo: pair.before, id: "ba-before", caption: "Before", label: "Before" });
   if (pair.after) slides.push({ photo: pair.after, id: "ba-after", caption: "After", label: "After" });
   const sizes = "(min-width: 800px) 760px, 92vw";
-  const figures = slides.map((slide, index) => `<figure class="ba-slide shot" id="${slide.id}">${frame(slide.photo, "", index === 0, false, sizes)}${slide.caption ? `<figcaption class="slide-cap">${esc(slide.caption)}</figcaption>` : ""}</figure>`).join("");
+  const figures = slides.map((slide, index) => `<figure class="ba-slide shot" id="${slide.id}">${frame(slide.photo, "", index === 0, false, sizes, site)}${slide.caption ? `<figcaption class="slide-cap">${tx(site, slide.caption.toLowerCase(), slide.caption)}</figcaption>` : ""}</figure>`).join("");
   const dots = slides.map((slide, index) => `<a href="#${slide.id}" aria-label="${esc(slide.label)}"${index === 0 ? ' aria-current="true"' : ""}></a>`).join("");
-  const track = figures
-    ? `<div class="ba-track" tabindex="0" aria-label="Gallery">${figures}</div><div class="ba-dots">${dots}</div>`
+  const toggle = slides.length > 1
+    ? `<button type="button" class="slide-toggle" aria-pressed="true" aria-label="Pause slides"><span aria-hidden="true">❚❚</span></button>`
     : "";
+  const track = figures
+    ? `<div class="ba-track" tabindex="0" aria-label="Gallery">${figures}</div><div class="ba-dots">${dots}${toggle}</div>`
+    : "";
+  const status = confirmedHours(site) ? `<p class="status-slot hero-status"><span data-open-status></span></p>` : "";
+  const note = site.showEs ? `<p class="draft-note" hidden data-draft-note>${esc(UI_ES.draft)}</p>` : "";
   return `<section class="hero" id="gallery">
   ${track}
   <h1>${esc(site.proName)}</h1>
-  <p class="hero-line">${esc(intro)}</p>
-  ${trust ? `<p class="trust">${esc(trust)}</p>` : ""}
+  <p class="hero-line">${tx(site, "tagline", intro)}</p>
+  ${status}
+  ${trust ? `<p class="trust">${tx(site, "trust", trust)}</p>` : ""}
+  ${note}
 </section>`;
 }
 
 function about(site) {
   const bio = visitorText(site.bio) || visitorText(site.line);
   if (!bio) return "";
-  const parts = [`<p>${esc(bio)}</p>`];
+  const parts = [`<p>${tx(site, "bio", bio)}</p>`];
   const languages = (site.languages || []).map((lang) => String(lang || "").trim()).filter(Boolean);
   const already = languages.length && languages.every((lang) => bio.toLowerCase().includes(lang.toLowerCase()));
-  if (languages.length && !already) parts.push(`<p>${esc(languages.join(" and "))}.</p>`);
-  return `<section id="about"><h2>About</h2>${parts.join("")}</section>`;
+  if (languages.length && !already) parts.push(`<p>${tx(site, "langs", `${languages.join(" and ")}.`)}</p>`);
+  return `<section id="about"><h2>${tx(site, "about", "About")}</h2>${parts.join("")}</section>`;
 }
 
 function servicesBody(site, depth) {
   const rows = menu(site, Boolean(site.apiOrigin), depth);
   if (!rows) return "";
-  return `<section id="services"><h2>Services</h2>${picker(site)}${rows}</section>`;
+  return `<section id="services"><h2>${tx(site, "services", "Services")}</h2>${picker(site)}${rows}</section>`;
 }
 
 function work(site) {
@@ -360,8 +465,8 @@ function reviews(site) {
 function picker(site) {
   const goals = site.goals.filter((goal) => site.services.some((service) => service.slug === goal.service));
   if (!goals.length) return "";
-  const links = goals.map((goal) => `<a href="#${esc(goal.service)}">${esc(goal.label)}</a>`).join("");
-  return `<p class="ask">What do you want?</p><nav class="picker" aria-label="Choose a service">${links}</nav>`;
+  const links = goals.map((goal) => `<a href="#${esc(goal.service)}">${tx(site, `goal.${goal.service}`, goal.label)}</a>`).join("");
+  return `<p class="ask">${tx(site, "ask", "What do you want?")}</p><nav class="picker" aria-label="Choose a service">${links}</nav>`;
 }
 
 function who(site) {
@@ -385,12 +490,12 @@ function menu(site, withNext, depth) {
       : "";
     return `<article class="svc" id="${esc(service.slug)}">
       ${service.image ? `<div class="svc-photo">${frame(service.image, depth || "", false, true)}</div>` : ""}
-      <h3>${esc(service.name)}</h3>
+      <h3>${tx(site, `svc.${service.slug}.name`, service.name)}</h3>
       <p class="meta">${esc(String(service.durationMin))} min${price}</p>
-      ${includes ? `<p>${esc(includes)}</p>` : ""}
+      ${includes ? `<p>${tx(site, `svc.${service.slug}.includes`, includes)}</p>` : ""}
       ${visit}
       ${draft ? `<p class="note draft" hidden>${esc(draft)}</p>` : ""}
-      <a class="btn btn-solid book" href="${esc(bookLink(site, service))}">Book</a>
+      <a class="btn btn-solid book" data-track="book" href="${esc(bookLink(site, service))}">${tx(site, "book", "Book")}</a>
       ${next}
     </article>`;
   }).join("");
@@ -430,8 +535,8 @@ function section(heading, inner) {
 
 function hoursTable(site) {
   const rows = site.hours.map((row) => {
-    const value = row.opens ? `${clock(row.opens)}–${clock(row.closes)}` : "Closed";
-    return `<tr><th scope="row">${esc(row.day)}</th><td>${value}</td></tr>`;
+    const value = row.opens ? `${clock(row.opens)}–${clock(row.closes)}` : tx(site, "closed", "Closed");
+    return `<tr><th scope="row">${tx(site, row.day, row.day)}</th><td>${value}</td></tr>`;
   }).join("");
   return `<table class="hours" id="hours"><caption class="sr-only">Hours</caption><tbody>${rows}</tbody></table>`;
 }
@@ -442,21 +547,23 @@ function realFaq(site) {
 
 function faqBlock(site) {
   const items = realFaq(site)
-    .map((item) => `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`)
+    .map((item, index) => `<details><summary>${tx(site, `faq.${index}.q`, item.q)}</summary><p>${tx(site, `faq.${index}.a`, item.a)}</p></details>`)
     .join("");
   if (!items) return "";
-  return `<section id="faq"><h2>FAQ</h2>${items}</section>`;
+  return `<section id="faq"><h2>${tx(site, "faq", "FAQ")}</h2>${items}</section>`;
 }
 
 function location(site) {
   const tips = String(site.parking || "").trim();
+  const loc = site.location;
   return `<section id="location" class="where">
-  <h2>Location</h2>
+  <h2>${tx(site, "location", "Location")}</h2>
   ${confirmedHours(site) ? statusSlot() : ""}
-  <p>${esc(locationLine(site.suite))}.</p>
+  <p class="trust-mark">${tx(site, "where", locationLine(site))}.</p>
+  <p class="trust-address">${esc(loc.street)}, ${esc(loc.city)} ${esc(loc.region)} ${esc(loc.postal)}</p>
   ${tips ? `<p>${esc(tips)}</p>` : ""}
   ${hoursTable(site)}
-  <p id="directions"><a class="btn btn-solid" href="${DIRECTIONS}">Map</a></p>
+  <p id="directions"><a class="btn btn-solid" data-track="directions" href="${mapsLink(site)}">${tx(site, "map", "Map")}</a></p>
 </section>`;
 }
 
@@ -466,14 +573,15 @@ function icon(path) {
 
 function bookBar(site) {
   const service = site.services.find((item) => item.slug === site.heroService) || site.services[0];
+  const handle = String(site.socials.instagram || "").split("/").filter(Boolean).pop() || "";
   const ig = site.socials.instagram
-    ? `<a class="dock-link" href="${esc(site.socials.instagram)}">${icon('<path fill="currentColor" d="M8 3.5h8A4.5 4.5 0 0 1 20.5 8v8a4.5 4.5 0 0 1-4.5 4.5H8A4.5 4.5 0 0 1 3.5 16V8A4.5 4.5 0 0 1 8 3.5zm8 1.8H8A2.7 2.7 0 0 0 5.3 8v8A2.7 2.7 0 0 0 8 18.7h8A2.7 2.7 0 0 0 18.7 16V8A2.7 2.7 0 0 0 16 5.3zM12 8.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 1.7a2.1 2.1 0 1 0 2.1 2.1A2.1 2.1 0 0 0 12 9.9zm4.4-2.6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/>')}<span>Instagram</span></a>`
+    ? `<a class="dock-link" data-track="instagram" data-ig="${esc(handle.replace(/^@/, ""))}" href="${esc(site.socials.instagram)}">${icon('<path fill="currentColor" d="M8 3.5h8A4.5 4.5 0 0 1 20.5 8v8a4.5 4.5 0 0 1-4.5 4.5H8A4.5 4.5 0 0 1 3.5 16V8A4.5 4.5 0 0 1 8 3.5zm8 1.8H8A2.7 2.7 0 0 0 5.3 8v8A2.7 2.7 0 0 0 8 18.7h8A2.7 2.7 0 0 0 18.7 16V8A2.7 2.7 0 0 0 16 5.3zM12 8.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 1.7a2.1 2.1 0 1 0 2.1 2.1A2.1 2.1 0 0 0 12 9.9zm4.4-2.6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/>')}<span>${tx(site, "instagram", "Instagram")}</span></a>`
     : "";
   return `<nav class="bookbar" aria-label="Contact and booking">
-  <a class="dock-link" href="tel:${esc(site.phoneTel)}">${icon('<path fill="currentColor" d="M6.6 3.8c.3-.3.8-.4 1.2-.2l2.1.9c.4.2.7.6.7 1.1l-.1 2.2c0 .4-.2.7-.6.9L8.7 10a12 12 0 0 0 5.3 5.3l.7-1.2c.2-.4.5-.6.9-.6l2.2-.1c.5 0 .9.3 1.1.7l.9 2.1c.2.4.1.9-.2 1.2l-1.3 1.3c-.3.3-.8.5-1.3.4C9.8 18.4 5.6 14.2 4.9 7.1c-.1-.5.1-1 .4-1.3z"/>')}<span>Call</span></a>
-  <a class="dock-link" href="${DIRECTIONS}">${icon('<path fill="currentColor" d="M12 2.8a6.2 6.2 0 0 0-6.2 6.2c0 4.6 6.2 12.2 6.2 12.2s6.2-7.6 6.2-12.2A6.2 6.2 0 0 0 12 2.8zm0 8.4a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/>')}<span>Directions</span></a>
+  <a class="dock-link" data-track="call" href="tel:${esc(site.phoneTel)}">${icon('<path fill="currentColor" d="M6.6 3.8c.3-.3.8-.4 1.2-.2l2.1.9c.4.2.7.6.7 1.1l-.1 2.2c0 .4-.2.7-.6.9L8.7 10a12 12 0 0 0 5.3 5.3l.7-1.2c.2-.4.5-.6.9-.6l2.2-.1c.5 0 .9.3 1.1.7l.9 2.1c.2.4.1.9-.2 1.2l-1.3 1.3c-.3.3-.8.5-1.3.4C9.8 18.4 5.6 14.2 4.9 7.1c-.1-.5.1-1 .4-1.3z"/>')}<span>${tx(site, "call", "Call")}</span></a>
+  <a class="dock-link" data-track="directions" href="${mapsLink(site)}">${icon('<path fill="currentColor" d="M12 2.8a6.2 6.2 0 0 0-6.2 6.2c0 4.6 6.2 12.2 6.2 12.2s6.2-7.6 6.2-12.2A6.2 6.2 0 0 0 12 2.8zm0 8.4a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/>')}<span>${tx(site, "directions", "Directions")}</span></a>
   ${ig}
-  <a class="btn btn-solid bar-book" href="${esc(bookLink(site, service))}">Book Now</a>
+  <a class="btn btn-solid bar-book" data-track="book" href="${esc(bookLink(site, service))}">${tx(site, "bookNow", "Book Now")}</a>
 </nav>`;
 }
 
@@ -534,8 +642,23 @@ function slotsScript(site) {
   if(hoursRaw){
     var statusText=openStatus(JSON.parse(hoursRaw));
     if(statusText){
-      document.querySelectorAll("[data-open-status]").forEach(function(node){ node.textContent=statusText; });
+      document.querySelectorAll("[data-open-status]").forEach(function(node){
+        node.setAttribute("data-en", statusText);
+        node.textContent=statusText;
+      });
     }
+  }
+  function esStatus(text){
+    if(!text || document.documentElement.lang!=="es") return text;
+    var days={Sun:"dom",Mon:"lun",Tue:"mar",Wed:"mié",Thu:"jue",Fri:"vie",Sat:"sáb"};
+    if(text==="Open now") return "Abierto ahora";
+    return text.replace(/^Opens ([A-Za-z]+)/, function(_, day){ return "Abre "+(days[day]||day); });
+  }
+  function paintStatus(){
+    document.querySelectorAll("[data-open-status]").forEach(function(node){
+      var en=node.getAttribute("data-en")||node.textContent;
+      node.textContent=esStatus(en);
+    });
   }
   var menu=document.querySelector(".sitemenu");
   var menuBtn=menu&&menu.querySelector(".menu-btn");
@@ -604,12 +727,115 @@ function slotsScript(site) {
       });
     }, {root:track, threshold:0.6});
     slides.forEach(function(slide){ watch.observe(slide); });
+    var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var toggle=document.querySelector(".slide-toggle");
+    var hold={pointer:false,hover:false,focus:false,hidden:false,user:reduce};
+    var timer=null;
+    var idle=null;
+    function blocked(){ return hold.pointer||hold.hover||hold.focus||hold.hidden||hold.user; }
+    function warm(){
+      var imgs=[].slice.call(track.querySelectorAll("img"));
+      if(!imgs.length) return;
+      var index=Math.round(track.scrollLeft/Math.max(track.clientWidth,1));
+      var next=imgs[(index+1)%imgs.length];
+      if(next){ var pre=new Image(); pre.src=next.currentSrc||next.src; }
+    }
+    function advance(){
+      var width=track.clientWidth;
+      var next=track.scrollLeft+width;
+      if(next>=track.scrollWidth-4) track.scrollTo({left:0,behavior:"smooth"});
+      else track.scrollTo({left:next,behavior:"smooth"});
+      warm();
+    }
+    function arm(){
+      clearInterval(timer);
+      if(blocked()||slides.length<2) return;
+      timer=setInterval(advance, 4000);
+    }
+    function resume(){
+      clearTimeout(idle);
+      idle=setTimeout(arm, 5000);
+    }
+    function setUser(on){
+      hold.user=on;
+      clearInterval(timer);
+      if(toggle){
+        toggle.setAttribute("aria-pressed", on?"false":"true");
+        toggle.setAttribute("aria-label", on?"Play slides":"Pause slides");
+        var mark=toggle.querySelector("span");
+        if(mark) mark.textContent=on?"▶":"❚❚";
+      }
+      if(!on) arm();
+    }
+    if(toggle){
+      if(reduce) setUser(true);
+      toggle.addEventListener("click", function(){ setUser(!hold.user); });
+    }
+    track.addEventListener("pointerdown", function(){ hold.pointer=true; clearInterval(timer); });
+    track.addEventListener("pointerup", function(){ hold.pointer=false; resume(); });
+    track.addEventListener("pointercancel", function(){ hold.pointer=false; resume(); });
+    if(window.matchMedia("(hover: hover)").matches){
+      track.addEventListener("mouseenter", function(){ hold.hover=true; clearInterval(timer); });
+      track.addEventListener("mouseleave", function(){ hold.hover=false; resume(); });
+    }
+    track.addEventListener("focusin", function(){ hold.focus=true; clearInterval(timer); });
+    track.addEventListener("focusout", function(){ hold.focus=false; resume(); });
+    document.addEventListener("visibilitychange", function(){
+      hold.hidden=document.hidden;
+      if(document.hidden) clearInterval(timer);
+      else resume();
+    });
+    warm();
+    if(!reduce) arm();
   }
   if(bar && mark && "IntersectionObserver" in window){
     new IntersectionObserver(function(entries){
       bar.classList.toggle("is-scrolled", !entries[0].isIntersecting);
     }).observe(mark);
   }
+  var pack=document.getElementById("i18n-es");
+  var dict=pack?JSON.parse(pack.textContent):null;
+  function applyLang(lang){
+    document.documentElement.lang=lang==="es"?"es":"en";
+    document.querySelectorAll("[data-i18n]").forEach(function(node){
+      var key=node.getAttribute("data-i18n");
+      var en=node.getAttribute("data-en")||"";
+      node.textContent=(lang==="es" && dict && dict[key])?dict[key]:en;
+    });
+    document.querySelectorAll("[data-lang]").forEach(function(button){
+      button.setAttribute("aria-pressed", button.getAttribute("data-lang")===document.documentElement.lang?"true":"false");
+    });
+    var note=document.querySelector("[data-draft-note]");
+    if(note) note.hidden=document.documentElement.lang!=="es";
+    paintStatus();
+    try { localStorage.setItem("tenant-lang", document.documentElement.lang); } catch(err) {}
+  }
+  if(dict){
+    var saved="en";
+    try { saved=localStorage.getItem("tenant-lang")||"en"; } catch(err) {}
+    if(saved==="es") applyLang("es");
+    document.querySelectorAll("[data-lang]").forEach(function(button){
+      button.addEventListener("click", function(){ applyLang(button.getAttribute("data-lang")); });
+    });
+  }
+  document.addEventListener("click", function(event){
+    var el=event.target.closest("[data-track]");
+    if(!el) return;
+    var detail={type:el.getAttribute("data-track"), path:location.pathname};
+    window.dispatchEvent(new CustomEvent("tenant-event", {detail:detail}));
+  });
+  document.querySelectorAll("[data-ig]").forEach(function(link){
+    link.addEventListener("click", function(event){
+      if(!window.matchMedia("(pointer: coarse)").matches) return;
+      var handle=link.getAttribute("data-ig");
+      if(!handle) return;
+      event.preventDefault();
+      var web=link.href;
+      var started=Date.now();
+      window.location.href="instagram://user?username="+encodeURIComponent(handle);
+      setTimeout(function(){ if(Date.now()-started<1500) window.location.href=web; }, 800);
+    });
+  });
   var slug=document.body.getAttribute("data-book");
   var api=${api};
   if(slug && api){
@@ -713,15 +939,15 @@ function businessNode(site) {
     email: site.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: `${STREET}, Suite ${site.suite}`,
-      addressLocality: CITY,
-      addressRegion: REGION,
-      postalCode: POSTAL,
+      streetAddress: `${site.location.street}, Suite ${site.suite}`,
+      addressLocality: site.location.city,
+      addressRegion: site.location.region,
+      postalCode: site.location.postal,
       addressCountry: "US",
     },
-    geo: { "@type": "GeoCoordinates", latitude: LAT, longitude: LNG },
+    geo: { "@type": "GeoCoordinates", latitude: site.location.lat, longitude: site.location.lng },
     openingHoursSpecification: hours,
-    areaServed: AREAS.map((name) => ({ "@type": "City", name })),
+    areaServed: (site.location.areas || []).map((name) => ({ "@type": "City", name })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Services",
@@ -739,14 +965,14 @@ function businessNode(site) {
     },
     containedInPlace: {
       "@type": "HealthAndBeautyBusiness",
-      name: STUDIO,
-      url: STUDIO_SITE + "/",
+      name: site.location.name,
+      url: site.location.site + "/",
       address: {
         "@type": "PostalAddress",
-        streetAddress: STREET,
-        addressLocality: CITY,
-        addressRegion: REGION,
-        postalCode: POSTAL,
+        streetAddress: site.location.street,
+        addressLocality: site.location.city,
+        addressRegion: site.location.region,
+        postalCode: site.location.postal,
         addressCountry: "US",
       },
     },
@@ -765,7 +991,7 @@ function businessNode(site) {
 
 function quickFacts(site) {
   const services = site.services.filter((service) => !service.placeholder).map((service) => `${service.name} (${service.durationMin} min)`).join(", ");
-  return `${site.proName} runs ${site.businessName}. ${site.line} ${locationLine(site.suite)}. Services: ${services}. Hours: ${hoursSentence(site.hours)}. Book at ${site.bookBase}. Phone ${site.phone}. Clients come from ${AREAS.join(", ")}. The suite is in ${CITY}.`;
+  return `${site.proName} runs ${site.businessName}. ${site.line} ${locationLine(site)}. Services: ${services}. Hours: ${hoursSentence(site.hours)}. Book at ${site.bookBase}. Phone ${site.phone}. Clients come from ${(site.location.areas || []).join(", ")}. The suite is in ${site.location.city}.`;
 }
 
 function hoursSentence(hours) {
@@ -824,6 +1050,8 @@ function cssFor(site) {
   --accent:${hex(color.accent)};--accent-ink:${hex(color.accentInk)};
   --bar:${hex(color.bar)};--bar-ink:${hex(color.barInk)};
   --display:${stack(site.fonts.display)};--body:${stack(site.fonts.body)};
+  --space-1:0.25rem;--space-2:0.5rem;--space-3:0.75rem;--space-4:1rem;--space-5:1.5rem;
+  --text-sm:0.85rem;--text-md:1.05rem;--text-lg:1.35rem;--tap:44px;
 }
 ${CSS}`;
 }
@@ -871,13 +1099,13 @@ function srcsetAttr(photo, depth) {
   return items.map((item) => `${depth}assets/${item.src} ${item.w}w`).join(", ");
 }
 
-function frame(photo, depth, eager, compact, sizesOverride) {
+function frame(photo, depth, eager, compact, sizesOverride, site) {
   if (!photo) return "";
   const sizes = sizesOverride || (eager ? "(min-width: 800px) 420px, 92vw" : (compact ? "(min-width: 800px) 240px, 46vw" : "46vw"));
   const avif = photo.sources.filter((item) => item.type === "image/avif");
   const webp = photo.sources.filter((item) => item.type !== "image/avif");
   const loading = eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"';
-  const label = photo.example ? `<span class="ex${compact ? " ex-sm" : ""}">Example photo</span>` : "";
+  const label = photo.example ? `<span class="ex${compact ? " ex-sm" : ""}">${site ? tx(site, "example", "Example photo") : esc("Example photo")}</span>` : "";
   const source = avif.length ? `<source type="image/avif" srcset="${esc(srcsetAttr({ sources: avif, src: photo.src, width: photo.width }, depth))}" sizes="${sizes}">` : "";
   return `<span class="frame">${label}<picture>${source}<img src="${depth}assets/${esc(photo.src)}" srcset="${esc(srcsetAttr({ sources: webp, src: photo.src, width: photo.width }, depth))}" sizes="${sizes}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}"${loading}></picture></span>`;
 }
@@ -935,7 +1163,7 @@ function assertClean(site, packed) {
   const text = Object.values(packed.files).join("\n");
   if (/420[\s-]*9965|18434209965/.test(text)) throw new Error(site.slug + " mentions the studio leasing phone");
   if (!site.showPrices && /\$\s*\d/.test(text)) throw new Error(site.slug + " printed a price while showPrices is off");
-  const line = locationLine(site.suite);
+  const line = locationLine(site);
   for (const [name, file] of Object.entries(packed.files)) {
     if (!name.endsWith(".html")) continue;
     const escaped = line.replace(/ & /g, " &amp; ");

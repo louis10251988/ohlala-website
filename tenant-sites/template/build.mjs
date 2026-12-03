@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -43,6 +44,20 @@ for (const config of configs) {
       const dest = join(out, rel);
       mkdirSync(dirname(dest), { recursive: true });
       cpSync(join(assetRoot, from), dest);
+    }
+    if (config.hero && config.hero.src) {
+      const og = spawnSync("python3", [
+        join(root, "tenant-sites", "template", "og.py"),
+        join(assetRoot, config.hero.src),
+        join(out, "assets", "og.png"),
+        config.businessName,
+        config.colors.bg,
+        config.colors.ink,
+      ], { encoding: "utf8" });
+      if (og.status !== 0) {
+        console.error(og.stderr || og.stdout);
+        process.exit(og.status || 1);
+      }
     }
     console.log(`${mode} ${config.slug} -> ${out}`);
   }

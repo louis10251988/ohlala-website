@@ -1,0 +1,7 @@
+{
+  "scripts": {
+    "new-tenant": "node tenant-sites/template/new-tenant.mjs",
+    "check-tenants": "node tenant-sites/template/validate.mjs && node tenant-sites/template/validate.mjs --file tenant-sites/template/fixtures/bad-tenant.json --expect-fail",
+    "build-tenants": "node tenant-sites/template/build.mjs"
+  }
+}
