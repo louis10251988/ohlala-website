@@ -169,7 +169,7 @@ ${kind === "home" && site.hero ? `<link rel="preload" as="image" href="${depth}a
 <style>${cssFor(site).replace(/<\/style/gi, "<\\/style")}</style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
-<body class="layout-${site.layout}" data-book="${esc(site.bookingSlug)}">
+<body class="layout-${site.layout}" data-book="${esc(site.bookingSlug)}"${hoursAttr(site)}>
 ${site.demo ? `<p class="demo-flag">Demo site. ${esc(site.businessName)} is made up.</p>` : ""}
 <a class="skip" href="#main">Skip to content</a>
 ${topBar(site, depth, kind)}
@@ -220,8 +220,26 @@ function menuMark(kind) {
   return kind;
 }
 
-function menuControl(className) {
-  return `<span class="${className}"><span class="burger" aria-hidden="true"></span>Menu</span>`;
+function menuIcon() {
+  return `<span class="burger" aria-hidden="true"></span>`;
+}
+
+function statusSlot() {
+  return `<p class="status-slot"><span data-open-status></span></p>`;
+}
+
+function confirmedHours(site) {
+  return (site.hours || []).some((row) => row && row.day && row.opens && row.closes);
+}
+
+function hoursAttr(site) {
+  if (!confirmedHours(site)) return "";
+  const rows = site.hours.map((row) => ({
+    day: String(row.day || ""),
+    opens: String(row.opens || ""),
+    closes: String(row.closes || ""),
+  }));
+  return ` data-hours="${esc(JSON.stringify(rows))}"`;
 }
 
 function topBar(site, depth, kind) {
@@ -232,17 +250,21 @@ function topBar(site, depth, kind) {
     const here = item.id === current ? ` aria-current="page"` : "";
     return `<a href="${esc(menuHref(depth, item))}"${here}>${esc(item.label)}</a>`;
   }).join("");
+  const status = confirmedHours(site) ? statusSlot() : "";
+  const book = `<a class="menu-book" href="${esc(bookLink(site, service))}">Book Now</a>`;
   return `<header class="topbar">
   <div class="topbar-inner">
     <a class="topbar-brand" href="${depth || "./"}">${mark}<span class="topbar-name">${esc(site.businessName)}</span></a>
-    <div class="sitemenu">
-      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu">${menuControl("menu-face")}</button>
-      <details class="menu-fallback">
-        <summary class="menu-summary">${menuControl("menu-face")}</summary>
-        <nav id="site-menu" class="menu-panel" aria-label="Pages">${links}</nav>
-      </details>
+    <div class="topbar-tools">
+      <a class="topbar-book btn btn-solid" href="${esc(bookLink(site, service))}">Book Now</a>
+      <div class="sitemenu">
+        <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">${menuIcon()}</button>
+        <details class="menu-fallback">
+          <summary class="menu-summary" aria-label="Menu">${menuIcon()}</summary>
+          <nav id="site-menu" class="menu-panel" aria-label="Pages">${status}${links}${book}</nav>
+        </details>
+      </div>
     </div>
-    <a class="topbar-book btn btn-solid" href="${esc(bookLink(site, service))}">Book Now</a>
   </div>
 </header>
 <div class="scrollmark" aria-hidden="true"></div>`;
@@ -255,10 +277,25 @@ ${about(site)}
 }
 
 function sectionBody(site, kind, depth) {
-  if (kind === "gallery") return galleryBody(site, depth);
-  if (kind === "services") return servicesBody(site, depth);
-  if (kind === "faq") return faqBlock(site);
-  return location(site);
+  const main = kind === "gallery"
+    ? galleryBody(site, depth)
+    : kind === "services"
+      ? servicesBody(site, depth)
+      : kind === "faq"
+        ? faqBlock(site)
+        : location(site);
+  return `${main}${nextStep(site, kind, depth)}`;
+}
+
+function nextStep(site, kind, depth) {
+  const service = site.services.find((item) => item.slug === site.heroService) || site.services[0];
+  if (kind === "gallery" && sectionReady(site, "services")) {
+    return `<p class="next-step"><a href="${depth}services/">Services</a></p>`;
+  }
+  if (kind === "services" || kind === "faq" || kind === "location") {
+    return `<p class="next-step"><a href="${esc(bookLink(site, service))}">Book Now</a></p>`;
+  }
+  return "";
 }
 
 function serviceBody(site, service) {
@@ -443,12 +480,14 @@ function faqBlock(site) {
 }
 
 function location(site) {
+  const tips = String(site.parking || "").trim();
   return `<section id="location" class="where">
   <h1>Location</h1>
+  ${confirmedHours(site) ? statusSlot() : ""}
   <p>${esc(locationLine(site.suite))}.</p>
-  ${site.parking ? `<p>${esc(site.parking)}</p>` : ""}
+  ${tips ? `<p>${esc(tips)}</p>` : ""}
   ${hoursTable(site)}
-  <p id="directions"><a class="btn btn-solid" href="${DIRECTIONS}">Directions</a></p>
+  <p id="directions"><a class="btn btn-solid" href="${DIRECTIONS}">Map</a></p>
 </section>`;
 }
 
@@ -478,12 +517,57 @@ function slotsScript(site) {
   const api = JSON.stringify(site.apiOrigin);
   return `<script>
 (function(){
+  function openStatus(rows){
+    var order=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    var short={Sunday:"Sun",Monday:"Mon",Tuesday:"Tue",Wednesday:"Wed",Thursday:"Thu",Friday:"Fri",Saturday:"Sat"};
+    var by={};
+    rows.forEach(function(row){ if(row&&row.day) by[row.day]=row; });
+    var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"long",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+    var part=function(type){ return parts.find(function(item){ return item.type===type; }).value; };
+    var today=part("weekday");
+    var now=Number(part("hour"))*60+Number(part("minute"));
+    function mins(value){
+      if(!value) return null;
+      var bits=String(value).split(":");
+      return Number(bits[0])*60+Number(bits[1]||0);
+    }
+    function label(value){
+      var bits=String(value).split(":");
+      var hour=Number(bits[0]);
+      var minute=Number(bits[1]||0);
+      var suffix=hour>=12?"PM":"AM";
+      var h12=hour%12||12;
+      return minute? h12+":"+(minute<10?"0":"")+minute+" "+suffix : h12+" "+suffix;
+    }
+    var todayRow=by[today];
+    var open=todayRow?mins(todayRow.opens):null;
+    var close=todayRow?mins(todayRow.closes):null;
+    if(open!=null && close!=null && now>=open && now<close) return "Open now";
+    var start=order.indexOf(today);
+    if(start<0) return "";
+    for(var step=0; step<7; step++){
+      var name=order[(start+step)%7];
+      var row=by[name];
+      var at=row?mins(row.opens):null;
+      if(at==null) continue;
+      if(step===0 && now>=at) continue;
+      return "Opens "+short[name]+" "+label(row.opens);
+    }
+    return "";
+  }
   if (/[?&]draft=1(?:&|$)/.test(location.search)) {
     document.querySelectorAll(".draft").forEach(function(node){ node.hidden = false; });
   }
   var bar=document.querySelector(".topbar");
   var mark=document.querySelector(".scrollmark");
   document.documentElement.classList.add("js");
+  var hoursRaw=document.body.getAttribute("data-hours");
+  if(hoursRaw){
+    var statusText=openStatus(JSON.parse(hoursRaw));
+    if(statusText){
+      document.querySelectorAll("[data-open-status]").forEach(function(node){ node.textContent=statusText; });
+    }
+  }
   var menu=document.querySelector(".sitemenu");
   var menuBtn=menu&&menu.querySelector(".menu-btn");
   var menuNav=document.getElementById("site-menu");
