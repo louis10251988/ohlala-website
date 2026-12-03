@@ -54,6 +54,7 @@ for (const config of configs) {
         config.colors.bg,
         config.colors.ink,
         config.hero.example === false ? "0" : "1",
+        config.logo && config.logo.src ? join(assetRoot, config.logo.src) : "",
       ], { encoding: "utf8" });
       if (og.status !== 0) {
         console.error(og.stderr || og.stdout);

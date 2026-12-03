@@ -1,6 +1,6 @@
 # Cultural Hair Care
 
-> Fer Cevallos runs Cultural Hair Care. Fer Cevallos specializes in haircuts for curly hair of all textures. English and Spanish. Inside Oh La La Salon & Studios, 4498 Ladson Rd, Suite 12, Summerville SC. Services: Curly Haircut (60 min), Curly Haircut & Styling (90 min), Curly Hair Wash & Style (60 min), Curl Definition Treatment (45 min), Hair Hydration Treatment (45 min). Hours: Monday 9:00 AM–6:00 PM, Tuesday 9:00 AM–6:00 PM, Wednesday 9:00 AM–6:00 PM, Thursday 9:00 AM–6:00 PM, Friday 9:00 AM–6:00 PM, Saturday 9:00 AM–3:00 PM, Sunday closed. Book at /book/cultural-hair-care. Phone (843) 934-5000. Clients come from Summerville, Ladson, North Charleston. The suite is in Summerville.
+> Fer Cevallos runs Cultural Hair Care. Fer Cevallos specializes in haircuts for curly hair of all textures. English and Spanish. Inside Oh La La Salon & Studios, 4498 Ladson Rd, Suite 12, Summerville, SC 29485. Services: Curly Haircut (60 min), Curly Haircut & Styling (90 min), Curly Hair Wash & Style (60 min), Curl Definition Treatment (45 min), Hair Hydration Treatment (45 min). Hours: Monday 9:00 AM–6:00 PM, Tuesday 9:00 AM–6:00 PM, Wednesday 9:00 AM–6:00 PM, Thursday 9:00 AM–6:00 PM, Friday 9:00 AM–6:00 PM, Saturday 9:00 AM–3:00 PM, Sunday closed. Book at /book/cultural-hair-care. Phone (843) 934-5000. Clients come from Summerville, Ladson, North Charleston. The suite is in Summerville.
 
 ## Services
 - Curly Haircut (60 min): https://culturalhaircare-example.com/services/curly-haircut/ — book /book/cultural-hair-care?service=curly-haircut
@@ -21,7 +21,7 @@ Q: How long should I plan?
 A: Each service lists its time. A curly haircut is 60 minutes. A curly haircut and styling is 90 minutes.
 
 Q: Do you speak Spanish?
-A: Yes. English and Spanish.
+A: Yes. Fer speaks English and Spanish.
 
 ## Contact
 Phone: (843) 934-5000

@@ -10,7 +10,8 @@ const schemaTypes = new Set(["HairSalon", "NailSalon", "BeautySalon"]);
 
 export function validateTenant(config, locations) {
   const errors = [];
-  const need = ["slug", "businessName", "proName", "suite", "locationId", "schemaType", "phone", "phoneTel"];
+  const need = ["slug", "businessName", "proName", "locationId", "schemaType", "phone", "phoneTel"];
+  if (config.suite != null && typeof config.suite !== "string" && typeof config.suite !== "number") errors.push("suite must be text");
   for (const key of need) {
     if (!String(config[key] || "").trim()) errors.push(`Missing ${key}`);
   }
@@ -43,8 +44,6 @@ export function validateTenant(config, locations) {
     }
     if (close <= open) errors.push(`${row.day} closes before it opens`);
   }
-  const es = config.i18n && config.i18n.es;
-  if (es && !["draft", "reviewed"].includes(es.status)) errors.push("i18n.es.status must be draft or reviewed");
   return errors;
 }
 

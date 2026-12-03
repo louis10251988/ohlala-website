@@ -16,7 +16,7 @@ node tenant-sites/template/build.mjs --slug studio-name
 
 Colors that fail contrast are replaced at build with a readable fallback. Fix them in the tenant file so CI stays green.
 
-Spanish copy lives in `i18n.es`. `"status": "draft"` shows the language toggle and “Traducción en revisión” on preview builds only. Set `"status": "reviewed"` before a production build should show it.
+`spokenLanguages` is a fact about the stylist, such as English and Spanish. The site itself stays English.
 
 Book, Call, Directions, and Instagram taps dispatch `tenant-event` on `window` with `{ type, path }`. No cookies and no personal data. To connect Cloudflare Web Analytics later, listen for that event. This repo does not load the analytics script.
 

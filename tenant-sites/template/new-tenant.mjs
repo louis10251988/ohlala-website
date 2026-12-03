@@ -42,12 +42,12 @@ const next = {
   line: "",
   showPrices: false,
   languages: ["English"],
-  i18n: undefined,
+  spokenLanguages: ["English"],
   socials: {},
   services: [],
   hours: sample.hours,
+  logo: { type: "wordmark", lines: [name] },
 };
-delete next.i18n;
 writeFileSync(dest, `${JSON.stringify(next, null, 2)}\n`);
 const locations = new Map([[locationId, loadLocation(locationId)]]);
 const errors = validateTenant(next, locations);

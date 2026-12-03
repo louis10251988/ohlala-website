@@ -2,6 +2,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 src, dest, name, bg, ink, example = sys.argv[1:7]
+logo = sys.argv[7] if len(sys.argv) > 7 and sys.argv[7] else ""
 photo = Image.open(src).convert("RGB")
 width, height = 1200, 630
 scale = max(width / photo.width, (height - 120) / photo.height)
@@ -17,7 +18,14 @@ try:
     font = ImageFont.load_default(42)
 except TypeError:
     font = ImageFont.load_default()
-draw.text((48, height - 84), name[:42], fill=ink, font=font)
+text_x = 48
+if logo:
+    mark = Image.open(logo).convert("RGBA")
+    target = 78
+    mark = mark.resize((int(mark.width * target / mark.height), target))
+    canvas.paste(mark, (36, height - 120 + (120 - target) // 2), mark)
+    text_x = 36 + mark.width + 28
+draw.text((text_x, height - 84), name[:42], fill=ink, font=font)
 if example == "1":
     try:
         small = ImageFont.load_default(22)

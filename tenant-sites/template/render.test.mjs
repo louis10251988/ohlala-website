@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { buildSite } from "./render.mjs";
+import { buildSite, groupHours } from "./render.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const leasing = /420[\s-]*9965|18434209965/;
@@ -62,6 +62,25 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.match(preview.files["index.html"], /areaServed/);
   assert.match(preview.files["index.html"], /Example photo/);
   assert.match(preview.files["index.html"], /Private suite at Oh La La/);
+  assert.match(preview.files["index.html"], /class="trust-mark">Inside Oh La La Salon &amp; Studios</);
+  assert.match(preview.files["index.html"], /class="trust-address">4498 Ladson Rd, Suite 12, Summerville, SC 29485</);
+  assert.match(preview.files["index.html"], /class="loc-status"/);
+  assert.match(preview.files["index.html"], /data-place-status/);
+  assert.match(preview.files["index.html"], /Mon–Fri/);
+  assert.match(preview.files["index.html"], /9 AM–6 PM/);
+  assert.match(preview.files["index.html"], /Sat/);
+  assert.match(preview.files["index.html"], /3 PM/);
+  assert.match(preview.files["index.html"], /Sun/);
+  assert.match(preview.files["index.html"], /Closed/);
+  assert.match(preview.files["index.html"], /class="loc-actions"/);
+  assert.match(preview.files["index.html"], /data-track="directions"/);
+  assert.match(preview.files["index.html"], /data-track="call"/);
+  assert.match(preview.files["index.html"], /"address2":"Suite 12"/);
+  assert.doesNotMatch(preview.files["index.html"], />Map</);
+  assert.match(preview.files["index.html"], /topbar-logo/);
+  assert.match(preview.files["index.html"], /Do you speak Spanish/);
+  assert.doesNotMatch(preview.files["index.html"], /Traducci/);
+  assert.match(preview.files["index.html"], /lang="en"/);
   assert.doesNotMatch(preview.files["index.html"], /Licensed pro/);
   assert.match(preview.files["index.html"], /rel="preload" as="image"/);
   assert.match(preview.files["index.html"], /viewport-fit=cover/);
@@ -114,13 +133,43 @@ test("petal nail studio is a different demo brand", () => {
   assert.match(preview.files["assets/site.css"], /Gill Sans/);
   assert.doesNotMatch(preview.files["assets/site.css"], /Palatino/);
   assert.match(preview.files["index.html"], /https:\/\/petalnails-example.com\//);
-  assert.match(preview.files["index.html"], /class="topbar-mark"/);
+  assert.match(preview.files["index.html"], /class="topbar-name"/);
+  assert.match(preview.files["index.html"], /Petal Nail Studio/);
   const quiet = structuredClone(config);
   quiet.socials = { ...config.socials, instagram: "" };
   const bare = buildSite(quiet, "preview").files["index.html"];
   assert.doesNotMatch(bare, />Instagram</);
   assert.match(bare, />Call</);
   assert.match(bare, />Directions</);
+});
+
+test("hours merge consecutive days that share a schedule", () => {
+  const groups = groupHours([
+    { day: "Monday", opens: "09:00", closes: "18:00" },
+    { day: "Tuesday", opens: "09:00", closes: "18:00" },
+    { day: "Wednesday", opens: "09:00", closes: "18:00" },
+    { day: "Thursday", opens: "09:00", closes: "18:00" },
+    { day: "Friday", opens: "09:00", closes: "18:00" },
+    { day: "Saturday", opens: "09:00", closes: "15:00" },
+    { day: "Sunday", opens: "", closes: "" },
+  ]);
+  assert.deepEqual(groups.map((group) => `${group.label} ${group.hours}`), [
+    "Mon\u2013Fri 9 AM\u20136 PM",
+    "Sat 9 AM\u20133 PM",
+    "Sun Closed",
+  ]);
+  assert.deepEqual(groups[0].days, ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]);
+});
+
+test("an empty suite stays out of the address and schema", () => {
+  const config = load("petal-nail-studio");
+  config.suite = "";
+  config.faq = [{ q: "Where?", a: "Inside the salon on Ladson Rd." }];
+  const html = buildSite(config, "preview").files["index.html"];
+  assert.match(html, /class="trust-address">4498 Ladson Rd, Summerville, SC 29485</);
+  assert.doesNotMatch(html, /Suite 18/);
+  assert.doesNotMatch(html, /address2/);
+  assert.match(html, /"streetAddress":"4498 Ladson Rd"/);
 });
 
 test("the two sites do not share a palette", () => {
