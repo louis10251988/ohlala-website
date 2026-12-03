@@ -1,7 +1,7 @@
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
-src, dest, name, bg, ink = sys.argv[1:6]
+src, dest, name, bg, ink, example = sys.argv[1:7]
 photo = Image.open(src).convert("RGB")
 width, height = 1200, 630
 scale = max(width / photo.width, (height - 120) / photo.height)
@@ -18,4 +18,15 @@ try:
 except TypeError:
     font = ImageFont.load_default()
 draw.text((48, height - 84), name[:42], fill=ink, font=font)
+if example == "1":
+    try:
+        small = ImageFont.load_default(22)
+    except TypeError:
+        small = ImageFont.load_default()
+    label = "EXAMPLE PHOTO"
+    box = draw.textbbox((0, 0), label, font=small)
+    pad = 14
+    x, y = 36, height - 120 - (box[3] - box[1]) - 28
+    draw.rounded_rectangle((x, y, x + (box[2] - box[0]) + pad * 2, y + (box[3] - box[1]) + pad), radius=6, fill="#1B1916")
+    draw.text((x + pad, y + pad // 2), label, fill="#FFF8F4", font=small)
 canvas.save(dest, "PNG")

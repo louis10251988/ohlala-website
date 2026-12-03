@@ -53,6 +53,7 @@ for (const config of configs) {
         config.businessName,
         config.colors.bg,
         config.colors.ink,
+        config.hero.example === false ? "0" : "1",
       ], { encoding: "utf8" });
       if (og.status !== 0) {
         console.error(og.stderr || og.stdout);

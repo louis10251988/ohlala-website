@@ -655,7 +655,13 @@ details p { margin: 0 0 0.7rem; }
 .trust-mark { font-weight: 600; margin: 0.35rem 0 0.15rem; }
 .trust-address { margin: 0 0 0.6rem; color: var(--muted); font-size: var(--text-sm); }
 .draft-note { margin: 0.35rem 0 0; color: var(--muted); font-size: var(--text-sm); }
-.hero-status { margin-top: 0.15rem; }
+.hero-status,
+.js .hero-status {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
 .hero .ex {
   font-size: 0.58rem;
   letter-spacing: 0.02em;
