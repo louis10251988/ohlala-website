@@ -1,44 +1,34 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadLocation, normalizeIntake } from "./load.mjs";
 
-const HERE = dirname(fileURLToPath(import.meta.url));
+export { loadLocation };
 
-const STUDIO = "Oh La La Salon & Studios";
-const STREET = "4498 Ladson Rd";
-const CITY = "Summerville";
-const REGION = "SC";
-const POSTAL = "29485";
-const LAT = 32.958014;
-const LNG = -80.15923;
-const STUDIO_SITE = "https://ohlalasalonstudio.com";
-const DIRECTIONS = "https://www.google.com/maps/search/?api=1&query=Oh+La+La+Salon+%26+Studios+4498+Ladson+Rd+Summerville+SC+29485";
-const AREAS = ["Summerville", "Ladson", "North Charleston"];
+export const LOGO_SLOT = 260;
 
 const CSS = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "site.css"), "utf8");
-
-export function loadLocation(id) {
-  const file = join(HERE, "..", "locations", `${id}.json`);
-  return JSON.parse(readFileSync(file, "utf8"));
-}
 
 const DAY_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const DAY_SHORT = { Monday: "Mon", Tuesday: "Tue", Wednesday: "Wed", Thursday: "Thu", Friday: "Fri", Saturday: "Sat", Sunday: "Sun" };
 
 export function suiteText(site) {
   const suite = String(site && site.suite != null ? site.suite : "").trim();
-  return suite ? `Suite ${suite}` : "";
+  if (!suite || /^none$/i.test(suite)) return "";
+  return `Suite ${suite}`;
 }
 
 export function addressLine(site) {
-  const loc = (site && site.location) || { street: STREET, city: CITY, region: REGION, postal: POSTAL };
+  const loc = site && site.location;
+  if (!loc || !loc.street) throw new Error("Missing location");
   const suite = suiteText(site);
   const street = suite ? `${loc.street}, ${suite}` : loc.street;
   return `${street}, ${loc.city}, ${loc.region} ${loc.postal}`;
 }
 
 export function locationLine(site) {
-  const loc = (site && site.location) || { name: STUDIO };
+  const loc = site && site.location;
+  if (!loc || !loc.name) throw new Error("Missing location");
   return `Inside ${loc.name}, ${addressLine(site)}`;
 }
 
@@ -70,7 +60,8 @@ function ogImage(site, depth) {
 }
 
 function mapsLink(site) {
-  const loc = site.location;
+  const loc = site.location || {};
+  if (loc.map) return String(loc.map);
   const query = `${loc.name} ${loc.street} ${loc.city} ${loc.region} ${loc.postal}`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
@@ -102,7 +93,7 @@ function safeColors(colors) {
 }
 
 export function buildSite(config, mode) {
-  const site = normalize(config, mode);
+  const site = normalize(normalizeIntake(config), mode);
   const files = {
     "assets/site.css": cssFor(site),
     "assets/favicon.svg": favicon(site),
@@ -154,6 +145,10 @@ function normalize(config, mode) {
     image: imageOf(service.image),
   }));
   const bookPath = `/book/${bookingSlug}`;
+  const location = config.location && config.location.street
+    ? config.location
+    : loadLocation(required(config.locationId, "location id"));
+  const bookingOrigin = String(location.site || "").replace(/\/$/, "");
   return {
     ...config,
     slug,
@@ -163,13 +158,13 @@ function normalize(config, mode) {
     showPrices: config.showPrices === true,
     services,
     mode,
-    noindex: mode === "preview",
-    bookBase: mode === "standalone" ? `${STUDIO_SITE}${bookPath}` : bookPath,
-    apiOrigin: mode === "standalone" ? STUDIO_SITE : "",
+    noindex: mode === "preview" || config.demo === true,
+    bookBase: mode === "standalone" ? `${bookingOrigin}${bookPath}` : bookPath,
+    apiOrigin: mode === "standalone" ? bookingOrigin : "",
     hours: config.hours || [],
     languages: config.languages || [],
     spokenLanguages: config.spokenLanguages || config.languages || [],
-    location: loadLocation(required(config.locationId, "location id")),
+    location,
     payments: config.payments || [],
     socials: config.socials || {},
     reviews: config.reviewsReal ? (config.reviews || []) : [],
@@ -224,11 +219,12 @@ function page(site, view) {
   const service = view.service;
   const depth = kind === "home" ? "" : kind === "service" ? "../../" : "../";
   const path = kind === "home" ? "" : kind === "service" ? `services/${service.slug}/` : `${kind}/`;
+  const place = `${site.location.city}, ${site.location.region}`;
   const title = kind === "home"
-    ? `${site.proName} | ${site.businessName} | ${CITY}, ${REGION}`
+    ? `${site.proName} | ${site.businessName} | ${place}`
     : kind === "service"
-      ? `${service.name} | ${site.businessName} | ${CITY}, ${REGION}`
-      : `${labelFor(kind)} | ${site.businessName} | ${CITY}, ${REGION}`;
+      ? `${service.name} | ${site.businessName} | ${place}`
+      : `${labelFor(kind)} | ${site.businessName} | ${place}`;
   const description = metaDescription(site, kind, service);
   const canonical = site.origin + "/" + path;
   const body = kind === "home" ? homeBody(site) : serviceBody(site, service);
@@ -343,9 +339,10 @@ function hoursAttr(site) {
 
 function logoPicture(site, depth) {
   const logo = site.logo;
-  if (!logo || !logo.src) return "";
+  if (!logo || !logo.src || logo.fits === false) return "";
   const height = 40;
   const width = Math.round(height * Number(logo.width) / Number(logo.height));
+  if (!Number.isFinite(width) || width > LOGO_SLOT) return "";
   const avif = logo.avif ? `<source type="image/avif" srcset="${depth}assets/${esc(logo.avif)}">` : "";
   const webp = logo.webp ? `<source type="image/webp" srcset="${depth}assets/${esc(logo.webp)}">` : "";
   return `<picture class="topbar-logo">${avif}${webp}<img src="${depth}assets/${esc(logo.src)}" width="${width}" height="${height}" alt="${esc(site.businessName)}" decoding="async"></picture>`;
@@ -393,7 +390,7 @@ function serviceBody(site, service) {
 
 function hero(site) {
   const trust = [
-    site.privateSuite ? "Private suite at Oh La La Salon & Studios." : "",
+    site.privateSuite ? `Private suite at ${site.location.name}.` : "",
     site.licensed ? "Licensed pro." : "",
   ].filter(Boolean).join(" ");
   const intro = String(site.tagline || "").trim() || site.line || site.bio;
@@ -552,7 +549,10 @@ function faqBlock(site) {
 }
 
 function location(site) {
-  const tips = String(site.parking || "").trim();
+  const tips = [site.parking, site.location && site.location.parking, site.location && site.location.entry]
+    .map((item) => String(item || "").trim())
+    .filter((item, index, list) => item && list.indexOf(item) === index)
+    .join(" ");
   const loc = site.location;
   const status = confirmedHours(site)
     ? `<p class="loc-status"><span class="dot" aria-hidden="true"></span><span data-place-status></span></p>`
@@ -1164,9 +1164,17 @@ function safeHttp(value) {
   return "";
 }
 
+function blockedPhone(raw) {
+  const digits = String(raw || "").replace(/\D/g, "");
+  if (digits.length < 7) return null;
+  const local = digits.slice(-7).split("").join("[\\s\\-().]*");
+  return new RegExp(`${local}|${digits}`);
+}
+
 function assertClean(site, packed) {
   const text = Object.values(packed.files).join("\n");
-  if (/420[\s-]*9965|18434209965/.test(text)) throw new Error(site.slug + " mentions the studio leasing phone");
+  const blocked = blockedPhone(site.location && site.location.leasingPhone);
+  if (blocked && blocked.test(text)) throw new Error(site.slug + " mentions the studio leasing phone");
   if (!site.showPrices && /\$\s*\d/.test(text)) throw new Error(site.slug + " printed a price while showPrices is off");
   const line = locationLine(site);
   for (const [name, file] of Object.entries(packed.files)) {

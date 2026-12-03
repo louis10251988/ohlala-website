@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { buildSite, groupHours } from "./render.mjs";
+import { buildSite, groupHours, loadLocation } from "./render.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const leasing = /420[\s-]*9965|18434209965/;
@@ -170,6 +170,27 @@ test("an empty suite stays out of the address and schema", () => {
   assert.doesNotMatch(html, /Suite 18/);
   assert.doesNotMatch(html, /address2/);
   assert.match(html, /"streetAddress":"4498 Ladson Rd"/);
+});
+
+test("a location edit reaches every tenant that uses it", () => {
+  const fer = load("cultural-hair-care");
+  const petal = load("petal-nail-studio");
+  assert.equal(fer.locationId, "summerville");
+  assert.equal(petal.locationId, fer.locationId);
+  const moved = {
+    ...loadLocation("summerville"),
+    name: "Example Salon",
+    street: "100 Example Ave",
+    map: "https://maps.example/moved",
+  };
+  for (const config of [fer, petal]) {
+    const html = buildSite({ ...config, location: moved }, "preview").files["index.html"];
+    assert.match(html, /class="trust-mark">Inside Example Salon</);
+    assert.match(html, /class="trust-address">100 Example Ave/);
+    assert.match(html, /https:\/\/maps\.example\/moved/);
+    assert.doesNotMatch(html, /class="trust-address">4498 Ladson Rd/);
+    assert.match(html, /"streetAddress":"100 Example Ave/);
+  }
 });
 
 test("the two sites do not share a palette", () => {

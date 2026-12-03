@@ -1,7 +1,11 @@
 {
   "scripts": {
     "new-tenant": "node tenant-sites/template/new-tenant.mjs",
-    "check-tenants": "node tenant-sites/template/validate.mjs && node tenant-sites/template/validate.mjs --file tenant-sites/template/fixtures/bad-tenant.json --expect-fail",
-    "build-tenants": "node tenant-sites/template/build.mjs"
+    "check-tenants": "node tenant-sites/template/validate.mjs && node --test tenant-sites/template/render.test.mjs tenant-sites/template/gate.test.mjs",
+    "build-tenants": "node tenant-sites/template/build.mjs",
+    "check-lighthouse": "node tenant-sites/template/lighthouse-budget.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.8.3"
   }
 }

@@ -1,11 +1,11 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadTenants } from "./load.mjs";
 import { buildSite } from "./render.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const tenantsDir = join(root, "tenant-sites", "tenants");
 const assetRoot = join(root, "tenant-sites", "assets");
 
 const args = process.argv.slice(2);
@@ -17,11 +17,7 @@ function flag(name) {
 const only = flag("--slug");
 const modeFlag = flag("--mode");
 const modes = modeFlag ? [modeFlag] : ["preview", "standalone"];
-const configs = readdirSync(tenantsDir)
-  .filter((name) => name.endsWith(".json"))
-  .sort()
-  .map((name) => JSON.parse(readFileSync(join(tenantsDir, name), "utf8")))
-  .filter((config) => !only || config.slug === only);
+const configs = loadTenants().filter((config) => !only || config.slug === only);
 
 if (!configs.length) {
   console.error("No tenant config matched.");
@@ -106,8 +102,8 @@ function esc(value) {
   }[char]));
 }
 
-if (!only && modes.includes("preview")) {
-  const links = configs.map((config) => {
+if (modes.includes("preview")) {
+  const links = loadTenants().map((config) => {
     const note = config.demo ? "Demo brand" : "Real listing";
     return `<li><a href="${esc(config.slug)}/">${esc(config.businessName)}</a> — ${note}. <a href="/book/${esc(config.bookingSlug)}">Book</a></li>`;
   }).join("");

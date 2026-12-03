@@ -1,0 +1,128 @@
+# Tenant intake. Copy this file to tenants/<slug>.yaml and fill the blanks.
+# Then run: npm run new-tenant -- tenant-sites/tenants/<slug>.yaml
+# Use only words and photos the tenant approved. Do not invent prices or reviews.
+# Lines that start with # are notes. The build ignores this template file.
+
+# Short web address for the folder. Lowercase, dashes only. Example: marigold-lash
+slug: studio-name
+
+# Which Oh La La salon. Must match a file in locations/. Example: summerville
+locationId: summerville
+
+# true only for a made-up sample. A real tenant is false.
+demo: false
+
+# Name on the sign, and the stylist's name.
+businessName: Studio Name
+proName: Stylist Name
+
+# One line about the work. Example: Curly hair specialist
+specialty: Specialty
+
+# HairSalon, NailSalon, or BeautySalon.
+schemaType: BeautySalon
+
+# Leave false. Do not type prices anywhere in this file.
+showPrices: false
+
+# Suite number at this salon, or none if the location has no suite.
+suite: ""
+
+# The tenant's own phone. Never the salon leasing line.
+phone: "(843) 555-0100"
+
+# Sample host until the Owner buys the real domain.
+domain: studio-example.com
+email: hello@studio-example.com
+
+# Book button opens /book/<booking link> on the salon site.
+booking: studio-name
+
+# Languages the stylist speaks. This does not translate the website.
+languagesSpoken:
+  - English
+
+socials:
+  instagram: ""
+
+# Brand colors as #RRGGBB. Text must be easy to read on the background.
+colors:
+  bg: "#F4EFE8"
+  ink: "#1B1916"
+  muted: "#5C5148"
+  line: "#DDD4C8"
+  card: "#FBF8F4"
+  soft: "#E7DDD2"
+  accent: "#6E2F2A"
+  accentInk: "#FFF8F4"
+  bar: "#F4EFE8"
+  barInk: "#1B1916"
+
+fonts:
+  display: "Palatino Linotype, Palatino, Georgia, serif"
+  body: "Avenir Next, Segoe UI, Helvetica, Arial, sans-serif"
+
+# Logo. wordmark: true draws the business name and scales it to the top bar.
+# It never cuts a letter off. If the name cannot fit, the bar uses the name as text.
+# Or set source to a logo file. A file wider than the bar is scaled down, not cropped.
+logo:
+  wordmark: true
+
+# Weekly hours. Use 24-hour times like 09:00. A closed day has empty opens and closes.
+# Do not give the same day two overlapping shifts.
+hours:
+  - day: Monday
+    opens: "09:00"
+    closes: "17:00"
+  - day: Tuesday
+    opens: "09:00"
+    closes: "17:00"
+  - day: Wednesday
+    opens: "09:00"
+    closes: "17:00"
+  - day: Thursday
+    opens: "09:00"
+    closes: "17:00"
+  - day: Friday
+    opens: "09:00"
+    closes: "17:00"
+  - day: Saturday
+    opens: ""
+    closes: ""
+  - day: Sunday
+    opens: ""
+    closes: ""
+
+# Services. Leave price off. minutes is how long the visit lasts.
+services:
+  - slug: signature-visit
+    name: Signature visit
+    minutes: 60
+    includes: What this visit includes, in the tenant's words.
+
+# Photos. isExample true until the tenant gives a real photo of their own work.
+# Example photos always show an Example label on the page.
+photos:
+  hero:
+    file: studio-name/hero.webp
+    width: 640
+    height: 400
+    alt: Example photo. Describe the picture.
+    isExample: true
+  before:
+    file: studio-name/before.webp
+    width: 280
+    height: 280
+    alt: Example photo. Before.
+    isExample: true
+  after:
+    file: studio-name/after.webp
+    width: 280
+    height: 280
+    alt: Example photo. After.
+    isExample: true
+
+# Short answers the tenant approved. No prices. No made-up reviews.
+faq:
+  - q: Where do I go?
+    a: Use the address from the location file.

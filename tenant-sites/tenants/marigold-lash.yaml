@@ -1,0 +1,138 @@
+# Made-up lash studio. Avery Quinn is not a real person.
+# Built only to prove a new tenant can come from this file.
+
+slug: marigold-lash
+locationId: summerville
+demo: true
+businessName: Marigold Lash Room
+proName: Avery Quinn
+specialty: Lash and brow studio · Demo
+schemaType: BeautySalon
+showPrices: false
+suite: "7"
+phone: "(843) 555-0198"
+domain: marigoldlash-example.com
+email: hello@marigoldlash-example.com
+booking: marigold-lash
+languagesSpoken:
+  - English
+bio: "Marigold Lash Room is a made-up lash and brow studio used to show how a
+  new tenant site is built. Avery Quinn is not a real person and does not rent a
+  suite at Oh La La Salon & Studios."
+line: "Avery Quinn is a made-up lash and brow pro for this demo. English."
+privateSuite: true
+licensed: false
+socials:
+  instagram: https://www.instagram.com/marigoldlash.example
+colors:
+  bg: "#FBF7F4"
+  ink: "#241816"
+  muted: "#5C463F"
+  line: "#E6D9D2"
+  card: "#FFFCF9"
+  soft: "#F3E6E0"
+  accent: "#7A3044"
+  accentInk: "#FFF7F8"
+  bar: "#241816"
+  barInk: "#FFF7F8"
+fonts:
+  display: "Palatino Linotype, Palatino, Georgia, serif"
+  body: "Avenir Next, Segoe UI, Helvetica, Arial, sans-serif"
+layout: editorial
+logo:
+  wordmark: true
+  type: image
+  src: marigold-lash/logo.png
+  webp: marigold-lash/logo.webp
+  avif: marigold-lash/logo.avif
+  width: 445
+  height: 80
+  fits: true
+hours:
+  - day: Monday
+    opens: ""
+    closes: ""
+  - day: Tuesday
+    opens: "10:00"
+    closes: "18:00"
+  - day: Wednesday
+    opens: "10:00"
+    closes: "18:00"
+  - day: Thursday
+    opens: "10:00"
+    closes: "18:00"
+  - day: Friday
+    opens: "10:00"
+    closes: "18:00"
+  - day: Saturday
+    opens: "10:00"
+    closes: "18:00"
+  - day: Sunday
+    opens: ""
+    closes: ""
+services:
+  - slug: lash-lift
+    name: Lash lift
+    minutes: 60
+    includes: A lift for natural lashes. This is a demo service.
+    image:
+      file: marigold-lash/after.webp
+      width: 280
+      height: 280
+      alt: Example photo. A drawn demo of finished lashes.
+      isExample: true
+  - slug: brow-shape
+    name: Brow shape
+    minutes: 30
+    includes: A brow shape. This is a demo service.
+    image:
+      file: marigold-lash/before.webp
+      width: 280
+      height: 280
+      alt: Example photo. A drawn demo used as a brow example.
+      isExample: true
+  - slug: lash-tint
+    name: Lash tint
+    minutes: 20
+    includes: A tint for lashes. This is a demo service.
+    image:
+      file: marigold-lash/after.webp
+      width: 280
+      height: 280
+      alt: Example photo. A drawn demo lash set.
+      isExample: true
+goals:
+  - label: Lash lift
+    service: lash-lift
+  - label: Brows
+    service: brow-shape
+  - label: Tint
+    service: lash-tint
+photos:
+  hero:
+    file: marigold-lash/hero.webp
+    width: 640
+    height: 480
+    alt: Example photo. A drawn demo lash set, not a client.
+    isExample: true
+  before:
+    file: marigold-lash/before.webp
+    width: 280
+    height: 280
+    alt: Example photo. A drawn before example.
+    isExample: true
+  after:
+    file: marigold-lash/after.webp
+    width: 280
+    height: 280
+    alt: Example photo. A drawn after example.
+    isExample: true
+faq:
+  - q: Where do I go?
+    a: Inside Oh La La Salon & Studios, 4498 Ladson Rd, Suite 7, Summerville SC.
+      Suite 7 is made up.
+  - q: Is this a real studio?
+    a: No. Marigold Lash Room and Avery Quinn are made up for this demo.
+  - q: Do you list prices?
+    a: No. This demo does not show prices.
+icon: marigold-lash/apple-touch-icon.png

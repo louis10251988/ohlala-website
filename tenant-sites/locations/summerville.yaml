@@ -1,0 +1,28 @@
+# Oh La La Salon & Studios, Summerville.
+# Every tenant with locationId: summerville reads this file.
+# Change it here and every tenant at this salon updates on the next build.
+# Facts below match the salon file already used by the sites.
+
+id: summerville
+name: Oh La La Salon & Studios
+street: 4498 Ladson Rd
+city: Summerville
+region: SC
+postal: "29485"
+country: US
+lat: 32.958014
+lng: -80.15923
+site: https://ohlalasalonstudio.com
+# Map link for this address. Directions buttons use this.
+map: "https://www.google.com/maps/search/?api=1&query=Oh%20La%20La%20Salon%20%26%20Studios%204498%20Ladson%20Rd%20Summerville%20SC%2029485"
+areas:
+  - Summerville
+  - Ladson
+  - North Charleston
+# This salon rents suites. A tenant must set suite to a number, or to none.
+hasSuites: true
+# Salon leasing line. Never print this on a tenant site. Use the tenant's own phone.
+leasingPhone: "(843) 420-9965"
+# Parking and how to walk in. Leave blank until the salon confirms the words.
+parking: ""
+entry: ""

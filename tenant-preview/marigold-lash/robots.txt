@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://marigoldlash-example.com/sitemap.xml

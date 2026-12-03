@@ -6,13 +6,16 @@ Do this later, when a pro is ready. This file does not buy a domain, connect DNS
 
 ## New tenant site in minutes
 
+Copy `tenant-sites/tenants/_template.yaml`, fill it in, and run:
+
 ```bash
-npm run new-tenant -- --slug studio-name --name "Studio Name" --pro "Pro Name"
+npm run new-tenant -- tenant-sites/tenants/studio-name.yaml
 npm run check-tenants
-node tenant-sites/template/build.mjs --slug studio-name
 ```
 
-`check-tenants` is the CI check. It requires a slug, business name, pro name, suite, `locationId`, services, valid hex colors with WCAG AA contrast, and hours that close after they open. A new Oh La La address is one file in `tenant-sites/locations/`. Point the tenant `locationId` at it. The page reads the salon name and street from that file.
+The steps and the go-live rule are in `docs/new-tenant-launch-checklist.md`.
+
+`check-tenants` is the CI check. It blocks a missing name, specialty, phone, booking link, or suite (use `suite: none` when the location has no suite), a color it cannot read, hours that are mistyped, backwards, or overlapping, any price while `showPrices` is false, any rent price, a review without a source, and an example photo with no Example label. A new Oh La La address is one file in `tenant-sites/locations/`. Point the tenant `locationId` at it. The page reads the salon name, street, and map link from that file.
 
 Colors that fail contrast are replaced at build with a readable fallback. Fix them in the tenant file so CI stays green.
 
@@ -63,7 +66,7 @@ Add the pro's domain. Submit `https://<their-domain>/sitemap.xml`.
 
 ## 6. Google Business Profile
 
-Create or claim the pro's profile at their suite: Suite \<n\>, Oh La La Salon & Studios, 4498 Ladson Rd, Summerville, SC 29485. Use the pro's phone, not the studio leasing line. Link the new domain.
+Create or claim the pro's profile at their suite. Use the salon name and street from `tenant-sites/locations/<id>.yaml`, plus the suite in the tenant file. Use the pro's phone, not the leasing phone in that location file. Link the new domain.
 
 ## 7. Oh La La /pros page
 
