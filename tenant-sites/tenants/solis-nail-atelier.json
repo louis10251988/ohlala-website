@@ -1,0 +1,78 @@
+{
+  "id": "solis-nail-atelier",
+  "domain": "solisnailatelier.example",
+  "indexable": false,
+  "sample": true,
+  "businessName": "Solis Nail Atelier",
+  "ownerName": "Maren Solis",
+  "tagline": "Quiet manicures, one guest at a time.",
+  "specialty": "Nails",
+  "suite": "Suite 9",
+  "placeType": "BeautySalon",
+  "style": "modern",
+  "flip": "right",
+  "colors": {
+    "paper": "#F3F6F4",
+    "ink": "#14221F",
+    "primary": "#1C4A45",
+    "accent": "#C6A15A"
+  },
+  "logo": "logo.svg",
+  "portrait": {
+    "src": "portrait.webp",
+    "width": 720,
+    "height": 960,
+    "alt": "A French manicure with a small floral accent nail",
+    "position": "50% 40%"
+  },
+  "portfolio": [
+    {
+      "src": "work-2.webp",
+      "width": 800,
+      "height": 500,
+      "alt": "A private suite at Oh La La Salon and Studios in Summerville"
+    },
+    {
+      "src": "work-3.webp",
+      "width": 800,
+      "height": 1000,
+      "alt": "A treatment room inside a suite at Oh La La"
+    }
+  ],
+  "bio": "Solis Nail Atelier is a sample business for this template. Maren works one-on-one in a private suite, with time set aside for a structured manicure or nail art.",
+  "services": [
+    { "name": "Structured manicure", "duration": "75 min" },
+    { "name": "Gel manicure", "duration": "60 min" },
+    { "name": "Nail art", "duration": "30 min" }
+  ],
+  "hours": [
+    { "day": "Monday", "closed": true },
+    { "day": "Tuesday", "closed": true },
+    { "day": "Wednesday", "opens": "11:00", "closes": "19:00" },
+    { "day": "Thursday", "opens": "11:00", "closes": "19:00" },
+    { "day": "Friday", "opens": "10:00", "closes": "18:00" },
+    { "day": "Saturday", "opens": "09:00", "closes": "14:00" },
+    { "day": "Sunday", "closed": true }
+  ],
+  "languages": ["English", "Spanish"],
+  "payments": ["Card", "Buy Now Pay Later"],
+  "acceptingNewClients": true,
+  "showPhone": false,
+  "phone": "",
+  "bookingUrl": "#visit",
+  "instagram": "https://www.instagram.com/solissample",
+  "tiktok": "https://www.tiktok.com/@solissample",
+  "facebook": "",
+  "reviews": [
+    {
+      "quote": "The suite was quiet, and my nails still looked right two weeks later.",
+      "name": "Jordan"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I add nail art to a manicure?",
+      "answer": "Yes. Tell Maren when you book and she will set aside time in the same visit."
+    }
+  ]
+}

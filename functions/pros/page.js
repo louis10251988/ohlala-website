@@ -117,7 +117,8 @@ function stickyButton(item) {
 }
 
 function bookNowHref(pro) {
-  return bookingHref(pro) || pro.website || "";
+  // The tenant's own website, once it exists. Until then, the booking link.
+  return pro.website || bookingHref(pro) || "";
 }
 
 function contactPlan(pro) {
