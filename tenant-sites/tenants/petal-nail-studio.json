@@ -64,7 +64,12 @@
   "phoneTel": "+18435550144",
   "email": "hello@petalnails-example.com",
   "socials": {
-    "instagram": "https://www.instagram.com/petalnails.example"
+    "instagram": "https://www.instagram.com/petalnails.example",
+    "facebook": "https://example.com/petal-facebook",
+    "tiktok": "https://example.com/petal-tiktok",
+    "youtube": "https://example.com/petal-youtube",
+    "google": "https://example.com/petal-google",
+    "pinterest": "https://example.com/petal-pinterest"
   },
   "domain": "petalnails-example.com",
   "bookingSlug": "petal-nail-studio",

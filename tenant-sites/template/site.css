@@ -2,7 +2,11 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { background: var(--bg); }
+html {
+  background: var(--bg);
+  scroll-padding-top: calc(68px + env(safe-area-inset-top));
+  scroll-padding-bottom: calc(128px + env(safe-area-inset-bottom));
+}
 
 body {
   margin: 0;
@@ -12,7 +16,7 @@ body {
   font-size: 1.05rem;
   line-height: 1.45;
   padding-top: calc(54px + env(safe-area-inset-top));
-  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  padding-bottom: calc(128px + env(safe-area-inset-bottom));
 }
 
 img, svg { max-width: 100%; height: auto; }
@@ -147,7 +151,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; }
 .btn-solid { background: var(--accent); color: var(--accent-ink); }
 .btn-ghost { background: transparent; color: var(--ink); }
 
-.wrap { width: min(1080px, calc(100% - 2rem)); margin: 0 auto; }
+.wrap { width: min(1080px, calc(100% - 4.6rem)); margin: 0 0.8rem 0 auto; }
 
 main { padding: 0.6rem 0 1.5rem; }
 section { margin: 1.8rem 0; }
@@ -176,6 +180,8 @@ h3 { font-size: 1.05rem; }
 .pair { margin: 0; }
 
 .pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; align-items: start; }
+.pair-compact { max-width: 22rem; }
+.pair-compact .frame img { aspect-ratio: 1; object-fit: cover; max-height: 9.5rem; }
 .pair-row > .shot { min-width: 0; margin: 0; }
 
 .slot {
@@ -242,14 +248,17 @@ h3 { font-size: 1.05rem; }
 .layout-studio .picker a { border-radius: 4px; }
 .menu { display: grid; gap: 0.55rem; }
 
+.svc, #services, .btn, .slots, .chip, #directions, #hours, h2 {
+  scroll-margin-top: calc(72px + env(safe-area-inset-top));
+  scroll-margin-bottom: calc(136px + env(safe-area-inset-bottom));
+}
+
 .svc {
   border-top: 1px solid var(--line);
   padding: 1.25rem 0 0.4rem;
-  scroll-margin-top: calc(64px + env(safe-area-inset-top));
-  scroll-margin-bottom: calc(108px + env(safe-area-inset-bottom));
 }
-.iggrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
 .iggrid .frame img { width: 100%; aspect-ratio: 1; object-fit: cover; height: auto; }
+.iggrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
 .iggrid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--soft); }
 
 .layout-studio .svc {
@@ -284,11 +293,6 @@ h3 { font-size: 1.05rem; }
 
 .where { margin: 1rem 0; }
 .where p { margin: 0.35rem 0; }
-
-.hours, #directions, .where, h2 {
-  scroll-margin-top: calc(64px + env(safe-area-inset-top));
-  scroll-margin-bottom: calc(108px + env(safe-area-inset-bottom));
-}
 
 .hours { width: 100%; border-collapse: collapse; }
 .hours th, .hours td {
@@ -350,6 +354,30 @@ details p { margin: 0 0 0.7rem; }
 
 .ico { width: 18px; height: 18px; display: block; }
 
+.socials {
+  position: fixed;
+  z-index: 18;
+  right: 0.3rem;
+  left: auto;
+  bottom: calc(132px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.soc {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  background: var(--bg);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(27, 25, 22, 0.1);
+  text-decoration: none;
+}
+.soc svg { width: 18px; height: 18px; display: block; }
+
 .sr-only {
   position: absolute;
   width: 1px; height: 1px;
@@ -368,6 +396,14 @@ details p { margin: 0 0 0.7rem; }
 @media (min-width: 900px) {
   body { padding-bottom: 3rem; }
   .bookbar { display: none; }
+  .wrap { width: min(1080px, calc(100% - 2rem)); margin: 0 auto; }
+  .socials {
+    right: auto;
+    left: max(0.6rem, calc((100% - 1080px) / 2 - 3.6rem));
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
   .hero {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
@@ -381,7 +417,7 @@ details p { margin: 0 0 0.7rem; }
 }
 
 @media print {
-  .bookbar, .topbar, .demo-flag { display: none; }
+  .bookbar, .topbar, .socials, .demo-flag { display: none; }
   body { padding-top: 0; padding-bottom: 0; }
 }
 
@@ -412,8 +448,5 @@ details p { margin: 0 0 0.7rem; }
   padding: 0.04rem 0.22rem;
 }
 .trust { font-weight: 600; }
-.svc { display: grid; grid-template-columns: 112px 1fr; column-gap: 0.7rem; }
-.svc-photo .frame img { width: 112px; height: 112px; object-fit: cover; }
-.svc-photo { grid-row: 1 / span 8; }
-.svc h3, .svc p, .svc .book, .svc .slots { grid-column: 2; }
+.svc .book { min-width: 8rem; }
 .pair-row .frame img { border-radius: 12px; }
