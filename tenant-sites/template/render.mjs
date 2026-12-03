@@ -211,13 +211,14 @@ function hero(site, service) {
     site.privateSuite ? "Private suite at Oh La La Salon & Studios." : "",
     site.licensed ? "Licensed pro." : "",
   ].filter(Boolean).join(" ");
+  const intro = String(site.tagline || "").trim() || site.line || site.bio;
   return `<section class="hero">
   ${frame(site.hero, "", true)}
   <h1>${esc(site.proName)}</h1>
-  <p>${esc(site.line || site.bio)}</p>
+  <p class="hero-line">${esc(intro)}</p>
   ${trust ? `<p class="trust">${esc(trust)}</p>` : ""}
-  <p class="next" data-next="${esc(service.slug)}" data-hero> </p>
-  <p><a class="btn btn-solid" data-hero-book href="${esc(bookLink(site, service))}">Book now</a></p>
+  <p class="hero-cta"><a class="btn btn-solid" data-hero-book href="${esc(bookLink(site, service))}"><span data-book-label>Book now</span><span class="hero-book-hold" aria-hidden="true">Book Wed 00:00 AM</span></a></p>
+  <p class="hero-more"><a href="${esc(bookLink(site, service))}">See all times</a></p>
 </section>`;
 }
 
@@ -421,6 +422,12 @@ function slotsScript(site) {
           });
         });
         if(!hero) return;
+        var bits=slots[0].label.split(" ");
+        var short=slots[0].label;
+        if(bits.length>=3) short=bits[0].replace(",","")+" "+bits.slice(-2).join(" ");
+        document.querySelectorAll("[data-book-label]").forEach(function(node){
+          node.textContent="Book "+short;
+        });
         document.querySelectorAll("[data-hero-book]").forEach(function(book){
           var href=book.getAttribute("href")||"";
           if(href.indexOf("start=")===-1) book.href=href+"&start="+encodeURIComponent(slots[0].start);

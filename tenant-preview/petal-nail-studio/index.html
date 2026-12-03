@@ -251,19 +251,47 @@ h2 {
 
 .who p { margin: 0; }
 
-.ask { margin: 0 0 0.4rem; font-family: var(--display); }
-.picker { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.7rem; }
+.ask {
+  margin: 0 0 0.85rem;
+  color: var(--muted);
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: 0.92rem;
+}
+.picker {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.45rem;
+  margin: 0 0 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  padding: 0 0.4rem 0.15rem 0;
+  scrollbar-width: none;
+}
+.picker::-webkit-scrollbar { display: none; }
 .picker a {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
   min-height: 44px;
-  padding: 0.35rem 0.75rem;
-  border: 2px solid var(--accent);
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
   border-radius: 999px;
   text-decoration: none;
   color: var(--ink);
+  background: transparent;
+  font-size: 0.85rem;
   display: inline-flex;
   align-items: center;
 }
-.layout-studio .picker a { border-radius: 4px; }
+.picker a:hover,
+.picker a:focus-visible,
+.picker a:active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+.layout-studio .picker a { border-radius: 999px; }
 .menu { display: grid; gap: 0.55rem; }
 
 .svc {
@@ -435,7 +463,31 @@ details p { margin: 0 0 0.7rem; }
   letter-spacing: 0.02em;
   padding: 0.08rem 0.28rem;
 }
-.trust { font-weight: 600; }
+.hero h1 { margin: 0.75rem 0 0.5rem; }
+.hero-line { margin: 0 0 0.5rem; }
+.hero .trust {
+  margin: 0 0 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.hero-cta { margin: 0.75rem 0 0.5rem; }
+.hero-cta .btn {
+  display: inline-grid;
+  place-items: center;
+}
+.hero-cta .btn > span { grid-area: 1 / 1; white-space: nowrap; }
+.hero-book-hold { visibility: hidden; }
+.hero-more { margin: 0.5rem 0 0; font-size: 0.875rem; }
+.hero .ex {
+  font-size: 0.58rem;
+  letter-spacing: 0.02em;
+  padding: 0.06rem 0.28rem;
+  background: rgba(27, 25, 22, 0.5);
+}
+@media (max-width: 899px) {
+  .hero-cta .btn { width: 100%; }
+}
 .svc { display: grid; grid-template-columns: 112px 1fr; column-gap: 0.7rem; }
 .svc-photo .frame img { width: 112px; height: 112px; object-fit: cover; }
 .svc-photo { grid-row: 1 / span 8; }
@@ -459,10 +511,10 @@ details p { margin: 0 0 0.7rem; }
 <section class="hero">
   <span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/hero-640.avif 640w" sizes="(min-width: 800px) 420px, 92vw"><img src="assets/examples/petal/hero-640.webp" srcset="assets/examples/petal/hero-640.webp 640w" sizes="(min-width: 800px) 420px, 92vw" width="640" height="400" alt="Example photo. Close-up of finished nails, with no face." fetchpriority="high" decoding="async"></picture></span>
   <h1>Nina Cho</h1>
-  <p>Nina Cho is a made-up nail pro for this demo. English.</p>
+  <p class="hero-line">A demo nail studio</p>
   <p class="trust">Private suite at Oh La La Salon &amp; Studios. Licensed pro.</p>
-  <p class="next" data-next="gel-manicure" data-hero> </p>
-  <p><a class="btn btn-solid" data-hero-book href="/book/petal-nail-studio?service=gel-manicure">Book now</a></p>
+  <p class="hero-cta"><a class="btn btn-solid" data-hero-book href="/book/petal-nail-studio?service=gel-manicure"><span data-book-label>Book now</span><span class="hero-book-hold" aria-hidden="true">Book Wed 00:00 AM</span></a></p>
+  <p class="hero-more"><a href="/book/petal-nail-studio?service=gel-manicure">See all times</a></p>
 </section>
 <section>
   <h2>Before and after</h2>
@@ -587,6 +639,12 @@ details p { margin: 0 0 0.7rem; }
           });
         });
         if(!hero) return;
+        var bits=slots[0].label.split(" ");
+        var short=slots[0].label;
+        if(bits.length>=3) short=bits[0].replace(",","")+" "+bits.slice(-2).join(" ");
+        document.querySelectorAll("[data-book-label]").forEach(function(node){
+          node.textContent="Book "+short;
+        });
         document.querySelectorAll("[data-hero-book]").forEach(function(book){
           var href=book.getAttribute("href")||"";
           if(href.indexOf("start=")===-1) book.href=href+"&start="+encodeURIComponent(slots[0].start);
