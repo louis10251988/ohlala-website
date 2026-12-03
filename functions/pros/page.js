@@ -105,7 +105,28 @@ function bookingHref(pro) {
   return vagaro || booking || "";
 }
 
-function linkButton(item) {
+const ACTION_ICONS = {
+  Call: '<svg class="tenant-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h2.8l1.2 3.2-2 1.2a12 12 0 0 0 5.1 5.1l1.2-2 3.2 1.2V15a2 2 0 0 1-2.2 2A14.5 14.5 0 0 1 5 6.7 2 2 0 0 1 7 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  Text: '<svg class="tenant-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H9.5L5.5 19v-3.5H5a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  Instagram: '<svg class="tenant-action-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="7.5" r="1" fill="currentColor"/></svg>',
+  TikTok: '<svg class="tenant-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.2 3.5c.4 2.2 1.7 3.7 3.8 4v2.2c-1.4 0-2.6-.4-3.8-1.2v6.2a4.8 4.8 0 1 1-4.8-4.8c.3 0 .5 0 .8.1v2.3a2.5 2.5 0 1 0 1.8 2.4V3.5h2.2z"/></svg>',
+  Facebook: '<svg class="tenant-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.5h2.5V6H14c-2 0-3.5 1.6-3.5 3.6V11H8.5v2.5H10.5V20h2.6v-6.5h2.3l.3-2.5H13.1v-1.6c0-.5.4-.9.9-.9z"/></svg>',
+  Website: '<svg class="tenant-action-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 12h16M12 4c2.2 2.4 3.3 5.2 3.3 8s-1.1 5.6-3.3 8c-2.2-2.4-3.3-5.2-3.3-8s1.1-5.6 3.3-8z" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  Share: '<svg class="tenant-action-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="6.5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="17.5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 11 7-3.5M8 13l7 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+};
+
+function actionControl(item) {
+  const cls = "btn tenant-action " + (item.primary ? "btn-primary" : "btn-outline");
+  const icon = ACTION_ICONS[item.label] || "";
+  const body = icon + `<span class="tenant-action-label">${esc(item.label)}</span>`;
+  if (item.share) {
+    return `<button class="${cls} tenant-share-btn" type="button" data-url="${esc(item.url)}" data-title="${esc(item.shareTitle)}" aria-label="${esc(item.label)}" title="${esc(item.label)}">${body}</button>`;
+  }
+  const extra = /^https?:/i.test(item.href) ? ' target="_blank" rel="noopener"' : "";
+  return `<a class="${cls}" href="${esc(item.href)}"${extra} aria-label="${esc(item.label)}" title="${esc(item.label)}">${body}</a>`;
+}
+
+function stickyButton(item) {
   const cls = item.primary ? "btn btn-primary" : "btn btn-outline";
   const extra = /^https?:/i.test(item.href) ? ' target="_blank" rel="noopener"' : "";
   return `<a class="${cls}" href="${esc(item.href)}"${extra}>${esc(item.label)}</a>`;
@@ -123,7 +144,6 @@ function contactPlan(pro) {
   if (pro.tiktok) hero.push({ label: "TikTok", href: pro.tiktok, primary: false });
   if (pro.facebook) hero.push({ label: "Facebook", href: pro.facebook, primary: false });
   if (pro.website) hero.push({ label: "Website", href: pro.website, primary: false });
-  if (pro.email) hero.push({ label: "Email", href: "mailto:" + String(pro.email).trim(), primary: false });
   const pick = (label) => hero.find((item) => item.label === label);
   let sticky = [];
   if (booking && tel) sticky = [pick("Book now"), pick("Call")];
@@ -184,12 +204,10 @@ export function renderProfile(pro, others) {
   const hours = hourLines(pro);
   const plan = contactPlan(pro);
   const first = String(pro.name || "this pro").split(/\s+/)[0];
-  const shareBtn = `<button class="btn btn-outline tenant-share-btn" type="button" data-url="${esc(canonical)}" data-title="${esc(pro.name)}">Share</button>`;
-  const heroActions = plan.hero.length
-    ? `<div class="tenant-actions">${plan.hero.filter((item) => item.primary).map(linkButton).join("")}<div class="tenant-row">${plan.hero.filter((item) => !item.primary).map(linkButton).join("")}${shareBtn}</div></div>`
-    : `<div class="tenant-actions"><div class="tenant-row">${shareBtn}</div></div>`;
+  const actions = plan.hero.concat([{ label: "Share", share: true, url: canonical, shareTitle: pro.name }]);
+  const heroActions = `<div class="tenant-actions" role="group" aria-label="Contact ${esc(pro.name)}">${actions.map(actionControl).join("")}</div>`;
   const sticky = plan.sticky.length
-    ? `<div class="tenant-bar" role="region" aria-label="Contact ${esc(pro.name)}">${plan.sticky.map(linkButton).join("")}</div>`
+    ? `<div class="tenant-bar" role="region" aria-label="Contact ${esc(pro.name)}">${plan.sticky.map(stickyButton).join("")}</div>`
     : "";
   const photo = pro.photo
     ? `<img src="${esc(pro.photo)}" alt="${esc(pro.isPreviewSample ? "A private suite at Oh La La " + city : "Photo of " + pro.name)}" width="640" height="640" sizes="280px" decoding="async" fetchpriority="high">`
