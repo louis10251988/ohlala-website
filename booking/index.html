@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suite Book · Oh La La Salon &amp; Studios</title>
+  <meta name="description" content="Each Oh La La suite pro gets a booking page. Clients pick a service and a time, then confirm in test mode on this preview.">
+  <link rel="stylesheet" href="/booking/app.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@600&display=swap">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main class="home" id="main">
+    <p class="muted">Oh La La Salon &amp; Studios · Summerville</p>
+    <h1>Suite Book</h1>
+    <p>A booking page for each beauty pro who rents a suite. Clients choose a service and a time. This preview uses a made-up tenant, Demo Stylist, and confirms visits in test mode only.</p>
+    <div class="row">
+      <a class="btn primary" href="/book/demo-stylist">Book Demo Stylist</a>
+      <a class="btn" href="/booking/dashboard.html?tenant=demo-stylist">Open the studio desk</a>
+    </div>
+    <p>Preview access code for the desk: <strong>studio-demo</strong></p>
+    <h2>Put Book now on a tenant site</h2>
+    <p>Link the button straight to the page, or paste one of these snippets.</p>
+    <p>Direct link</p>
+    <pre>/book/demo-stylist</pre>
+    <p>Inline embed</p>
+    <pre>&lt;div class="suite-book-inline" data-path="/book/demo-stylist"&gt;&lt;/div&gt;
+&lt;script src="/booking/embed.js" async&gt;&lt;/script&gt;</pre>
+    <p>Popup button</p>
+    <pre>&lt;button type="button" data-suite-book-popup="/book/demo-stylist"&gt;Book now&lt;/button&gt;
+&lt;script src="/booking/embed.js" async&gt;&lt;/script&gt;</pre>
+    <p><button type="button" class="btn primary" data-suite-book-popup="/book/demo-stylist">Book now</button></p>
+    <h2>Inline preview</h2>
+    <div class="suite-book-inline" data-path="/book/demo-stylist"></div>
+    <p class="foot">Prices stay off the public page unless that stylist turns the setting on. Payments, email, text, and calendars stay in test or stub mode until the keys in <a href="/booking/SETUP.md">the setup notes</a> are added in Cloudflare.</p>
+  </main>
+  <script src="/booking/embed.js" async></script>
+</body>
+</html>
