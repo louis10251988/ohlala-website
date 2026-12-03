@@ -73,10 +73,35 @@ const MONEY = /(?:\bfrom\s*)?\$\s?\d[\d,]*(?:\.\d{2})?/gi;
 export function stripMoney(value) {
   return String(value || "")
     .replace(MONEY, " ")
+    .replace(/\b\d[\d,]*(?:\.\d{2})?\s*(?:dollars|usd)\b/gi, " ")
+    .replace(/\b(?:usd)\s+\d[\d,]*(?:\.\d{2})?\b/gi, " ")
     .replace(/\s*[·|]\s*$/g, "")
     .replace(/\s{2,}/g, " ")
     .replace(/^[\s·|]+|[\s·|]+$/g, "")
     .trim();
+}
+
+export function hexColor(value) {
+  const match = String(value || "").trim().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (!match) return "";
+  let hex = match[1].toLowerCase();
+  if (hex.length === 3) hex = hex.split("").map((ch) => ch + ch).join("");
+  return "#" + hex;
+}
+
+export function stylePreset(value) {
+  const key = String(value || "").trim().toLowerCase();
+  if (key === "editorial" || key === "modern" || key === "soft") return key;
+  return "classic";
+}
+
+/** Booking link, then Vagaro, then the pro's website. Never a phone number. */
+export function bookNowHref(pro) {
+  const booking = (pro && pro.bookingUrl) || "";
+  const vagaro = (pro && pro.vagaroUrl) || "";
+  const site = (pro && pro.website) || "";
+  if (booking && vagaro && booking !== vagaro) return booking;
+  return vagaro || booking || site || "";
 }
 
 function splitServiceChunks(value) {
@@ -130,6 +155,30 @@ export function parseLines(value) {
   return String(value || "").split(/\n+/).map((line) => line.trim()).filter(Boolean);
 }
 
+export function parsePairs(value) {
+  const rows = [];
+  for (const line of parseLines(value)) {
+    const clean = stripMoney(line);
+    if (!clean) continue;
+    let left = "";
+    let right = "";
+    if (clean.includes("|")) {
+      const parts = clean.split("|").map((part) => part.trim()).filter(Boolean);
+      left = parts[0] || "";
+      right = parts.slice(1).join(" | ").trim();
+    } else {
+      const parts = clean.split(/\s+[—–]\s+/);
+      if (parts.length >= 2) {
+        left = parts[0].trim();
+        right = parts.slice(1).join(" — ").trim();
+      }
+    }
+    if (!left || !right) continue;
+    rows.push({ left, right });
+  }
+  return rows.slice(0, 12);
+}
+
 function mapPage(page, used) {
   const props = page.properties || {};
   const name = textOf(props.Name).replace(/\s+/g, " ").trim();
@@ -143,7 +192,8 @@ function mapPage(page, used) {
   const vagaroUrl = safeUrl(textOf(props["Vagaro link"]));
   const bookingUrl = safeUrl(textOf(props["Booking URL"]));
   const phone = textOf(props.Phone);
-  const bookHref = vagaroUrl || bookingUrl || phoneHref(phone);
+  const website = safeUrl(textOf(props.Website));
+  const bookHref = bookNowHref({ bookingUrl, vagaroUrl, website });
   const photos = parseLines(textOf(props["Portfolio photos"])).map(safeUrl).filter(Boolean).slice(0, 9);
 
   return {
@@ -166,7 +216,18 @@ function mapPage(page, used) {
     instagram: safeUrl(textOf(props.Instagram)),
     facebook: safeUrl(textOf(props.Facebook)),
     tiktok: safeUrl(textOf(props.TikTok)),
-    website: safeUrl(textOf(props.Website)),
+    website,
+    logo: safeUrl(textOf(props["Logo URL"])),
+    cover: safeUrl(textOf(props["Cover photo"])),
+    primaryColor: hexColor(textOf(props["Primary color"])),
+    accentColor: hexColor(textOf(props["Accent color"])),
+    style: stylePreset(textOf(props.Style)),
+    tagline: stripMoney(textOf(props.Tagline)),
+    specialties: parseLines(textOf(props.Specialties)).map((line) => stripMoney(line)).filter(Boolean).slice(0, 8),
+    reviews: parsePairs(textOf(props.Reviews)).map((row) => ({ quote: row.left, name: row.right })),
+    faqs: parsePairs(textOf(props.FAQ)).map((row) => ({ question: row.left, answer: row.right })),
+    seoTitle: stripMoney(textOf(props["SEO title"])).slice(0, 110),
+    seoDescription: stripMoney(textOf(props["SEO description"])).slice(0, 160),
     bookHref,
     href: bookHref,
     locationId: studio.id,
@@ -186,6 +247,14 @@ export function toCard(profile) {
   delete card.hours;
   delete card.photos;
   delete card.studio;
+  delete card.reviews;
+  delete card.faqs;
+  delete card.cover;
+  delete card.logo;
+  delete card.tagline;
+  delete card.specialties;
+  delete card.seoTitle;
+  delete card.seoDescription;
   card.services = (card.services || []).map((item) => {
     const name = stripMoney(item && item.name);
     const duration = stripMoney(item && item.duration);
@@ -278,17 +347,28 @@ export function previewSampleAllowed(env) {
 
 function sampleBase(studio, fields) {
   return {
-    phone: "(843) 420-9965",
+    phone: "",
     email: "",
     languages: ["English"],
     payments: ["Card", "Cash"],
     acceptingNewClients: true,
-    bookingUrl: "https://ohlalasalonstudio.com/locations/summerville",
-    vagaroUrl: "https://www.vagaro.com/",
-    instagram: "https://www.instagram.com/",
-    facebook: "https://facebook.com/352835481242473",
-    tiktok: "https://www.tiktok.com/",
-    website: "https://ohlalasalonstudio.com",
+    bookingUrl: "",
+    vagaroUrl: "",
+    instagram: "",
+    facebook: "",
+    tiktok: "",
+    website: "",
+    logo: "",
+    cover: "",
+    primaryColor: "",
+    accentColor: "",
+    style: "classic",
+    tagline: "",
+    specialties: [],
+    reviews: [],
+    faqs: [],
+    seoTitle: "",
+    seoDescription: "",
     locationId: studio.id,
     studio,
     active: true,
@@ -305,15 +385,30 @@ export function previewSamples() {
     name: "Camille Brooks",
     businessName: "Brooks Color Room",
     suite: "Suite 4",
-    photo: "/images/real/suite-1-desk.webp",
-    photos: ["/images/real/suite-1.webp", "/images/real/studio-photoshoot-1.webp"],
+    photo: "/images/real/client-hair-1.webp",
+    cover: "/images/real/studio-photoshoot-1.webp",
+    logo: "/images/samples/logo-brooks.svg",
+    photos: [
+      "/images/real/tenant-hair-1.webp",
+      "/images/real/studio-photoshoot-1.webp",
+      "/images/real/tenant-makeup-1.webp",
+      "/images/real/suite-1-desk.webp",
+    ],
     categories: ["Hair stylist"],
+    style: "editorial",
+    primaryColor: "#5D1A3A",
+    accentColor: "#E8B4A8",
+    tagline: "Lived-in color, in a private suite.",
+    specialties: ["Lived-in blondes", "Dimensional brunettes", "Cuts that grow out softly"],
     services: [
       { name: "Lived-in color", duration: "2.5 hr" },
       { name: "Haircut", duration: "45 min" },
       { name: "Gloss", duration: "45 min" },
+      { name: "Toner refresh", duration: "30 min" },
     ],
     bio: "Camille works one-on-one in a private suite at Oh La La Summerville. She focuses on soft color, healthy hair, and cuts that are easy to live with between visits.",
+    languages: ["English", "Spanish"],
+    payments: ["Card", "Cash"],
     hours: [
       "Monday: Closed",
       "Tuesday: 10:00 AM – 6:00 PM",
@@ -323,27 +418,71 @@ export function previewSamples() {
       "Saturday: 9:00 AM – 2:00 PM",
       "Sunday: Closed",
     ],
+    reviews: [
+      { quote: "Camille took her time, and the color still looked like me.", name: "Elena" },
+      { quote: "Quiet suite, no rush, and the cut was easy to style at home.", name: "Priya" },
+    ],
+    faqs: [
+      { question: "Do I need a consultation before color?", answer: "Yes. Camille starts with a consultation in the suite so the color plan fits your hair and the time you have." },
+    ],
+    bookingUrl: "https://ohlalasalonstudio.com/locations/summerville",
+    instagram: "https://www.instagram.com/brookssample",
+    facebook: "https://www.facebook.com/brookssample",
     slug: "camille-brooks-suite-4",
     profilePath: "/pros/camille-brooks-suite-4",
   });
-  const lane = sampleBase(studio, {
-    name: "Avery Lane",
-    businessName: "Lane Studio",
-    suite: "Suite 8",
-    photo: "/images/real/tenant-station-1.webp",
-    photos: ["/images/real/suite-1-desk.webp"],
-    categories: ["Hair stylist"],
-    services: [{ name: "Blowout", duration: "45 min" }],
-    bio: "Avery styles hair in a private suite down the hall, with time set aside for each client.",
-    hours: ["Monday: 11:00 AM – 7:00 PM", "Tuesday: 11:00 AM – 7:00 PM", "Sunday: Closed"],
-    slug: "avery-lane-suite-8",
-    profilePath: "/pros/avery-lane-suite-8",
+  const maren = sampleBase(studio, {
+    name: "Maren Solis",
+    businessName: "Solis Nail Atelier",
+    suite: "Suite 9",
+    photo: "/images/real/tenant-nails-1.webp",
+    cover: "/images/real/suite-1.webp",
+    logo: "/images/samples/logo-solis.svg",
+    photos: [
+      "/images/real/tenant-nails-1.webp",
+      "/images/real/suite-1-desk.webp",
+      "/images/real/tenant-station-1.webp",
+    ],
+    categories: ["Nails"],
+    style: "modern",
+    primaryColor: "#1F4D4A",
+    accentColor: "#E4C56A",
+    tagline: "Quiet manicures, one guest at a time.",
+    specialties: ["Structured manicures", "Soft neutrals", "Detailed nail art"],
+    services: [
+      { name: "Structured manicure", duration: "75 min" },
+      { name: "Gel manicure", duration: "60 min" },
+      { name: "Nail art", duration: "30 min" },
+    ],
+    bio: "Maren keeps the room quiet and the manicure unhurried. Each visit is just you, in Suite 9 at Oh La La in Summerville.",
+    languages: ["English"],
+    payments: ["Card", "Buy Now Pay Later"],
+    hours: [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: 11:00 AM – 7:00 PM",
+      "Thursday: 11:00 AM – 7:00 PM",
+      "Friday: 10:00 AM – 6:00 PM",
+      "Saturday: 9:00 AM – 2:00 PM",
+      "Sunday: Closed",
+    ],
+    reviews: [
+      { quote: "The suite felt private, and my nails lasted.", name: "Jordan" },
+    ],
+    faqs: [
+      { question: "Can I book nail art with a manicure?", answer: "Yes. Add nail art when you book, and Maren will plan the time into the same visit." },
+    ],
+    bookingUrl: "https://ohlalasalonstudio.com/locations/summerville",
+    instagram: "https://www.instagram.com/solissample",
+    tiktok: "https://www.tiktok.com/@solissample",
+    slug: "maren-solis-suite-9",
+    profilePath: "/pros/maren-solis-suite-9",
   });
-  for (const pro of [camille, lane]) {
-    pro.bookHref = pro.bookingUrl;
-    pro.href = pro.bookingUrl;
+  for (const pro of [camille, maren]) {
+    pro.bookHref = bookNowHref(pro);
+    pro.href = pro.bookHref;
   }
-  return [camille, lane];
+  return [camille, maren];
 }
 
 export function previewSample() {

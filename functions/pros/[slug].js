@@ -38,8 +38,12 @@ export async function onRequest(context) {
     return (pro.categories || []).some((cat) => mine.has(cat));
   }).slice(0, 4);
   const origin = new URL(context.request.url).origin;
-  match.photo = hostedPhoto(match.photo, origin);
-  others.forEach((pro) => { pro.photo = hostedPhoto(pro.photo, origin); });
+  const host = (url) => hostedPhoto(url, origin);
+  match.photo = host(match.photo);
+  match.cover = host(match.cover);
+  match.logo = host(match.logo);
+  match.photos = (match.photos || []).map(host);
+  others.forEach((pro) => { pro.photo = host(pro.photo); });
   const cache = match.isPreviewSample ? "no-store" : "public, max-age=300";
   return html(renderProfile(match, others), 200, cache);
 }
