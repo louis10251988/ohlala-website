@@ -386,9 +386,6 @@ h2 {
   scroll-margin-bottom: calc(108px + env(safe-area-inset-bottom));
   animation: rise 0.45s ease both;
 }
-.iggrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
-.iggrid .frame img { width: 100%; aspect-ratio: 1; object-fit: cover; height: auto; }
-.iggrid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--soft); }
 
 .layout-studio .svc {
   border: 1px solid var(--line);
@@ -401,14 +398,16 @@ h2 {
 .svc .meta, .quiet { color: var(--muted); margin: 0.15rem 0; }
 .svc .book { margin-top: 0.35rem; }
 .next { min-height: 1.3em; margin: 0.3rem 0 0; color: var(--muted); font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slots:empty { display: none; }
 .slots {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
   align-content: flex-start;
-  min-height: 6.9rem;
-  margin: 0.45rem 0 0;
+  min-height: 0;
+  margin: 0;
 }
+.slots:not(:empty) { margin-top: 0.45rem; }
 .chip {
   display: inline-flex;
   align-items: center;
@@ -639,7 +638,7 @@ details p { margin: 0 0 0.7rem; }
         <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span class="burger" aria-hidden="true"></span></button>
         <details class="menu-fallback">
           <summary class="menu-summary" aria-label="Menu"><span class="burger" aria-hidden="true"></span></summary>
-          <nav id="site-menu" class="menu-panel" aria-label="Pages"><p class="status-slot"><span data-open-status></span></p><a href="./#about">About</a><a href="./#services">Services</a><a href="./#gallery">Gallery</a><a href="./#location">Location</a><a href="./#faq">FAQ</a></nav>
+          <nav id="site-menu" class="menu-panel" aria-label="Pages"><p class="status-slot"><span data-open-status></span></p><a href="./#about">About</a><a href="./#gallery">Gallery</a><a href="./#services">Services</a><a href="./#location">Location</a><a href="./#faq">FAQ</a></nav>
         </details>
       </div>
     </div>
@@ -655,61 +654,6 @@ details p { margin: 0 0 0.7rem; }
   <p class="trust">Private suite at Oh La La Salon &amp; Studios.</p>
 </section>
 <section id="about"><h2>About</h2><p>Cultural Hair Care is Fer Cevallos's curly-hair studio inside Oh La La Salon &amp; Studios. She specializes in haircuts for curly hair of all textures, teaches women how to style and care for their natural curls, and offers hair-care products to help them maintain healthy hair at home.</p><p>English and Spanish.</p></section>
-<section id="services"><h2>Services</h2><p class="ask">What do you want?</p><nav class="picker" aria-label="Choose a service"><a href="#curly-haircut">Curls cut</a><a href="#curl-definition-treatment">Definition</a><a href="#curly-hair-wash-and-style">Wash and style</a><a href="#new-client-consult">Not sure</a></nav><div class="menu"><article class="svc" id="curly-haircut">
-      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/iron-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/iron-280.webp" srcset="assets/examples/cultural/iron-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Curls from behind, being styled." loading="lazy" decoding="async"></picture></span></div>
-      <h3>Curly Haircut</h3>
-      <p class="meta">60 min</p>
-      <p>A haircut for curly or textured hair.</p>
-      
-      
-      <a class="btn btn-solid book" href="/book/cultural-hair-care?service=curly-haircut">Book</a>
-      <div class="slots" data-next="curly-haircut"></div>
-    </article><article class="svc" id="curly-haircut-and-styling">
-      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/back-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/back-280.webp" srcset="assets/examples/cultural/back-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Finished curls seen from behind." loading="lazy" decoding="async"></picture></span></div>
-      <h3>Curly Haircut &amp; Styling</h3>
-      <p class="meta">90 min</p>
-      <p>A curly haircut and styling.</p>
-      
-      
-      <a class="btn btn-solid book" href="/book/cultural-hair-care?service=curly-haircut-and-styling">Book</a>
-      <div class="slots" data-next="curly-haircut-and-styling"></div>
-    </article><article class="svc" id="curly-hair-wash-and-style">
-      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/work-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/work-280.webp" srcset="assets/examples/cultural/work-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Curly hair from behind during a wash and style." loading="lazy" decoding="async"></picture></span></div>
-      <h3>Curly Hair Wash &amp; Style</h3>
-      <p class="meta">60 min</p>
-      <p>A wash and style for curly hair.</p>
-      
-      
-      <a class="btn btn-solid book" href="/book/cultural-hair-care?service=curly-hair-wash-and-style">Book</a>
-      <div class="slots" data-next="curly-hair-wash-and-style"></div>
-    </article><article class="svc" id="curl-definition-treatment">
-      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/iron-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/iron-280.webp" srcset="assets/examples/cultural/iron-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Curls being defined with an iron, seen from behind." loading="lazy" decoding="async"></picture></span></div>
-      <h3>Curl Definition Treatment</h3>
-      <p class="meta">45 min</p>
-      <p>A treatment to define curls.</p>
-      
-      
-      <a class="btn btn-solid book" href="/book/cultural-hair-care?service=curl-definition-treatment">Book</a>
-      <div class="slots" data-next="curl-definition-treatment"></div>
-    </article><article class="svc" id="hair-hydration-treatment">
-      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/products-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/products-280.webp" srcset="assets/examples/cultural/products-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Hair products used in a hydration treatment." loading="lazy" decoding="async"></picture></span></div>
-      <h3>Hair Hydration Treatment</h3>
-      <p class="meta">45 min</p>
-      <p>A hydration treatment for curly hair.</p>
-      
-      
-      <a class="btn btn-solid book" href="/book/cultural-hair-care?service=hair-hydration-treatment">Book</a>
-      <div class="slots" data-next="hair-hydration-treatment"></div>
-    </article><article class="svc" id="new-client-consult">
-      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/back-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/back-280.webp" srcset="assets/examples/cultural/back-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Curls from behind, used as a consult example." loading="lazy" decoding="async"></picture></span></div>
-      <h3>New client? Start with a consult</h3>
-      <p class="meta">20 min</p>
-      <p>A short first conversation about your hair.</p>
-      
-      <p class="note draft" hidden>Not confirmed yet. Fer has not confirmed this visit yet. What to expect, how long to plan, and how to prepare are not written yet.</p>
-      <a class="btn btn-solid book" href="/book/cultural-hair-care?service=new-client-consult">Book</a>
-      <div class="slots" data-next="new-client-consult"></div>
-    </article></div></section>
 <section id="gallery"><h2>Gallery</h2><div id="before-after">
   <h3>Before and after</h3>
   <p class="quiet">Example photos. Not this stylist's clients.</p>
@@ -721,7 +665,62 @@ details p { margin: 0 0 0.7rem; }
     <a href="#ba-before" aria-label="Before" aria-current="true"></a>
     <a href="#ba-after" aria-label="After"></a>
   </div>
-</div><div class="iggrid"><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/iron-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/iron-280.webp" srcset="assets/examples/cultural/iron-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Curls from behind during styling." loading="lazy" decoding="async"></picture></span></figure><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/back-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/back-280.webp" srcset="assets/examples/cultural/back-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Finished curls from behind." loading="lazy" decoding="async"></picture></span></figure><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/work-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/work-280.webp" srcset="assets/examples/cultural/work-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Curly hair from behind in progress." loading="lazy" decoding="async"></picture></span></figure></div></section>
+</div></section>
+<section id="services"><h2>Services</h2><p class="ask">What do you want?</p><nav class="picker" aria-label="Choose a service"><a href="#curly-haircut">Curls cut</a><a href="#curl-definition-treatment">Definition</a><a href="#curly-hair-wash-and-style">Wash and style</a><a href="#new-client-consult">Not sure</a></nav><div class="menu"><article class="svc" id="curly-haircut">
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/iron-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/iron-280.webp" srcset="assets/examples/cultural/iron-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Curls from behind, being styled." loading="lazy" decoding="async"></picture></span></div>
+      <h3>Curly Haircut</h3>
+      <p class="meta">60 min</p>
+      <p>A haircut for curly or textured hair.</p>
+      
+      
+      <a class="btn btn-solid book" href="/book/cultural-hair-care?service=curly-haircut">Book</a>
+      
+    </article><article class="svc" id="curly-haircut-and-styling">
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/back-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/back-280.webp" srcset="assets/examples/cultural/back-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Finished curls seen from behind." loading="lazy" decoding="async"></picture></span></div>
+      <h3>Curly Haircut &amp; Styling</h3>
+      <p class="meta">90 min</p>
+      <p>A curly haircut and styling.</p>
+      
+      
+      <a class="btn btn-solid book" href="/book/cultural-hair-care?service=curly-haircut-and-styling">Book</a>
+      
+    </article><article class="svc" id="curly-hair-wash-and-style">
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/work-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/work-280.webp" srcset="assets/examples/cultural/work-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Curly hair from behind during a wash and style." loading="lazy" decoding="async"></picture></span></div>
+      <h3>Curly Hair Wash &amp; Style</h3>
+      <p class="meta">60 min</p>
+      <p>A wash and style for curly hair.</p>
+      
+      
+      <a class="btn btn-solid book" href="/book/cultural-hair-care?service=curly-hair-wash-and-style">Book</a>
+      
+    </article><article class="svc" id="curl-definition-treatment">
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/iron-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/iron-280.webp" srcset="assets/examples/cultural/iron-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Curls being defined with an iron, seen from behind." loading="lazy" decoding="async"></picture></span></div>
+      <h3>Curl Definition Treatment</h3>
+      <p class="meta">45 min</p>
+      <p>A treatment to define curls.</p>
+      
+      
+      <a class="btn btn-solid book" href="/book/cultural-hair-care?service=curl-definition-treatment">Book</a>
+      
+    </article><article class="svc" id="hair-hydration-treatment">
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/products-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/products-280.webp" srcset="assets/examples/cultural/products-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Hair products used in a hydration treatment." loading="lazy" decoding="async"></picture></span></div>
+      <h3>Hair Hydration Treatment</h3>
+      <p class="meta">45 min</p>
+      <p>A hydration treatment for curly hair.</p>
+      
+      
+      <a class="btn btn-solid book" href="/book/cultural-hair-care?service=hair-hydration-treatment">Book</a>
+      
+    </article><article class="svc" id="new-client-consult">
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/back-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/cultural/back-280.webp" srcset="assets/examples/cultural/back-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Curls from behind, used as a consult example." loading="lazy" decoding="async"></picture></span></div>
+      <h3>New client? Start with a consult</h3>
+      <p class="meta">20 min</p>
+      <p>A short first conversation about your hair.</p>
+      
+      <p class="note draft" hidden>Not confirmed yet. Fer has not confirmed this visit yet. What to expect, how long to plan, and how to prepare are not written yet.</p>
+      <a class="btn btn-solid book" href="/book/cultural-hair-care?service=new-client-consult">Book</a>
+      
+    </article></div></section>
 <section id="location" class="where">
   <h2>Location</h2>
   <p class="status-slot"><span data-open-status></span></p>
@@ -868,9 +867,10 @@ details p { margin: 0 0 0.7rem; }
     }).observe(mark);
   }
   var slug=document.body.getAttribute("data-book");
-  if(!slug) return;
   var api="";
+  if(slug && api){
   var seen={};
+  var now=Date.now();
   document.querySelectorAll("[data-next]").forEach(function(node){
     var id=node.getAttribute("data-next");
     if(!id || seen[id]) return;
@@ -878,7 +878,10 @@ details p { margin: 0 0 0.7rem; }
     fetch(api+"/api/booking/t/"+encodeURIComponent(slug)+"/next?service="+encodeURIComponent(id))
       .then(function(r){return r.ok?r.json():null;})
       .then(function(data){
-        var slots=(data&&data.slots)||[];
+        var slots=((data&&data.slots)||[]).filter(function(slot){
+          var start=Number(slot&&slot.start);
+          return start>now && slot.label;
+        });
         if(!slots.length) return;
         document.querySelectorAll("[data-next]").forEach(function(target){
           if(target.getAttribute("data-next")!==id) return;
@@ -892,6 +895,7 @@ details p { margin: 0 0 0.7rem; }
         });
       }).catch(function(){});
   });
+  }
 })();
 </script>
 <script type="application/ld+json">

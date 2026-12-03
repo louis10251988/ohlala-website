@@ -43,7 +43,7 @@ export function buildSite(config, mode) {
   }
   const copies = {};
   if (site.icon) copies["assets/apple-touch-icon.png"] = site.icon;
-  for (const photo of [site.hero, site.beforeAfter.before, site.beforeAfter.after, ...site.gallery, ...site.services.map((service) => service.image)]) {
+  for (const photo of [site.hero, site.beforeAfter.before, site.beforeAfter.after, ...site.services.map((service) => service.image)]) {
     remember(copies, photo);
   }
   const packed = { files, copies };
@@ -127,7 +127,7 @@ function sectionReady(site, kind) {
 
 function hasGallery(site) {
   const pair = site.beforeAfter || {};
-  return Boolean((pair.before && pair.after) || (site.gallery && site.gallery.length));
+  return Boolean(pair.before && pair.after);
 }
 
 function page(site, view) {
@@ -203,7 +203,7 @@ function metaDescription(site, kind, service) {
 }
 
 function menuItems(site) {
-  return ["about", "services", "gallery", "location", "faq"]
+  return ["about", "gallery", "services", "location", "faq"]
     .filter((id) => sectionReady(site, id))
     .map((id) => ({ id, label: labelFor(id) }));
 }
@@ -276,8 +276,8 @@ function topBar(site, depth) {
 function homeBody(site) {
   return `${hero(site)}
 ${about(site)}
-${servicesBody(site, "")}
 ${galleryBody(site, "")}
+${servicesBody(site, "")}
 ${location(site)}
 ${faqBlock(site)}
 <p class="sr-only" id="quick-facts">${esc(quickFacts(site))}</p>`;
@@ -319,15 +319,12 @@ function about(site) {
 
 function galleryBody(site, depth) {
   const slides = beforeAfter(site, depth);
-  const shots = site.gallery.length
-    ? `<div class="iggrid">${site.gallery.map((photo) => `<figure class="shot">${frame(photo, depth, false, true)}</figure>`).join("")}</div>`
-    : "";
-  if (!slides && !shots) return "";
-  return `<section id="gallery"><h2>Gallery</h2>${slides}${shots}</section>`;
+  if (!slides) return "";
+  return `<section id="gallery"><h2>Gallery</h2>${slides}</section>`;
 }
 
 function servicesBody(site, depth) {
-  const rows = menu(site, true, depth);
+  const rows = menu(site, Boolean(site.apiOrigin), depth);
   if (!rows) return "";
   return `<section id="services"><h2>Services</h2>${picker(site)}${rows}</section>`;
 }
@@ -627,9 +624,10 @@ function slotsScript(site) {
     }).observe(mark);
   }
   var slug=document.body.getAttribute("data-book");
-  if(!slug) return;
   var api=${api};
+  if(slug && api){
   var seen={};
+  var now=Date.now();
   document.querySelectorAll("[data-next]").forEach(function(node){
     var id=node.getAttribute("data-next");
     if(!id || seen[id]) return;
@@ -637,7 +635,10 @@ function slotsScript(site) {
     fetch(api+"/api/booking/t/"+encodeURIComponent(slug)+"/next?service="+encodeURIComponent(id))
       .then(function(r){return r.ok?r.json():null;})
       .then(function(data){
-        var slots=(data&&data.slots)||[];
+        var slots=((data&&data.slots)||[]).filter(function(slot){
+          var start=Number(slot&&slot.start);
+          return start>now && slot.label;
+        });
         if(!slots.length) return;
         document.querySelectorAll("[data-next]").forEach(function(target){
           if(target.getAttribute("data-next")!==id) return;
@@ -651,6 +652,7 @@ function slotsScript(site) {
         });
       }).catch(function(){});
   });
+  }
 })();
 </script>`;
 }

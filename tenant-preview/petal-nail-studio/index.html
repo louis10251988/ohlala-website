@@ -386,9 +386,6 @@ h2 {
   scroll-margin-bottom: calc(108px + env(safe-area-inset-bottom));
   animation: rise 0.45s ease both;
 }
-.iggrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
-.iggrid .frame img { width: 100%; aspect-ratio: 1; object-fit: cover; height: auto; }
-.iggrid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--soft); }
 
 .layout-studio .svc {
   border: 1px solid var(--line);
@@ -401,14 +398,16 @@ h2 {
 .svc .meta, .quiet { color: var(--muted); margin: 0.15rem 0; }
 .svc .book { margin-top: 0.35rem; }
 .next { min-height: 1.3em; margin: 0.3rem 0 0; color: var(--muted); font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slots:empty { display: none; }
 .slots {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
   align-content: flex-start;
-  min-height: 6.9rem;
-  margin: 0.45rem 0 0;
+  min-height: 0;
+  margin: 0;
 }
+.slots:not(:empty) { margin-top: 0.45rem; }
 .chip {
   display: inline-flex;
   align-items: center;
@@ -639,7 +638,7 @@ details p { margin: 0 0 0.7rem; }
         <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span class="burger" aria-hidden="true"></span></button>
         <details class="menu-fallback">
           <summary class="menu-summary" aria-label="Menu"><span class="burger" aria-hidden="true"></span></summary>
-          <nav id="site-menu" class="menu-panel" aria-label="Pages"><p class="status-slot"><span data-open-status></span></p><a href="./#about">About</a><a href="./#services">Services</a><a href="./#gallery">Gallery</a><a href="./#location">Location</a><a href="./#faq">FAQ</a></nav>
+          <nav id="site-menu" class="menu-panel" aria-label="Pages"><p class="status-slot"><span data-open-status></span></p><a href="./#about">About</a><a href="./#gallery">Gallery</a><a href="./#services">Services</a><a href="./#location">Location</a><a href="./#faq">FAQ</a></nav>
         </details>
       </div>
     </div>
@@ -655,52 +654,6 @@ details p { margin: 0 0 0.7rem; }
   <p class="trust">Private suite at Oh La La Salon &amp; Studios. Licensed pro.</p>
 </section>
 <section id="about"><h2>About</h2><p>Petal Nail Studio is a made-up nail studio used to show this template in a second brand. Nina Cho is not a real person and does not rent a suite at Oh La La Salon &amp; Studios.</p><p>English.</p></section>
-<section id="services"><h2>Services</h2><p class="ask">What do you want?</p><nav class="picker" aria-label="Choose a service"><a href="#gel-manicure">Manicure</a><a href="#gel-pedicure">Pedicure</a><a href="#nail-art">Nail art</a><a href="#new-client-consult">Not sure</a></nav><div class="menu"><article class="svc" id="gel-manicure">
-      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/mani-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/mani-320.webp" srcset="assets/examples/petal/mani-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. A gel manicure." loading="lazy" decoding="async"></picture></span></div>
-      <h3>Gel manicure</h3>
-      <p class="meta">60 min</p>
-      <p>Demo service. Gel color on the nails.</p>
-      
-      
-      <a class="btn btn-solid book" href="/book/petal-nail-studio?service=gel-manicure">Book</a>
-      <div class="slots" data-next="gel-manicure"></div>
-    </article><article class="svc" id="gel-pedicure">
-      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/polish-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/polish-280.webp" srcset="assets/examples/petal/polish-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Close-up of polish on nails, with no face." loading="lazy" decoding="async"></picture></span></div>
-      <h3>Gel pedicure</h3>
-      <p class="meta">75 min</p>
-      <p>Demo service. Gel color on the toes.</p>
-      
-      
-      <a class="btn btn-solid book" href="/book/petal-nail-studio?service=gel-pedicure">Book</a>
-      <div class="slots" data-next="gel-pedicure"></div>
-    </article><article class="svc" id="gel-removal">
-      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/removal-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/removal-320.webp" srcset="assets/examples/petal/removal-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. Nails being filed." loading="lazy" decoding="async"></picture></span></div>
-      <h3>Gel removal</h3>
-      <p class="meta">30 min</p>
-      <p>Demo service. Gel taken off.</p>
-      
-      
-      <a class="btn btn-solid book" href="/book/petal-nail-studio?service=gel-removal">Book</a>
-      <div class="slots" data-next="gel-removal"></div>
-    </article><article class="svc" id="nail-art">
-      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/art-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/art-320.webp" srcset="assets/examples/petal/art-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. Painted nails." loading="lazy" decoding="async"></picture></span></div>
-      <h3>Nail art</h3>
-      <p class="meta">45 min</p>
-      <p>Demo service. Art on a set.</p>
-      
-      
-      <a class="btn btn-solid book" href="/book/petal-nail-studio?service=nail-art">Book</a>
-      <div class="slots" data-next="nail-art"></div>
-    </article><article class="svc" id="new-client-consult">
-      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/consult-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/consult-320.webp" srcset="assets/examples/petal/consult-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. Choosing a nail color." loading="lazy" decoding="async"></picture></span></div>
-      <h3>New client? Start with a consult</h3>
-      <p class="meta">20 min</p>
-      <p>Demo service. A short first visit in this made-up menu.</p>
-      <p class="note">Demo note. A first visit here is the consult in this made-up menu.</p>
-      
-      <a class="btn btn-solid book" href="/book/petal-nail-studio?service=new-client-consult">Book</a>
-      <div class="slots" data-next="new-client-consult"></div>
-    </article></div></section>
 <section id="gallery"><h2>Gallery</h2><div id="before-after">
   <h3>Before and after</h3>
   <p class="quiet">Example photos. Not this stylist's clients.</p>
@@ -712,7 +665,53 @@ details p { margin: 0 0 0.7rem; }
     <a href="#ba-before" aria-label="Before" aria-current="true"></a>
     <a href="#ba-after" aria-label="After"></a>
   </div>
-</div><div class="iggrid"><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/mani-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/mani-320.webp" srcset="assets/examples/petal/mani-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. Gel polish being applied." loading="lazy" decoding="async"></picture></span></figure><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/polish-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/polish-280.webp" srcset="assets/examples/petal/polish-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Close-up of polish on nails." loading="lazy" decoding="async"></picture></span></figure><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/swatch-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/swatch-320.webp" srcset="assets/examples/petal/swatch-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. Nail color swatches." loading="lazy" decoding="async"></picture></span></figure></div></section>
+</div></section>
+<section id="services"><h2>Services</h2><p class="ask">What do you want?</p><nav class="picker" aria-label="Choose a service"><a href="#gel-manicure">Manicure</a><a href="#gel-pedicure">Pedicure</a><a href="#nail-art">Nail art</a><a href="#new-client-consult">Not sure</a></nav><div class="menu"><article class="svc" id="gel-manicure">
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/mani-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/mani-320.webp" srcset="assets/examples/petal/mani-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. A gel manicure." loading="lazy" decoding="async"></picture></span></div>
+      <h3>Gel manicure</h3>
+      <p class="meta">60 min</p>
+      <p>Demo service. Gel color on the nails.</p>
+      
+      
+      <a class="btn btn-solid book" href="/book/petal-nail-studio?service=gel-manicure">Book</a>
+      
+    </article><article class="svc" id="gel-pedicure">
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/polish-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/polish-280.webp" srcset="assets/examples/petal/polish-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Close-up of polish on nails, with no face." loading="lazy" decoding="async"></picture></span></div>
+      <h3>Gel pedicure</h3>
+      <p class="meta">75 min</p>
+      <p>Demo service. Gel color on the toes.</p>
+      
+      
+      <a class="btn btn-solid book" href="/book/petal-nail-studio?service=gel-pedicure">Book</a>
+      
+    </article><article class="svc" id="gel-removal">
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/removal-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/removal-320.webp" srcset="assets/examples/petal/removal-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. Nails being filed." loading="lazy" decoding="async"></picture></span></div>
+      <h3>Gel removal</h3>
+      <p class="meta">30 min</p>
+      <p>Demo service. Gel taken off.</p>
+      
+      
+      <a class="btn btn-solid book" href="/book/petal-nail-studio?service=gel-removal">Book</a>
+      
+    </article><article class="svc" id="nail-art">
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/art-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/art-320.webp" srcset="assets/examples/petal/art-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. Painted nails." loading="lazy" decoding="async"></picture></span></div>
+      <h3>Nail art</h3>
+      <p class="meta">45 min</p>
+      <p>Demo service. Art on a set.</p>
+      
+      
+      <a class="btn btn-solid book" href="/book/petal-nail-studio?service=nail-art">Book</a>
+      
+    </article><article class="svc" id="new-client-consult">
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/consult-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/consult-320.webp" srcset="assets/examples/petal/consult-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. Choosing a nail color." loading="lazy" decoding="async"></picture></span></div>
+      <h3>New client? Start with a consult</h3>
+      <p class="meta">20 min</p>
+      <p>Demo service. A short first visit in this made-up menu.</p>
+      <p class="note">Demo note. A first visit here is the consult in this made-up menu.</p>
+      
+      <a class="btn btn-solid book" href="/book/petal-nail-studio?service=new-client-consult">Book</a>
+      
+    </article></div></section>
 <section id="location" class="where">
   <h2>Location</h2>
   <p class="status-slot"><span data-open-status></span></p>
@@ -859,9 +858,10 @@ details p { margin: 0 0 0.7rem; }
     }).observe(mark);
   }
   var slug=document.body.getAttribute("data-book");
-  if(!slug) return;
   var api="";
+  if(slug && api){
   var seen={};
+  var now=Date.now();
   document.querySelectorAll("[data-next]").forEach(function(node){
     var id=node.getAttribute("data-next");
     if(!id || seen[id]) return;
@@ -869,7 +869,10 @@ details p { margin: 0 0 0.7rem; }
     fetch(api+"/api/booking/t/"+encodeURIComponent(slug)+"/next?service="+encodeURIComponent(id))
       .then(function(r){return r.ok?r.json():null;})
       .then(function(data){
-        var slots=(data&&data.slots)||[];
+        var slots=((data&&data.slots)||[]).filter(function(slot){
+          var start=Number(slot&&slot.start);
+          return start>now && slot.label;
+        });
         if(!slots.length) return;
         document.querySelectorAll("[data-next]").forEach(function(target){
           if(target.getAttribute("data-next")!==id) return;
@@ -883,6 +886,7 @@ details p { margin: 0 0 0.7rem; }
         });
       }).catch(function(){});
   });
+  }
 })();
 </script>
 <script type="application/ld+json">
