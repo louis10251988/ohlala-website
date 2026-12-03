@@ -491,13 +491,6 @@ details p { margin: 0 0 0.7rem; }
 }
 
 @media (min-width: 800px) {
-  .bookbar {
-    left: auto;
-    right: 1.25rem;
-    transform: none;
-    width: auto;
-  }
-  .bookbar .bar-book { display: none; }
   .pairs { grid-template-columns: 1fr 1fr; }
 }
 

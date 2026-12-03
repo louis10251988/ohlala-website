@@ -520,13 +520,6 @@ details p { margin: 0 0 0.7rem; }
 }
 
 @media (min-width: 800px) {
-  .bookbar {
-    left: auto;
-    right: 1.25rem;
-    transform: none;
-    width: auto;
-  }
-  .bookbar .bar-book { display: none; }
   .pairs { grid-template-columns: 1fr 1fr; }
 }
 
@@ -642,12 +635,11 @@ details p { margin: 0 0 0.7rem; }
   <div class="topbar-inner">
     <a class="topbar-brand" href="./"><span class="topbar-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Petal mark"><rect width="64" height="64" rx="8" fill="#1C5C40"/><g fill="#F4FBF6"><ellipse cx="32" cy="16" rx="7" ry="10"/><ellipse cx="46" cy="28" rx="7" ry="10" transform="rotate(72 46 28)"/><ellipse cx="40" cy="46" rx="7" ry="10" transform="rotate(144 40 46)"/><ellipse cx="24" cy="46" rx="7" ry="10" transform="rotate(216 24 46)"/><ellipse cx="18" cy="28" rx="7" ry="10" transform="rotate(288 18 28)"/></g><circle cx="32" cy="33" r="5" fill="#E4C27A"/></svg></span><span class="topbar-name">Petal Nail Studio</span></a>
     <div class="topbar-tools">
-      <a class="topbar-book btn btn-solid" href="/book/petal-nail-studio?service=gel-manicure">Book Now</a>
       <div class="sitemenu">
         <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span class="burger" aria-hidden="true"></span></button>
         <details class="menu-fallback">
           <summary class="menu-summary" aria-label="Menu"><span class="burger" aria-hidden="true"></span></summary>
-          <nav id="site-menu" class="menu-panel" aria-label="Pages"><p class="status-slot"><span data-open-status></span></p><a href="./#about" aria-current="page">About</a><a href="gallery/">Gallery</a><a href="services/">Services</a><a href="faq/">FAQ</a><a href="location/">Location</a><a class="menu-book" href="/book/petal-nail-studio?service=gel-manicure">Book Now</a></nav>
+          <nav id="site-menu" class="menu-panel" aria-label="Pages"><p class="status-slot"><span data-open-status></span></p><a href="./#about">About</a><a href="./#services">Services</a><a href="./#gallery">Gallery</a><a href="./#location">Location</a><a href="./#faq">FAQ</a></nav>
         </details>
       </div>
     </div>
@@ -663,6 +655,73 @@ details p { margin: 0 0 0.7rem; }
   <p class="trust">Private suite at Oh La La Salon &amp; Studios. Licensed pro.</p>
 </section>
 <section id="about"><h2>About</h2><p>Petal Nail Studio is a made-up nail studio used to show this template in a second brand. Nina Cho is not a real person and does not rent a suite at Oh La La Salon &amp; Studios.</p><p>English.</p></section>
+<section id="services"><h2>Services</h2><p class="ask">What do you want?</p><nav class="picker" aria-label="Choose a service"><a href="#gel-manicure">Manicure</a><a href="#gel-pedicure">Pedicure</a><a href="#nail-art">Nail art</a><a href="#new-client-consult">Not sure</a></nav><div class="menu"><article class="svc" id="gel-manicure">
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/mani-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/mani-320.webp" srcset="assets/examples/petal/mani-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. A gel manicure." loading="lazy" decoding="async"></picture></span></div>
+      <h3>Gel manicure</h3>
+      <p class="meta">60 min</p>
+      <p>Demo service. Gel color on the nails.</p>
+      
+      
+      <a class="btn btn-solid book" href="/book/petal-nail-studio?service=gel-manicure">Book</a>
+      <div class="slots" data-next="gel-manicure"></div>
+    </article><article class="svc" id="gel-pedicure">
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/polish-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/polish-280.webp" srcset="assets/examples/petal/polish-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Close-up of polish on nails, with no face." loading="lazy" decoding="async"></picture></span></div>
+      <h3>Gel pedicure</h3>
+      <p class="meta">75 min</p>
+      <p>Demo service. Gel color on the toes.</p>
+      
+      
+      <a class="btn btn-solid book" href="/book/petal-nail-studio?service=gel-pedicure">Book</a>
+      <div class="slots" data-next="gel-pedicure"></div>
+    </article><article class="svc" id="gel-removal">
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/removal-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/removal-320.webp" srcset="assets/examples/petal/removal-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. Nails being filed." loading="lazy" decoding="async"></picture></span></div>
+      <h3>Gel removal</h3>
+      <p class="meta">30 min</p>
+      <p>Demo service. Gel taken off.</p>
+      
+      
+      <a class="btn btn-solid book" href="/book/petal-nail-studio?service=gel-removal">Book</a>
+      <div class="slots" data-next="gel-removal"></div>
+    </article><article class="svc" id="nail-art">
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/art-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/art-320.webp" srcset="assets/examples/petal/art-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. Painted nails." loading="lazy" decoding="async"></picture></span></div>
+      <h3>Nail art</h3>
+      <p class="meta">45 min</p>
+      <p>Demo service. Art on a set.</p>
+      
+      
+      <a class="btn btn-solid book" href="/book/petal-nail-studio?service=nail-art">Book</a>
+      <div class="slots" data-next="nail-art"></div>
+    </article><article class="svc" id="new-client-consult">
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/consult-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/consult-320.webp" srcset="assets/examples/petal/consult-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. Choosing a nail color." loading="lazy" decoding="async"></picture></span></div>
+      <h3>New client? Start with a consult</h3>
+      <p class="meta">20 min</p>
+      <p>Demo service. A short first visit in this made-up menu.</p>
+      <p class="note">Demo note. A first visit here is the consult in this made-up menu.</p>
+      
+      <a class="btn btn-solid book" href="/book/petal-nail-studio?service=new-client-consult">Book</a>
+      <div class="slots" data-next="new-client-consult"></div>
+    </article></div></section>
+<section id="gallery"><h2>Gallery</h2><div id="before-after">
+  <h3>Before and after</h3>
+  <p class="quiet">Example photos. Not this stylist's clients.</p>
+  <div class="ba-track" tabindex="0" aria-label="Before and after">
+    <figure class="ba-slide shot" id="ba-before"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/before-360.avif 360w" sizes="46vw"><img src="assets/examples/petal/before-360.webp" srcset="assets/examples/petal/before-360.webp 360w" sizes="46vw" width="360" height="360" alt="Example photo. Nails being filed, shown as a before example." loading="lazy" decoding="async"></picture></span><figcaption>Before</figcaption></figure>
+    <figure class="ba-slide shot" id="ba-after"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/after-360.avif 360w" sizes="46vw"><img src="assets/examples/petal/after-360.webp" srcset="assets/examples/petal/after-360.webp 360w" sizes="46vw" width="360" height="360" alt="Example photo. Finished nail color, shown as an after example." loading="lazy" decoding="async"></picture></span><figcaption>After</figcaption></figure>
+  </div>
+  <div class="ba-dots">
+    <a href="#ba-before" aria-label="Before" aria-current="true"></a>
+    <a href="#ba-after" aria-label="After"></a>
+  </div>
+</div><div class="iggrid"><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/mani-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/mani-320.webp" srcset="assets/examples/petal/mani-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. Gel polish being applied." loading="lazy" decoding="async"></picture></span></figure><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/polish-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/polish-280.webp" srcset="assets/examples/petal/polish-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Close-up of polish on nails." loading="lazy" decoding="async"></picture></span></figure><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/swatch-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/swatch-320.webp" srcset="assets/examples/petal/swatch-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. Nail color swatches." loading="lazy" decoding="async"></picture></span></figure></div></section>
+<section id="location" class="where">
+  <h2>Location</h2>
+  <p class="status-slot"><span data-open-status></span></p>
+  <p>Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 18, Summerville SC.</p>
+  
+  <table class="hours" id="hours"><caption class="sr-only">Hours</caption><tbody><tr><th scope="row">Monday</th><td>Closed</td></tr><tr><th scope="row">Tuesday</th><td>10:00 AM–7:00 PM</td></tr><tr><th scope="row">Wednesday</th><td>10:00 AM–7:00 PM</td></tr><tr><th scope="row">Thursday</th><td>10:00 AM–7:00 PM</td></tr><tr><th scope="row">Friday</th><td>10:00 AM–7:00 PM</td></tr><tr><th scope="row">Saturday</th><td>9:00 AM–4:00 PM</td></tr><tr><th scope="row">Sunday</th><td>Closed</td></tr></tbody></table>
+  <p id="directions"><a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&query=Oh+La+La+Salon+%26+Studios+4498+Ladson+Rd+Summerville+SC+29485">Map</a></p>
+</section>
+<section id="faq"><h2>FAQ</h2><details><summary>Is this a real studio?</summary><p>No. Petal Nail Studio and Nina Cho are made up.</p></details><details><summary>How do I book this demo?</summary><p>Tap Book now and pick a service. It opens the Suite Book demo.</p></details><details><summary>Where does the demo place the suite?</summary><p>Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 18, Summerville SC. Suite 18 is made up.</p></details></section>
 <p class="sr-only" id="quick-facts">Nina Cho runs Petal Nail Studio. Nina Cho is a made-up nail pro for this demo. English. Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 18, Summerville SC. Services: Gel manicure (60 min), Gel pedicure (75 min), Gel removal (30 min), Nail art (45 min), New client? Start with a consult (20 min). Hours: Monday closed, Tuesday 10:00 AM–7:00 PM, Wednesday 10:00 AM–7:00 PM, Thursday 10:00 AM–7:00 PM, Friday 10:00 AM–7:00 PM, Saturday 9:00 AM–4:00 PM, Sunday closed. Book at /book/petal-nail-studio. Phone (843) 555-0144. Clients come from Summerville, Ladson, North Charleston. The suite is in Summerville.</p>
 <p class="sr-only">Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 18, Summerville SC.</p>
 </div>
@@ -753,6 +812,31 @@ details p { margin: 0 0 0.7rem; }
       if(event.target.closest("a")) setMenu(false);
     });
   }
+  if(menuNav && "IntersectionObserver" in window){
+    var sectionLinks=[].slice.call(menuNav.querySelectorAll("a[href*='#']"));
+    var sectionNodes=sectionLinks.map(function(link){
+      var href=link.getAttribute("href")||"";
+      var id=href.slice(href.indexOf("#")+1);
+      return document.getElementById(id);
+    }).filter(Boolean);
+    var seenSections=new Set();
+    if(sectionNodes.length){
+      var spot=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting) seenSections.add(entry.target.id);
+          else seenSections.delete(entry.target.id);
+        });
+        var active=sectionNodes.find(function(node){ return seenSections.has(node.id); })||null;
+        sectionLinks.forEach(function(link){
+          var href=link.getAttribute("href")||"";
+          var id=href.slice(href.indexOf("#")+1);
+          if(active && id===active.id) link.setAttribute("aria-current","page");
+          else link.removeAttribute("aria-current");
+        });
+      }, {rootMargin:"-20% 0px -60% 0px", threshold:0});
+      sectionNodes.forEach(function(node){ spot.observe(node); });
+    }
+  }
   var track=document.querySelector(".ba-track");
   if(track && "IntersectionObserver" in window){
     var slides=[].slice.call(track.querySelectorAll(".ba-slide"));
@@ -802,7 +886,7 @@ details p { margin: 0 0 0.7rem; }
 })();
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":["NailSalon","BeautySalon","LocalBusiness"],"@id":"https://petalnails-example.com/#business","name":"Petal Nail Studio","url":"https://petalnails-example.com/","description":"Nina Cho is a made-up nail pro for this demo. English.","telephone":"+18435550144","email":"hello@petalnails-example.com","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd, Suite 18","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":32.958014,"longitude":-80.15923},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"16:00"}],"areaServed":[{"@type":"City","name":"Summerville"},{"@type":"City","name":"Ladson"},{"@type":"City","name":"North Charleston"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel manicure","description":"Demo service. Gel color on the nails."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel pedicure","description":"Demo service. Gel color on the toes."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel removal","description":"Demo service. Gel taken off."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Nail art","description":"Demo service. Art on a set."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"New client? Start with a consult","description":"Demo service. A short first visit in this made-up menu."}}]},"containedInPlace":{"@type":"HealthAndBeautyBusiness","name":"Oh La La Salon & Studios","url":"https://ohlalasalonstudio.com/","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"}},"sameAs":["https://www.instagram.com/petalnails.example"]},{"@type":"Person","name":"Nina Cho","url":"https://petalnails-example.com/","worksFor":{"@id":"https://petalnails-example.com/#business"}},{"@type":"WebPage","url":"https://petalnails-example.com/","name":"Nina Cho | Petal Nail Studio | Summerville, SC","isPartOf":"https://petalnails-example.com/","about":{"@id":"https://petalnails-example.com/#business"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":["NailSalon","BeautySalon","LocalBusiness"],"@id":"https://petalnails-example.com/#business","name":"Petal Nail Studio","url":"https://petalnails-example.com/","description":"Nina Cho is a made-up nail pro for this demo. English.","telephone":"+18435550144","email":"hello@petalnails-example.com","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd, Suite 18","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":32.958014,"longitude":-80.15923},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"16:00"}],"areaServed":[{"@type":"City","name":"Summerville"},{"@type":"City","name":"Ladson"},{"@type":"City","name":"North Charleston"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel manicure","description":"Demo service. Gel color on the nails."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel pedicure","description":"Demo service. Gel color on the toes."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel removal","description":"Demo service. Gel taken off."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Nail art","description":"Demo service. Art on a set."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"New client? Start with a consult","description":"Demo service. A short first visit in this made-up menu."}}]},"containedInPlace":{"@type":"HealthAndBeautyBusiness","name":"Oh La La Salon & Studios","url":"https://ohlalasalonstudio.com/","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"}},"sameAs":["https://www.instagram.com/petalnails.example"]},{"@type":"Person","name":"Nina Cho","url":"https://petalnails-example.com/","worksFor":{"@id":"https://petalnails-example.com/#business"}},{"@type":"WebPage","url":"https://petalnails-example.com/","name":"Nina Cho | Petal Nail Studio | Summerville, SC","isPartOf":"https://petalnails-example.com/","about":{"@id":"https://petalnails-example.com/#business"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a real studio?","acceptedAnswer":{"@type":"Answer","text":"No. Petal Nail Studio and Nina Cho are made up."}},{"@type":"Question","name":"How do I book this demo?","acceptedAnswer":{"@type":"Answer","text":"Tap Book now and pick a service. It opens the Suite Book demo."}},{"@type":"Question","name":"Where does the demo place the suite?","acceptedAnswer":{"@type":"Answer","text":"Inside Oh La La Salon & Studios, 4498 Ladson Rd, Suite 18, Summerville SC. Suite 18 is made up."}}]}]}
 </script>
 </body>
 </html>

@@ -30,10 +30,13 @@ export function buildSite(config, mode) {
     "llms.txt": llms(site),
     "index.html": page(site, { kind: "home" }),
   };
+  const redirects = [];
   for (const kind of ["gallery", "services", "faq", "location"]) {
     if (!sectionReady(site, kind)) continue;
-    files[`${kind}/index.html`] = page(site, { kind });
+    files[`${kind}/index.html`] = redirectPage(site, kind);
+    redirects.push(`/${kind} /#${kind} 301`, `/${kind}/ /#${kind} 301`);
   }
+  if (redirects.length) files["_redirects"] = `${redirects.join("\n")}\n`;
   for (const service of site.services) {
     if (service.placeholder) continue;
     files[`services/${service.slug}/index.html`] = page(site, { kind: "service", service });
@@ -139,11 +142,7 @@ function page(site, view) {
       : `${labelFor(kind)} | ${site.businessName} | ${CITY}, ${REGION}`;
   const description = metaDescription(site, kind, service);
   const canonical = site.origin + "/" + path;
-  const body = kind === "home"
-    ? homeBody(site)
-    : kind === "service"
-      ? serviceBody(site, service)
-      : sectionBody(site, kind, depth);
+  const body = kind === "home" ? homeBody(site) : serviceBody(site, service);
   const ld = kind === "service" ? serviceLd(site, service, canonical) : pageLd(site, kind, canonical, title);
   return `<!DOCTYPE html>
 <html lang="en">
@@ -172,7 +171,7 @@ ${kind === "home" && site.hero ? `<link rel="preload" as="image" href="${depth}a
 <body class="layout-${site.layout}" data-book="${esc(site.bookingSlug)}"${hoursAttr(site)}>
 ${site.demo ? `<p class="demo-flag">Demo site. ${esc(site.businessName)} is made up.</p>` : ""}
 <a class="skip" href="#main">Skip to content</a>
-${topBar(site, depth, kind)}
+${topBar(site, depth)}
 <main id="main">
 <div class="wrap">
 ${body}
@@ -204,20 +203,31 @@ function metaDescription(site, kind, service) {
 }
 
 function menuItems(site) {
-  return ["about", "gallery", "services", "faq", "location"]
+  return ["about", "services", "gallery", "location", "faq"]
     .filter((id) => sectionReady(site, id))
     .map((id) => ({ id, label: labelFor(id) }));
 }
 
 function menuHref(depth, item) {
-  if (item.id === "about") return `${depth || "./"}#about`;
-  return `${depth}${item.id}/`;
+  return `${depth || "./"}#${item.id}`;
 }
 
-function menuMark(kind) {
-  if (kind === "home") return "about";
-  if (kind === "service") return "services";
-  return kind;
+function redirectPage(site, kind) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${esc(site.origin)}/#${kind}">
+<meta http-equiv="refresh" content="0; url=../#${kind}">
+<title>${esc(labelFor(kind))} | ${esc(site.businessName)}</title>
+</head>
+<body>
+<p class="sr-only">${esc(locationLine(site.suite))}.</p>
+<p><a href="../#${kind}">${esc(labelFor(kind))}</a></p>
+</body>
+</html>
+`;
 }
 
 function menuIcon() {
@@ -242,26 +252,19 @@ function hoursAttr(site) {
   return ` data-hours="${esc(JSON.stringify(rows))}"`;
 }
 
-function topBar(site, depth, kind) {
-  const service = site.services.find((item) => item.slug === site.heroService) || site.services[0];
+function topBar(site, depth) {
   const mark = site.logo && site.logo.type === "mark" ? `<span class="topbar-mark">${flower(site.colors)}</span>` : "";
-  const current = menuMark(kind);
-  const links = menuItems(site).map((item) => {
-    const here = item.id === current ? ` aria-current="page"` : "";
-    return `<a href="${esc(menuHref(depth, item))}"${here}>${esc(item.label)}</a>`;
-  }).join("");
+  const links = menuItems(site).map((item) => `<a href="${esc(menuHref(depth, item))}">${esc(item.label)}</a>`).join("");
   const status = confirmedHours(site) ? statusSlot() : "";
-  const book = `<a class="menu-book" href="${esc(bookLink(site, service))}">Book Now</a>`;
   return `<header class="topbar">
   <div class="topbar-inner">
     <a class="topbar-brand" href="${depth || "./"}">${mark}<span class="topbar-name">${esc(site.businessName)}</span></a>
     <div class="topbar-tools">
-      <a class="topbar-book btn btn-solid" href="${esc(bookLink(site, service))}">Book Now</a>
       <div class="sitemenu">
         <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">${menuIcon()}</button>
         <details class="menu-fallback">
           <summary class="menu-summary" aria-label="Menu">${menuIcon()}</summary>
-          <nav id="site-menu" class="menu-panel" aria-label="Pages">${status}${links}${book}</nav>
+          <nav id="site-menu" class="menu-panel" aria-label="Pages">${status}${links}</nav>
         </details>
       </div>
     </div>
@@ -273,29 +276,11 @@ function topBar(site, depth, kind) {
 function homeBody(site) {
   return `${hero(site)}
 ${about(site)}
+${servicesBody(site, "")}
+${galleryBody(site, "")}
+${location(site)}
+${faqBlock(site)}
 <p class="sr-only" id="quick-facts">${esc(quickFacts(site))}</p>`;
-}
-
-function sectionBody(site, kind, depth) {
-  const main = kind === "gallery"
-    ? galleryBody(site, depth)
-    : kind === "services"
-      ? servicesBody(site, depth)
-      : kind === "faq"
-        ? faqBlock(site)
-        : location(site);
-  return `${main}${nextStep(site, kind, depth)}`;
-}
-
-function nextStep(site, kind, depth) {
-  const service = site.services.find((item) => item.slug === site.heroService) || site.services[0];
-  if (kind === "gallery" && sectionReady(site, "services")) {
-    return `<p class="next-step"><a href="${depth}services/">Services</a></p>`;
-  }
-  if (kind === "services" || kind === "faq" || kind === "location") {
-    return `<p class="next-step"><a href="${esc(bookLink(site, service))}">Book Now</a></p>`;
-  }
-  return "";
 }
 
 function serviceBody(site, service) {
@@ -338,23 +323,23 @@ function galleryBody(site, depth) {
     ? `<div class="iggrid">${site.gallery.map((photo) => `<figure class="shot">${frame(photo, depth, false, true)}</figure>`).join("")}</div>`
     : "";
   if (!slides && !shots) return "";
-  return `<section id="gallery"><h1>Gallery</h1>${slides}${shots}</section>`;
+  return `<section id="gallery"><h2>Gallery</h2>${slides}${shots}</section>`;
 }
 
 function servicesBody(site, depth) {
   const rows = menu(site, true, depth);
   if (!rows) return "";
-  return `<section id="services"><h1>Services</h1>${picker(site)}${rows}</section>`;
+  return `<section id="services"><h2>Services</h2>${picker(site)}${rows}</section>`;
 }
 
 function beforeAfter(site, depth) {
   const pair = site.beforeAfter;
   if (!pair.before || !pair.after) return "";
   return `<div id="before-after">
-  <h2>Before and after</h2>
+  <h3>Before and after</h3>
   <p class="quiet">Example photos. Not this stylist's clients.</p>
   <div class="ba-track" tabindex="0" aria-label="Before and after">
-    <figure class="ba-slide shot" id="ba-before">${frame(pair.before, depth, true)}<figcaption>Before</figcaption></figure>
+    <figure class="ba-slide shot" id="ba-before">${frame(pair.before, depth, false)}<figcaption>Before</figcaption></figure>
     <figure class="ba-slide shot" id="ba-after">${frame(pair.after, depth, false)}<figcaption>After</figcaption></figure>
   </div>
   <div class="ba-dots">
@@ -476,13 +461,13 @@ function faqBlock(site) {
     .map((item) => `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`)
     .join("");
   if (!items) return "";
-  return `<section id="faq"><h1>FAQ</h1>${items}</section>`;
+  return `<section id="faq"><h2>FAQ</h2>${items}</section>`;
 }
 
 function location(site) {
   const tips = String(site.parking || "").trim();
   return `<section id="location" class="where">
-  <h1>Location</h1>
+  <h2>Location</h2>
   ${confirmedHours(site) ? statusSlot() : ""}
   <p>${esc(locationLine(site.suite))}.</p>
   ${tips ? `<p>${esc(tips)}</p>` : ""}
@@ -595,6 +580,31 @@ function slotsScript(site) {
       if(event.target.closest("a")) setMenu(false);
     });
   }
+  if(menuNav && "IntersectionObserver" in window){
+    var sectionLinks=[].slice.call(menuNav.querySelectorAll("a[href*='#']"));
+    var sectionNodes=sectionLinks.map(function(link){
+      var href=link.getAttribute("href")||"";
+      var id=href.slice(href.indexOf("#")+1);
+      return document.getElementById(id);
+    }).filter(Boolean);
+    var seenSections=new Set();
+    if(sectionNodes.length){
+      var spot=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting) seenSections.add(entry.target.id);
+          else seenSections.delete(entry.target.id);
+        });
+        var active=sectionNodes.find(function(node){ return seenSections.has(node.id); })||null;
+        sectionLinks.forEach(function(link){
+          var href=link.getAttribute("href")||"";
+          var id=href.slice(href.indexOf("#")+1);
+          if(active && id===active.id) link.setAttribute("aria-current","page");
+          else link.removeAttribute("aria-current");
+        });
+      }, {rootMargin:"-20% 0px -60% 0px", threshold:0});
+      sectionNodes.forEach(function(node){ spot.observe(node); });
+    }
+  }
   var track=document.querySelector(".ba-track");
   if(track && "IntersectionObserver" in window){
     var slides=[].slice.call(track.querySelectorAll(".ba-slide"));
@@ -647,12 +657,12 @@ function slotsScript(site) {
 
 function pageLd(site, kind, canonical, title) {
   const graph = [];
-  if (kind === "home" || kind === "location") graph.push(businessNode(site));
+  if (kind === "home") graph.push(businessNode(site));
   if (kind === "home") {
     graph.push({ "@type": "Person", name: site.proName, url: site.origin + "/", worksFor: { "@id": site.origin + "/#business" } });
   }
   graph.push({ "@type": "WebPage", url: canonical, name: title, isPartOf: site.origin + "/", about: { "@id": site.origin + "/#business" } });
-  if (kind === "faq") {
+  if (kind === "home" && realFaq(site).length) {
     graph.push({
       "@type": "FAQPage",
       mainEntity: realFaq(site).map((item) => ({
@@ -794,7 +804,6 @@ Instagram: ${site.socials.instagram || ""}
 
 function sitemap(site) {
   const urls = [`  <url><loc>${site.origin}/</loc></url>`]
-    .concat(["gallery", "services", "faq", "location"].filter((kind) => sectionReady(site, kind)).map((kind) => `  <url><loc>${site.origin}/${kind}/</loc></url>`))
     .concat(site.services.filter((service) => !service.placeholder).map((service) => `  <url><loc>${site.origin}/services/${service.slug}/</loc></url>`));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
 }

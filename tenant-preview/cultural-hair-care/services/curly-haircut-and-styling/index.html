@@ -519,13 +519,6 @@ details p { margin: 0 0 0.7rem; }
 }
 
 @media (min-width: 800px) {
-  .bookbar {
-    left: auto;
-    right: 1.25rem;
-    transform: none;
-    width: auto;
-  }
-  .bookbar .bar-book { display: none; }
   .pairs { grid-template-columns: 1fr 1fr; }
 }
 
@@ -641,12 +634,11 @@ details p { margin: 0 0 0.7rem; }
   <div class="topbar-inner">
     <a class="topbar-brand" href="../../"><span class="topbar-name">Cultural Hair Care</span></a>
     <div class="topbar-tools">
-      <a class="topbar-book btn btn-solid" href="/book/cultural-hair-care?service=curly-haircut">Book Now</a>
       <div class="sitemenu">
         <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span class="burger" aria-hidden="true"></span></button>
         <details class="menu-fallback">
           <summary class="menu-summary" aria-label="Menu"><span class="burger" aria-hidden="true"></span></summary>
-          <nav id="site-menu" class="menu-panel" aria-label="Pages"><p class="status-slot"><span data-open-status></span></p><a href="../../#about">About</a><a href="../../gallery/">Gallery</a><a href="../../services/" aria-current="page">Services</a><a href="../../faq/">FAQ</a><a href="../../location/">Location</a><a class="menu-book" href="/book/cultural-hair-care?service=curly-haircut">Book Now</a></nav>
+          <nav id="site-menu" class="menu-panel" aria-label="Pages"><p class="status-slot"><span data-open-status></span></p><a href="../../#about">About</a><a href="../../#services">Services</a><a href="../../#gallery">Gallery</a><a href="../../#location">Location</a><a href="../../#faq">FAQ</a></nav>
         </details>
       </div>
     </div>
@@ -750,6 +742,31 @@ details p { margin: 0 0 0.7rem; }
     if(menuNav) menuNav.addEventListener("click", function(event){
       if(event.target.closest("a")) setMenu(false);
     });
+  }
+  if(menuNav && "IntersectionObserver" in window){
+    var sectionLinks=[].slice.call(menuNav.querySelectorAll("a[href*='#']"));
+    var sectionNodes=sectionLinks.map(function(link){
+      var href=link.getAttribute("href")||"";
+      var id=href.slice(href.indexOf("#")+1);
+      return document.getElementById(id);
+    }).filter(Boolean);
+    var seenSections=new Set();
+    if(sectionNodes.length){
+      var spot=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting) seenSections.add(entry.target.id);
+          else seenSections.delete(entry.target.id);
+        });
+        var active=sectionNodes.find(function(node){ return seenSections.has(node.id); })||null;
+        sectionLinks.forEach(function(link){
+          var href=link.getAttribute("href")||"";
+          var id=href.slice(href.indexOf("#")+1);
+          if(active && id===active.id) link.setAttribute("aria-current","page");
+          else link.removeAttribute("aria-current");
+        });
+      }, {rootMargin:"-20% 0px -60% 0px", threshold:0});
+      sectionNodes.forEach(function(node){ spot.observe(node); });
+    }
   }
   var track=document.querySelector(".ba-track");
   if(track && "IntersectionObserver" in window){
