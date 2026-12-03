@@ -529,18 +529,33 @@ details p { margin: 0 0 0.7rem; }
 
 .hero { margin: 0.7rem 0 0; padding-bottom: 0.35rem; }
 .hero + section { margin-top: 0; }
+.hero .frame {
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.hero .frame picture { position: absolute; inset: 0; display: block; }
+.hero .frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.hero .ba-slide { position: relative; }
+.hero .slide-cap {
+  position: absolute;
+  z-index: 1;
+  right: 0.45rem;
+  bottom: 0.45rem;
+  margin: 0;
+  padding: 0.06rem 0.28rem;
+  border-radius: 4px;
+  background: rgba(27, 25, 22, 0.5);
+  color: #fff8f4;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+@media (max-width: 799px) {
+  .hero .frame { aspect-ratio: 4 / 3; }
+  .layout-studio .hero .frame { border-radius: 4px; }
+}
 .frame { position: relative; display: block; }
 .frame img { width: 100%; height: auto; display: block; border-radius: 16px; background: var(--soft); }
-@media (max-width: 799px) {
-  .hero .frame {
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    border-radius: 16px;
-  }
-  .layout-studio .hero .frame { border-radius: 4px; }
-  .hero .frame picture { position: absolute; inset: 0; display: block; }
-  .hero .frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
-}
 .layout-studio .frame img { border-radius: 4px; }
 .ex {
   position: absolute;
@@ -591,6 +606,7 @@ details p { margin: 0 0 0.7rem; }
   scroll-snap-stop: always;
 }
 .ba-slide .frame img { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; }
+.hero .ba-slide .frame img { aspect-ratio: auto; height: 100%; }
 .ba-dots {
   display: flex;
   justify-content: center;
@@ -638,7 +654,7 @@ details p { margin: 0 0 0.7rem; }
         <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span class="burger" aria-hidden="true"></span></button>
         <details class="menu-fallback">
           <summary class="menu-summary" aria-label="Menu"><span class="burger" aria-hidden="true"></span></summary>
-          <nav id="site-menu" class="menu-panel" aria-label="Pages"><p class="status-slot"><span data-open-status></span></p><a href="./#about">About</a><a href="./#gallery">Gallery</a><a href="./#services">Services</a><a href="./#location">Location</a><a href="./#faq">FAQ</a></nav>
+          <nav id="site-menu" class="menu-panel" aria-label="Pages"><p class="status-slot"><span data-open-status></span></p><a href="./#gallery">Gallery</a><a href="./#about">About</a><a href="./#services">Services</a><a href="./#location">Location</a><a href="./#faq">FAQ</a></nav>
         </details>
       </div>
     </div>
@@ -647,25 +663,13 @@ details p { margin: 0 0 0.7rem; }
 <div class="scrollmark" aria-hidden="true"></div>
 <main id="main">
 <div class="wrap">
-<section class="hero">
-  <span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/hero-640.avif 640w" sizes="(min-width: 800px) 420px, 92vw"><img src="assets/examples/petal/hero-640.webp" srcset="assets/examples/petal/hero-640.webp 640w" sizes="(min-width: 800px) 420px, 92vw" width="640" height="400" alt="Example photo. Close-up of finished nails, with no face." fetchpriority="high" decoding="async"></picture></span>
+<section class="hero" id="gallery">
+  <div class="ba-track" tabindex="0" aria-label="Gallery"><figure class="ba-slide shot" id="ba-hero"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/hero-640.avif 640w" sizes="(min-width: 800px) 760px, 92vw"><img src="assets/examples/petal/hero-640.webp" srcset="assets/examples/petal/hero-640.webp 640w" sizes="(min-width: 800px) 760px, 92vw" width="640" height="400" alt="Example photo. Close-up of finished nails, with no face." fetchpriority="high" decoding="async"></picture></span></figure><figure class="ba-slide shot" id="ba-before"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/before-360.avif 360w" sizes="(min-width: 800px) 760px, 92vw"><img src="assets/examples/petal/before-360.webp" srcset="assets/examples/petal/before-360.webp 360w" sizes="(min-width: 800px) 760px, 92vw" width="360" height="360" alt="Example photo. Nails being filed, shown as a before example." loading="lazy" decoding="async"></picture></span><figcaption class="slide-cap">Before</figcaption></figure><figure class="ba-slide shot" id="ba-after"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/after-360.avif 360w" sizes="(min-width: 800px) 760px, 92vw"><img src="assets/examples/petal/after-360.webp" srcset="assets/examples/petal/after-360.webp 360w" sizes="(min-width: 800px) 760px, 92vw" width="360" height="360" alt="Example photo. Finished nail color, shown as an after example." loading="lazy" decoding="async"></picture></span><figcaption class="slide-cap">After</figcaption></figure></div><div class="ba-dots"><a href="#ba-hero" aria-label="Photo" aria-current="true"></a><a href="#ba-before" aria-label="Before"></a><a href="#ba-after" aria-label="After"></a></div>
   <h1>Nina Cho</h1>
   <p class="hero-line">A demo nail studio</p>
   <p class="trust">Private suite at Oh La La Salon &amp; Studios. Licensed pro.</p>
 </section>
 <section id="about"><h2>About</h2><p>Petal Nail Studio is a made-up nail studio used to show this template in a second brand. Nina Cho is not a real person and does not rent a suite at Oh La La Salon &amp; Studios.</p><p>English.</p></section>
-<section id="gallery"><h2>Gallery</h2><div id="before-after">
-  <h3>Before and after</h3>
-  <p class="quiet">Example photos. Not this stylist's clients.</p>
-  <div class="ba-track" tabindex="0" aria-label="Before and after">
-    <figure class="ba-slide shot" id="ba-before"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/before-360.avif 360w" sizes="46vw"><img src="assets/examples/petal/before-360.webp" srcset="assets/examples/petal/before-360.webp 360w" sizes="46vw" width="360" height="360" alt="Example photo. Nails being filed, shown as a before example." loading="lazy" decoding="async"></picture></span><figcaption>Before</figcaption></figure>
-    <figure class="ba-slide shot" id="ba-after"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/after-360.avif 360w" sizes="46vw"><img src="assets/examples/petal/after-360.webp" srcset="assets/examples/petal/after-360.webp 360w" sizes="46vw" width="360" height="360" alt="Example photo. Finished nail color, shown as an after example." loading="lazy" decoding="async"></picture></span><figcaption>After</figcaption></figure>
-  </div>
-  <div class="ba-dots">
-    <a href="#ba-before" aria-label="Before" aria-current="true"></a>
-    <a href="#ba-after" aria-label="After"></a>
-  </div>
-</div></section>
 <section id="services"><h2>Services</h2><p class="ask">What do you want?</p><nav class="picker" aria-label="Choose a service"><a href="#gel-manicure">Manicure</a><a href="#gel-pedicure">Pedicure</a><a href="#nail-art">Nail art</a><a href="#new-client-consult">Not sure</a></nav><div class="menu"><article class="svc" id="gel-manicure">
       <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/mani-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/mani-320.webp" srcset="assets/examples/petal/mani-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. A gel manicure." loading="lazy" decoding="async"></picture></span></div>
       <h3>Gel manicure</h3>

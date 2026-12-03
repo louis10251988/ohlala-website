@@ -127,7 +127,7 @@ function sectionReady(site, kind) {
 
 function hasGallery(site) {
   const pair = site.beforeAfter || {};
-  return Boolean(pair.before && pair.after);
+  return Boolean(site.hero || (pair.before && pair.after));
 }
 
 function page(site, view) {
@@ -203,7 +203,7 @@ function metaDescription(site, kind, service) {
 }
 
 function menuItems(site) {
-  return ["about", "gallery", "services", "location", "faq"]
+  return ["gallery", "about", "services", "location", "faq"]
     .filter((id) => sectionReady(site, id))
     .map((id) => ({ id, label: labelFor(id) }));
 }
@@ -276,7 +276,6 @@ function topBar(site, depth) {
 function homeBody(site) {
   return `${hero(site)}
 ${about(site)}
-${galleryBody(site, "")}
 ${servicesBody(site, "")}
 ${location(site)}
 ${faqBlock(site)}
@@ -299,8 +298,19 @@ function hero(site) {
     site.licensed ? "Licensed pro." : "",
   ].filter(Boolean).join(" ");
   const intro = String(site.tagline || "").trim() || site.line || site.bio;
-  return `<section class="hero">
-  ${frame(site.hero, "", true)}
+  const slides = [];
+  if (site.hero) slides.push({ photo: site.hero, id: "ba-hero", caption: "", label: "Photo" });
+  const pair = site.beforeAfter || {};
+  if (pair.before) slides.push({ photo: pair.before, id: "ba-before", caption: "Before", label: "Before" });
+  if (pair.after) slides.push({ photo: pair.after, id: "ba-after", caption: "After", label: "After" });
+  const sizes = "(min-width: 800px) 760px, 92vw";
+  const figures = slides.map((slide, index) => `<figure class="ba-slide shot" id="${slide.id}">${frame(slide.photo, "", index === 0, false, sizes)}${slide.caption ? `<figcaption class="slide-cap">${esc(slide.caption)}</figcaption>` : ""}</figure>`).join("");
+  const dots = slides.map((slide, index) => `<a href="#${slide.id}" aria-label="${esc(slide.label)}"${index === 0 ? ' aria-current="true"' : ""}></a>`).join("");
+  const track = figures
+    ? `<div class="ba-track" tabindex="0" aria-label="Gallery">${figures}</div><div class="ba-dots">${dots}</div>`
+    : "";
+  return `<section class="hero" id="gallery">
+  ${track}
   <h1>${esc(site.proName)}</h1>
   <p class="hero-line">${esc(intro)}</p>
   ${trust ? `<p class="trust">${esc(trust)}</p>` : ""}
@@ -317,33 +327,10 @@ function about(site) {
   return `<section id="about"><h2>About</h2>${parts.join("")}</section>`;
 }
 
-function galleryBody(site, depth) {
-  const slides = beforeAfter(site, depth);
-  if (!slides) return "";
-  return `<section id="gallery"><h2>Gallery</h2>${slides}</section>`;
-}
-
 function servicesBody(site, depth) {
   const rows = menu(site, Boolean(site.apiOrigin), depth);
   if (!rows) return "";
   return `<section id="services"><h2>Services</h2>${picker(site)}${rows}</section>`;
-}
-
-function beforeAfter(site, depth) {
-  const pair = site.beforeAfter;
-  if (!pair.before || !pair.after) return "";
-  return `<div id="before-after">
-  <h3>Before and after</h3>
-  <p class="quiet">Example photos. Not this stylist's clients.</p>
-  <div class="ba-track" tabindex="0" aria-label="Before and after">
-    <figure class="ba-slide shot" id="ba-before">${frame(pair.before, depth, false)}<figcaption>Before</figcaption></figure>
-    <figure class="ba-slide shot" id="ba-after">${frame(pair.after, depth, false)}<figcaption>After</figcaption></figure>
-  </div>
-  <div class="ba-dots">
-    <a href="#ba-before" aria-label="Before" aria-current="true"></a>
-    <a href="#ba-after" aria-label="After"></a>
-  </div>
-</div>`;
 }
 
 function work(site) {
@@ -884,9 +871,9 @@ function srcsetAttr(photo, depth) {
   return items.map((item) => `${depth}assets/${item.src} ${item.w}w`).join(", ");
 }
 
-function frame(photo, depth, eager, compact) {
+function frame(photo, depth, eager, compact, sizesOverride) {
   if (!photo) return "";
-  const sizes = eager ? "(min-width: 800px) 420px, 92vw" : (compact ? "(min-width: 800px) 240px, 46vw" : "46vw");
+  const sizes = sizesOverride || (eager ? "(min-width: 800px) 420px, 92vw" : (compact ? "(min-width: 800px) 240px, 46vw" : "46vw"));
   const avif = photo.sources.filter((item) => item.type === "image/avif");
   const webp = photo.sources.filter((item) => item.type !== "image/avif");
   const loading = eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"';
