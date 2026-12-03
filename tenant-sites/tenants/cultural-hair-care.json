@@ -1,0 +1,61 @@
+{
+  "id": "cultural-hair-care",
+  "domain": "culturalhaircare.example",
+  "indexable": false,
+  "businessName": "Cultural Hair Care",
+  "ownerName": "Fer Cevallos",
+  "tagline": "Curly hair. Expert care.",
+  "specialty": "Textured and natural hair",
+  "suite": "Suite 12",
+  "placeType": "HairSalon",
+  "style": "editorial",
+  "flip": "left",
+  "colors": {
+    "paper": "#F7F1EA",
+    "ink": "#241811",
+    "primary": "#6B382C",
+    "accent": "#B08950"
+  },
+  "logo": "logo.svg",
+  "portrait": {
+    "src": "portrait.webp",
+    "width": 760,
+    "height": 960,
+    "alt": "Fer Cevallos caring for a client’s curls at Cultural Hair Care",
+    "position": "50% 18%"
+  },
+  "portfolio": [],
+  "bio": "Cultural Hair Care is a beauty studio located within Oh La La Salon Studios, specializing in haircuts for curly hair of all textures. We also teach women how to style and care for their natural curls while offering high-quality hair care products to help them maintain healthy, beautiful hair at home.",
+  "services": [
+    { "name": "Curly Haircut", "duration": "60 min" },
+    { "name": "Curly Haircut & Styling", "duration": "90 min" },
+    { "name": "Curly Hair Wash & Style", "duration": "60 min" },
+    { "name": "Curl Definition Treatment", "duration": "45 min" },
+    { "name": "Hair Hydration Treatment", "duration": "45 min" }
+  ],
+  "hours": [
+    { "day": "Monday", "opens": "09:00", "closes": "18:00" },
+    { "day": "Tuesday", "opens": "09:00", "closes": "18:00" },
+    { "day": "Wednesday", "opens": "09:00", "closes": "18:00" },
+    { "day": "Thursday", "opens": "09:00", "closes": "18:00" },
+    { "day": "Friday", "opens": "09:00", "closes": "18:00" },
+    { "day": "Saturday", "opens": "09:00", "closes": "15:00" },
+    { "day": "Sunday", "closed": true }
+  ],
+  "languages": ["English", "Spanish"],
+  "payments": ["Card", "Cash"],
+  "acceptingNewClients": true,
+  "showPhone": false,
+  "phone": "",
+  "bookingUrl": "https://www.instagram.com/culturalhaircare",
+  "instagram": "https://www.instagram.com/culturalhaircare",
+  "tiktok": "https://www.tiktok.com/@culturalhaircare01",
+  "facebook": "",
+  "reviews": [],
+  "faqs": [
+    {
+      "question": "Do you teach clients to style their own curls?",
+      "answer": "Yes. Fer shows you how to style and care for your natural curls at home, and she carries hair care products for that routine."
+    }
+  ]
+}
