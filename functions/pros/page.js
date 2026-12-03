@@ -12,19 +12,6 @@ function initials(name) {
   return String(name || "").split(/\s+/).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase();
 }
 
-function phoneTel(value) {
-  const digits = String(value || "").replace(/\D/g, "");
-  if (digits.length === 10) return "tel:+1" + digits;
-  if (digits.length === 11 && digits.startsWith("1")) return "tel:+" + digits;
-  if (digits.length >= 7) return "tel:+" + digits;
-  return "";
-}
-
-function smsHref(value) {
-  const tel = phoneTel(value);
-  return tel ? tel.replace(/^tel:/, "sms:") : "";
-}
-
 function directionsUrl(suite) {
   const query = ["Oh La La Salon & Studios", suite, "4498 Ladson Rd, Summerville, SC 29485"].filter(Boolean).join(" ");
   return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
@@ -106,8 +93,6 @@ function bookingHref(pro) {
 }
 
 const ACTION_ICONS = {
-  Call: '<svg class="tenant-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h2.2a1 1 0 0 1 1 .85l.4 2.4a1 1 0 0 1-.5 1L8.6 8.7a12.5 12.5 0 0 0 6.7 6.7l1-1.5a1 1 0 0 1 1-.5l2.4.4a1 1 0 0 1 .85 1V17.5A1.5 1.5 0 0 1 19.5 19 15.5 15.5 0 0 1 5 4.5 1.5 1.5 0 0 1 6.5 3.5H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
-  Text: '<svg class="tenant-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H9.5L5.5 19v-3.5H5a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
   Instagram: '<svg class="tenant-action-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="7.5" r="1" fill="currentColor"/></svg>',
   TikTok: '<svg class="tenant-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.2 3.5c.4 2.2 1.7 3.7 3.8 4v2.2c-1.4 0-2.6-.4-3.8-1.2v6.2a4.8 4.8 0 1 1-4.8-4.8c.3 0 .5 0 .8.1v2.3a2.5 2.5 0 1 0 1.8 2.4V3.5h2.2z"/></svg>',
   Facebook: '<svg class="tenant-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.5h2.5V6H14c-2 0-3.5 1.6-3.5 3.6V11H8.5v2.5H10.5V20h2.6v-6.5h2.3l.3-2.5H13.1v-1.6c0-.5.4-.9.9-.9z"/></svg>',
@@ -134,24 +119,14 @@ function stickyButton(item) {
 
 function contactPlan(pro) {
   const booking = bookingHref(pro);
-  const tel = phoneTel(pro.phone);
-  const sms = smsHref(pro.phone);
   const hero = [];
   if (booking) hero.push({ label: "Book now", href: booking, primary: true });
-  if (tel) hero.push({ label: "Call", href: tel, primary: !booking });
-  if (sms) hero.push({ label: "Text", href: sms, primary: false });
   if (pro.instagram) hero.push({ label: "Instagram", href: pro.instagram, primary: false });
   if (pro.tiktok) hero.push({ label: "TikTok", href: pro.tiktok, primary: false });
   if (pro.facebook) hero.push({ label: "Facebook", href: pro.facebook, primary: false });
   if (pro.website) hero.push({ label: "Website", href: pro.website, primary: false });
-  const pick = (label) => hero.find((item) => item.label === label);
-  let sticky = [];
-  if (booking && tel) sticky = [pick("Book now"), pick("Call")];
-  else if (booking && sms) sticky = [pick("Book now"), pick("Text")];
-  else if (booking) sticky = [pick("Book now")];
-  else if (tel && sms) sticky = [pick("Call"), pick("Text")];
-  else if (tel) sticky = [pick("Call")];
-  return { hero, sticky: sticky.filter(Boolean) };
+  const sticky = booking ? [{ label: "Book now", href: booking, primary: true }] : [];
+  return { hero, sticky };
 }
 
 function schemaClock(match) {
@@ -245,7 +220,6 @@ export function renderProfile(pro, others) {
     ? `<div id="proMap" class="mini-map" data-lat="${lat}" data-lng="${lng}" aria-label="Map of Oh La La ${esc(city)}"></div>`
     : "";
   const placeType = (pro.categories || []).some((cat) => isHairCategory(cat)) ? "HairSalon" : "HealthAndBeautyBusiness";
-  const telSchema = phoneTel(pro.phone).replace(/^tel:/, "");
   const hoursSpec = openingHours(hours);
   const address = {
     "@type": "PostalAddress",
@@ -271,7 +245,6 @@ export function renderProfile(pro, others) {
         name: pro.name,
         url: canonical,
         ...(specialty ? { jobTitle: specialty } : {}),
-        ...(telSchema ? { telephone: telSchema } : {}),
         ...(photoUrl ? { image: photoUrl } : {}),
         ...(bio ? { description: clipText(bio, 300) } : {}),
         worksFor: { "@id": canonical + "#business" },
@@ -282,7 +255,6 @@ export function renderProfile(pro, others) {
         name: business || pro.name,
         url: canonical,
         ...(photoUrl ? { image: photoUrl } : {}),
-        ...(telSchema ? { telephone: telSchema } : {}),
         address,
         ...(Number.isFinite(lat) && Number.isFinite(lng) ? { geo: { "@type": "GeoCoordinates", latitude: lat, longitude: lng } } : {}),
         ...(hoursSpec.length ? { openingHoursSpecification: hoursSpec } : {}),
