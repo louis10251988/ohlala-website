@@ -168,30 +168,36 @@ function topBar(site, depth) {
   return `<header class="topbar">
   <div class="topbar-inner">
     <a class="topbar-brand" href="${depth || "./"}">${mark}<span class="topbar-name">${esc(site.businessName)}</span></a>
-    <a class="topbar-book btn btn-solid bar-book" data-hero-book href="${esc(bookLink(site, service))}"><span data-bar-short>Book</span><span class="hero-book-hold" aria-hidden="true">Book 00:00 AM</span></a>
+    <a class="topbar-book btn btn-solid bar-book" data-hero-book data-next="${esc(service.slug)}" href="${esc(bookLink(site, service))}"><span data-bar-short>Book</span><span class="hero-book-hold" aria-hidden="true">Book 00:00 AM</span></a>
   </div>
 </header>
 <div class="scrollmark" aria-hidden="true"></div>`;
 }
 
 function homeBody(site) {
-  const heroService = site.services.find((service) => service.slug === site.heroService) || site.services[0];
-  return `${hero(site, heroService)}
+  const aboutHtml = about(site);
+  const galleryHtml = gallery(site);
+  const serviceRows = menu(site, true);
+  const servicesHtml = serviceRows
+    ? `<section id="services"><h2>Services</h2>${picker(site)}${serviceRows}</section>`
+    : "";
+  const faqHtml = faqBlock(site);
+  const locationHtml = location(site);
+  const nav = jumpNav([
+    { id: "about", label: "About", html: aboutHtml },
+    { id: "gallery", label: "Gallery", html: galleryHtml },
+    { id: "services", label: "Services", html: servicesHtml },
+    { id: "faq", label: "FAQ", html: faqHtml },
+    { id: "location", label: "Location", html: locationHtml },
+  ]);
+  return `${hero(site)}
+${nav}
 ${beforeAfter(site)}
-${gallery(site)}
-<section>
-  <h2>Services</h2>
-  ${picker(site)}
-  ${menu(site, true)}
-</section>
-<section class="where">
-  <h2>Where</h2>
-  <p>${esc(locationLine(site.suite))}.</p>
-  ${site.parking ? `<p>${esc(site.parking)}</p>` : ""}
-  ${hoursTable(site)}
-  <p id="directions"><a class="btn btn-solid" href="${DIRECTIONS}">Directions</a></p>
-  ${faqBlock(site)}
-</section>
+${aboutHtml}
+${galleryHtml}
+${servicesHtml}
+${faqHtml}
+${locationHtml}
 <p class="sr-only" id="quick-facts">${esc(quickFacts(site))}</p>`;
 }
 
@@ -205,7 +211,7 @@ function serviceBody(site, service) {
 </header>`;
 }
 
-function hero(site, service) {
+function hero(site) {
   const trust = [
     site.privateSuite ? "Private suite at Oh La La Salon & Studios." : "",
     site.licensed ? "Licensed pro." : "",
@@ -216,20 +222,38 @@ function hero(site, service) {
   <h1>${esc(site.proName)}</h1>
   <p class="hero-line">${esc(intro)}</p>
   ${trust ? `<p class="trust">${esc(trust)}</p>` : ""}
-  <p class="hero-cta"><a class="btn btn-solid" data-next="${esc(service.slug)}" data-hero-book href="${esc(bookLink(site, service))}"><span data-book-label>Book now</span><span class="hero-book-hold" aria-hidden="true">Book Wed 00:00 AM</span></a></p>
-  <p class="hero-more"><a href="${esc(bookLink(site, service))}">See all times</a></p>
 </section>`;
+}
+
+function jumpNav(items) {
+  const links = items.filter((item) => item.html).map((item) => `<a href="#${item.id}">${esc(item.label)}</a>`).join("");
+  if (!links) return "";
+  return `<nav class="jumps" aria-label="On this page">${links}</nav>`;
+}
+
+function about(site) {
+  const bio = visitorText(site.bio) || visitorText(site.line);
+  if (!bio) return "";
+  const parts = [`<p>${esc(bio)}</p>`];
+  const languages = (site.languages || []).map((lang) => String(lang || "").trim()).filter(Boolean);
+  const already = languages.length && languages.every((lang) => bio.toLowerCase().includes(lang.toLowerCase()));
+  if (languages.length && !already) parts.push(`<p>${esc(languages.join(" and "))}.</p>`);
+  return `<section id="about"><h2>About</h2>${parts.join("")}</section>`;
 }
 
 function beforeAfter(site) {
   const pair = site.beforeAfter;
   if (!pair.before || !pair.after) return "";
-  return `<section>
+  return `<section id="before-after">
   <h2>Before and after</h2>
   <p class="quiet">Example photos. Not this stylist's clients.</p>
-  <div class="pair-row">
-    <figure class="shot">${frame(pair.before, "", false)}<figcaption>Before</figcaption></figure>
-    <figure class="shot">${frame(pair.after, "", false)}<figcaption>After</figcaption></figure>
+  <div class="ba-track" tabindex="0" aria-label="Before and after">
+    <figure class="ba-slide shot" id="ba-before">${frame(pair.before, "", false)}<figcaption>Before</figcaption></figure>
+    <figure class="ba-slide shot" id="ba-after">${frame(pair.after, "", false)}<figcaption>After</figcaption></figure>
+  </div>
+  <div class="ba-dots">
+    <a href="#ba-before" aria-label="Before" aria-current="true"></a>
+    <a href="#ba-after" aria-label="After"></a>
   </div>
 </section>`;
 }
@@ -237,7 +261,7 @@ function beforeAfter(site) {
 function gallery(site) {
   if (!site.gallery.length) return "";
   const shots = site.gallery.map((photo) => `<figure class="shot">${frame(photo, "", false, true)}</figure>`).join("");
-  return section("More examples", `<div class="iggrid">${shots}</div>`);
+  return `<section id="gallery"><h2>Gallery</h2><div class="iggrid">${shots}</div></section>`;
 }
 
 function work(site) {
@@ -343,12 +367,26 @@ function hoursTable(site) {
   return `<table class="hours" id="hours"><caption class="sr-only">Hours</caption><tbody>${rows}</tbody></table>`;
 }
 
+function realFaq(site) {
+  return site.faq.filter((item) => item && String(item.q || "").trim() && String(item.a || "").trim() && !unconfirmed(item.q) && !unconfirmed(item.a));
+}
+
 function faqBlock(site) {
-  const items = site.faq
-    .filter((item) => item && String(item.q || "").trim() && String(item.a || "").trim())
-    .map((item) => `<p><strong>${esc(item.q)}</strong> ${esc(item.a)}</p>`)
+  const items = realFaq(site)
+    .map((item) => `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`)
     .join("");
-  return section("Before you book", items);
+  if (!items) return "";
+  return `<section id="faq"><h2>FAQ</h2>${items}</section>`;
+}
+
+function location(site) {
+  return `<section id="location" class="where">
+  <h2>Location</h2>
+  <p>${esc(locationLine(site.suite))}.</p>
+  ${site.parking ? `<p>${esc(site.parking)}</p>` : ""}
+  ${hoursTable(site)}
+  <p id="directions"><a class="btn btn-solid" href="${DIRECTIONS}">Directions</a></p>
+</section>`;
 }
 
 function icon(path) {
@@ -364,7 +402,7 @@ function bookBar(site) {
   <a class="dock-link" href="tel:${esc(site.phoneTel)}">${icon('<path fill="currentColor" d="M6.6 3.8c.3-.3.8-.4 1.2-.2l2.1.9c.4.2.7.6.7 1.1l-.1 2.2c0 .4-.2.7-.6.9L8.7 10a12 12 0 0 0 5.3 5.3l.7-1.2c.2-.4.5-.6.9-.6l2.2-.1c.5 0 .9.3 1.1.7l.9 2.1c.2.4.1.9-.2 1.2l-1.3 1.3c-.3.3-.8.5-1.3.4C9.8 18.4 5.6 14.2 4.9 7.1c-.1-.5.1-1 .4-1.3z"/>')}<span>Call</span></a>
   <a class="dock-link" href="${DIRECTIONS}">${icon('<path fill="currentColor" d="M12 2.8a6.2 6.2 0 0 0-6.2 6.2c0 4.6 6.2 12.2 6.2 12.2s6.2-7.6 6.2-12.2A6.2 6.2 0 0 0 12 2.8zm0 8.4a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/>')}<span>Directions</span></a>
   ${ig}
-  <a class="btn btn-solid bar-book" data-hero-book href="${esc(bookLink(site, service))}"><span data-bar-long>Book now</span></a>
+  <a class="btn btn-solid bar-book" data-hero-book data-next="${esc(service.slug)}" href="${esc(bookLink(site, service))}"><span data-bar-long>Book now</span></a>
 </nav>`;
 }
 
@@ -382,15 +420,43 @@ function slotsScript(site) {
   }
   var bar=document.querySelector(".topbar");
   var mark=document.querySelector(".scrollmark");
-  var root=document.documentElement;
-  var cta=document.querySelector(".hero-cta");
-  root.classList.add("js");
-  if(!cta) document.body.classList.add("hero-away");
-  else if("IntersectionObserver" in window){
-    new IntersectionObserver(function(entries){
-      document.body.classList.toggle("hero-away", !entries[0].isIntersecting);
-    }, {rootMargin:"0px 0px -120px 0px", threshold:0}).observe(cta);
-  } else document.body.classList.add("hero-away");
+  document.documentElement.classList.add("js");
+  var track=document.querySelector(".ba-track");
+  if(track && "IntersectionObserver" in window){
+    var slides=[].slice.call(track.querySelectorAll(".ba-slide"));
+    var dots=[].slice.call(document.querySelectorAll(".ba-dots a"));
+    var watch=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting) return;
+        var index=slides.indexOf(entry.target);
+        dots.forEach(function(dot, n){
+          if(n===index) dot.setAttribute("aria-current","true");
+          else dot.removeAttribute("aria-current");
+        });
+      });
+    }, {root:track, threshold:0.6});
+    slides.forEach(function(slide){ watch.observe(slide); });
+  }
+  var jumps=document.querySelector(".jumps");
+  if(jumps && "IntersectionObserver" in window){
+    var sections=[].slice.call(jumps.querySelectorAll("a")).map(function(link){
+      return document.getElementById((link.getAttribute("href")||"").slice(1));
+    }).filter(Boolean);
+    var onScreen=new Set();
+    var spot=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting) onScreen.add(entry.target);
+        else onScreen.delete(entry.target);
+      });
+      var active=sections.find(function(section){ return onScreen.has(section); })||null;
+      [].slice.call(jumps.querySelectorAll("a")).forEach(function(link){
+        var on=active && link.getAttribute("href")==="#"+active.id;
+        if(on) link.setAttribute("aria-current","true");
+        else link.removeAttribute("aria-current");
+      });
+    }, {rootMargin:"-40% 0px -45% 0px", threshold:0});
+    sections.forEach(function(section){ spot.observe(section); });
+  }
   if(bar && mark && "IntersectionObserver" in window){
     new IntersectionObserver(function(entries){
       bar.classList.toggle("is-scrolled", !entries[0].isIntersecting);
@@ -462,7 +528,7 @@ function slotsScript(site) {
 
 function homeLd(site, canonical) {
   const business = businessNode(site);
-  const faqs = site.faq.map((item) => ({
+  const faqs = realFaq(site).map((item) => ({
     "@type": "Question",
     name: item.q,
     acceptedAnswer: { "@type": "Answer", text: item.a },

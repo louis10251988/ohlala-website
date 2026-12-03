@@ -66,8 +66,14 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.match(preview.files["index.html"], /class="note draft" hidden/);
   assert.doesNotMatch(preview.files["index.html"], /<p class="note">Not confirmed/);
   assert.doesNotMatch(preview.files["index.html"], /<p>A short first conversation about your hair\. Fer has not confirmed/);
-  assert.match(preview.files["index.html"], /<h2>Before you book<\/h2><p><strong>Where do I go\?/);
-  assert.doesNotMatch(preview.files["index.html"], /<details>/);
+  assert.match(preview.files["index.html"], /<h2>FAQ<\/h2><details><summary>Where do I go\?/);
+  assert.match(preview.files["index.html"], /id="about"/);
+  assert.match(preview.files["index.html"], /class="jumps"/);
+  assert.match(preview.files["index.html"], /id="gallery"/);
+  assert.match(preview.files["index.html"], /class="ba-track"/);
+  assert.doesNotMatch(preview.files["index.html"], /More examples/);
+  assert.doesNotMatch(preview.files["index.html"], /class="hero-cta"/);
+  assert.doesNotMatch(preview.files["index.html"], /See all times/);
   assert.doesNotMatch(preview.files["index.html"], /No reviews yet/);
   assert.doesNotMatch(preview.files["index.html"], /aggregateRating/);
   assert.match(html, /HairSalon/);

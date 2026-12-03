@@ -139,16 +139,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; }
 @media (max-width: 799px) {
   .topbar-book.btn { display: none; }
 }
-.js .bar-book {
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-.js .hero-away .bar-book {
-  visibility: visible;
-  opacity: 1;
-  pointer-events: auto;
-}
 
 .scrollmark {
   position: absolute;
@@ -445,6 +435,7 @@ details p { margin: 0 0 0.7rem; }
     transform: none;
     width: auto;
   }
+  .bookbar .bar-book { display: none; }
   .pairs { grid-template-columns: 1fr 1fr; }
 }
 
@@ -453,13 +444,24 @@ details p { margin: 0 0 0.7rem; }
   body { padding-top: 0; padding-bottom: 0; }
 }
 
-.hero { margin: 0.7rem 0 0; padding-bottom: 1.75rem; }
+.hero { margin: 0.7rem 0 0; padding-bottom: 0.35rem; }
 .hero + section { margin-top: 0; }
 .frame { position: relative; display: block; }
 .frame img { width: 100%; height: auto; display: block; border-radius: 16px; background: var(--soft); }
+@media (max-width: 799px) {
+  .hero .frame {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+  .layout-studio .hero .frame { border-radius: 4px; }
+  .hero .frame picture { position: absolute; inset: 0; display: block; }
+  .hero .frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+}
 .layout-studio .frame img { border-radius: 4px; }
 .ex {
   position: absolute;
+  z-index: 1;
   left: 0.4rem;
   bottom: 0.4rem;
   background: #1b1916;
@@ -485,22 +487,90 @@ details p { margin: 0 0 0.7rem; }
   color: var(--muted);
   font-size: 0.875rem;
 }
-.hero-cta { margin: 0.75rem 0 0; }
-.hero-cta .btn {
-  display: inline-grid;
+.hero-book-hold { visibility: hidden; }
+.jumps {
+  position: sticky;
+  top: calc(54px + env(safe-area-inset-top));
+  z-index: 25;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  overflow-x: auto;
+  max-width: 100%;
+  min-height: 48px;
+  margin: 0 0 0.85rem;
+  padding: 0.25rem 0;
+  background: var(--bg);
+  scrollbar-width: none;
+}
+.jumps::-webkit-scrollbar { display: none; }
+.jumps a {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.jumps a[aria-current="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+#about, #gallery, #services, #faq, #location, #before-after {
+  scroll-margin-top: calc(112px + env(safe-area-inset-top));
+  scroll-margin-bottom: calc(108px + env(safe-area-inset-bottom));
+}
+.ba-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 16px;
+}
+.layout-studio .ba-track { border-radius: 4px; }
+.ba-track::-webkit-scrollbar { display: none; }
+.ba-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.ba-slide .frame img { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; }
+.ba-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.15rem;
+  margin: 0.2rem 0 0;
+  min-height: 44px;
+  align-items: center;
+}
+.ba-dots a {
+  width: 44px;
+  height: 44px;
+  display: grid;
   place-items: center;
 }
-.hero-cta .btn > span { grid-area: 1 / 1; white-space: nowrap; }
-.hero-book-hold { visibility: hidden; }
-.hero-more { margin: 0.5rem 0 0; font-size: 0.875rem; }
+.ba-dots a::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.ba-dots a[aria-current="true"]::before { background: var(--accent); }
 .hero .ex {
   font-size: 0.58rem;
   letter-spacing: 0.02em;
   padding: 0.06rem 0.28rem;
   background: rgba(27, 25, 22, 0.5);
-}
-@media (max-width: 899px) {
-  .hero-cta .btn { width: 100%; }
 }
 .svc { display: grid; grid-template-columns: 112px 1fr; column-gap: 0.7rem; }
 .svc-photo .frame img { width: 112px; height: 112px; object-fit: cover; }
@@ -515,7 +585,7 @@ details p { margin: 0 0 0.7rem; }
 <header class="topbar">
   <div class="topbar-inner">
     <a class="topbar-brand" href="./"><span class="topbar-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Petal mark"><rect width="64" height="64" rx="8" fill="#1C5C40"/><g fill="#F4FBF6"><ellipse cx="32" cy="16" rx="7" ry="10"/><ellipse cx="46" cy="28" rx="7" ry="10" transform="rotate(72 46 28)"/><ellipse cx="40" cy="46" rx="7" ry="10" transform="rotate(144 40 46)"/><ellipse cx="24" cy="46" rx="7" ry="10" transform="rotate(216 24 46)"/><ellipse cx="18" cy="28" rx="7" ry="10" transform="rotate(288 18 28)"/></g><circle cx="32" cy="33" r="5" fill="#E4C27A"/></svg></span><span class="topbar-name">Petal Nail Studio</span></a>
-    <a class="topbar-book btn btn-solid bar-book" data-hero-book href="/book/petal-nail-studio?service=gel-manicure"><span data-bar-short>Book</span><span class="hero-book-hold" aria-hidden="true">Book 00:00 AM</span></a>
+    <a class="topbar-book btn btn-solid bar-book" data-hero-book data-next="gel-manicure" href="/book/petal-nail-studio?service=gel-manicure"><span data-bar-short>Book</span><span class="hero-book-hold" aria-hidden="true">Book 00:00 AM</span></a>
   </div>
 </header>
 <div class="scrollmark" aria-hidden="true"></div>
@@ -526,22 +596,23 @@ details p { margin: 0 0 0.7rem; }
   <h1>Nina Cho</h1>
   <p class="hero-line">A demo nail studio</p>
   <p class="trust">Private suite at Oh La La Salon &amp; Studios. Licensed pro.</p>
-  <p class="hero-cta"><a class="btn btn-solid" data-next="gel-manicure" data-hero-book href="/book/petal-nail-studio?service=gel-manicure"><span data-book-label>Book now</span><span class="hero-book-hold" aria-hidden="true">Book Wed 00:00 AM</span></a></p>
-  <p class="hero-more"><a href="/book/petal-nail-studio?service=gel-manicure">See all times</a></p>
 </section>
-<section>
+<nav class="jumps" aria-label="On this page"><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#location">Location</a></nav>
+<section id="before-after">
   <h2>Before and after</h2>
   <p class="quiet">Example photos. Not this stylist's clients.</p>
-  <div class="pair-row">
-    <figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/before-360.avif 360w" sizes="46vw"><img src="assets/examples/petal/before-360.webp" srcset="assets/examples/petal/before-360.webp 360w" sizes="46vw" width="360" height="360" alt="Example photo. Nails being filed, shown as a before example." loading="lazy" decoding="async"></picture></span><figcaption>Before</figcaption></figure>
-    <figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/after-360.avif 360w" sizes="46vw"><img src="assets/examples/petal/after-360.webp" srcset="assets/examples/petal/after-360.webp 360w" sizes="46vw" width="360" height="360" alt="Example photo. Finished nail color, shown as an after example." loading="lazy" decoding="async"></picture></span><figcaption>After</figcaption></figure>
+  <div class="ba-track" tabindex="0" aria-label="Before and after">
+    <figure class="ba-slide shot" id="ba-before"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/before-360.avif 360w" sizes="46vw"><img src="assets/examples/petal/before-360.webp" srcset="assets/examples/petal/before-360.webp 360w" sizes="46vw" width="360" height="360" alt="Example photo. Nails being filed, shown as a before example." loading="lazy" decoding="async"></picture></span><figcaption>Before</figcaption></figure>
+    <figure class="ba-slide shot" id="ba-after"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/after-360.avif 360w" sizes="46vw"><img src="assets/examples/petal/after-360.webp" srcset="assets/examples/petal/after-360.webp 360w" sizes="46vw" width="360" height="360" alt="Example photo. Finished nail color, shown as an after example." loading="lazy" decoding="async"></picture></span><figcaption>After</figcaption></figure>
+  </div>
+  <div class="ba-dots">
+    <a href="#ba-before" aria-label="Before" aria-current="true"></a>
+    <a href="#ba-after" aria-label="After"></a>
   </div>
 </section>
-<section><h2>More examples</h2><div class="iggrid"><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/mani-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/mani-320.webp" srcset="assets/examples/petal/mani-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. Gel polish being applied." loading="lazy" decoding="async"></picture></span></figure><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/polish-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/polish-280.webp" srcset="assets/examples/petal/polish-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Close-up of polish on nails." loading="lazy" decoding="async"></picture></span></figure><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/swatch-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/swatch-320.webp" srcset="assets/examples/petal/swatch-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. Nail color swatches." loading="lazy" decoding="async"></picture></span></figure></div></section>
-<section>
-  <h2>Services</h2>
-  <p class="ask">What do you want?</p><nav class="picker" aria-label="Choose a service"><a href="#gel-manicure">Manicure</a><a href="#gel-pedicure">Pedicure</a><a href="#nail-art">Nail art</a><a href="#new-client-consult">Not sure</a></nav>
-  <div class="menu"><article class="svc" id="gel-manicure">
+<section id="about"><h2>About</h2><p>Petal Nail Studio is a made-up nail studio used to show this template in a second brand. Nina Cho is not a real person and does not rent a suite at Oh La La Salon &amp; Studios.</p><p>English.</p></section>
+<section id="gallery"><h2>Gallery</h2><div class="iggrid"><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/mani-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/mani-320.webp" srcset="assets/examples/petal/mani-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. Gel polish being applied." loading="lazy" decoding="async"></picture></span></figure><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/polish-280.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/polish-280.webp" srcset="assets/examples/petal/polish-280.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. Close-up of polish on nails." loading="lazy" decoding="async"></picture></span></figure><figure class="shot"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/swatch-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/swatch-320.webp" srcset="assets/examples/petal/swatch-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. Nail color swatches." loading="lazy" decoding="async"></picture></span></figure></div></section>
+<section id="services"><h2>Services</h2><p class="ask">What do you want?</p><nav class="picker" aria-label="Choose a service"><a href="#gel-manicure">Manicure</a><a href="#gel-pedicure">Pedicure</a><a href="#nail-art">Nail art</a><a href="#new-client-consult">Not sure</a></nav><div class="menu"><article class="svc" id="gel-manicure">
       <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/mani-320.avif 320w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/examples/petal/mani-320.webp" srcset="assets/examples/petal/mani-320.webp 320w" sizes="(min-width: 800px) 240px, 46vw" width="320" height="320" alt="Example photo. A gel manicure." loading="lazy" decoding="async"></picture></span></div>
       <h3>Gel manicure</h3>
       <p class="meta">60 min</p>
@@ -586,15 +657,14 @@ details p { margin: 0 0 0.7rem; }
       
       <a class="btn btn-solid book" href="/book/petal-nail-studio?service=new-client-consult">Book</a>
       <div class="slots" data-next="new-client-consult"></div>
-    </article></div>
-</section>
-<section class="where">
-  <h2>Where</h2>
+    </article></div></section>
+<section id="faq"><h2>FAQ</h2><details><summary>Is this a real studio?</summary><p>No. Petal Nail Studio and Nina Cho are made up.</p></details><details><summary>How do I book this demo?</summary><p>Tap Book now and pick a service. It opens the Suite Book demo.</p></details><details><summary>Where does the demo place the suite?</summary><p>Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 18, Summerville SC. Suite 18 is made up.</p></details></section>
+<section id="location" class="where">
+  <h2>Location</h2>
   <p>Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 18, Summerville SC.</p>
   
   <table class="hours" id="hours"><caption class="sr-only">Hours</caption><tbody><tr><th scope="row">Monday</th><td>Closed</td></tr><tr><th scope="row">Tuesday</th><td>10:00 AM–7:00 PM</td></tr><tr><th scope="row">Wednesday</th><td>10:00 AM–7:00 PM</td></tr><tr><th scope="row">Thursday</th><td>10:00 AM–7:00 PM</td></tr><tr><th scope="row">Friday</th><td>10:00 AM–7:00 PM</td></tr><tr><th scope="row">Saturday</th><td>9:00 AM–4:00 PM</td></tr><tr><th scope="row">Sunday</th><td>Closed</td></tr></tbody></table>
   <p id="directions"><a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&query=Oh+La+La+Salon+%26+Studios+4498+Ladson+Rd+Summerville+SC+29485">Directions</a></p>
-  <section><h2>Before you book</h2><p><strong>Is this a real studio?</strong> No. Petal Nail Studio and Nina Cho are made up.</p><p><strong>How do I book this demo?</strong> Tap Book now and pick a service. It opens the Suite Book demo.</p><p><strong>Where does the demo place the suite?</strong> Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 18, Summerville SC. Suite 18 is made up.</p></section>
 </section>
 <p class="sr-only" id="quick-facts">Nina Cho runs Petal Nail Studio. Nina Cho is a made-up nail pro for this demo. English. Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 18, Summerville SC. Services: Gel manicure (60 min), Gel pedicure (75 min), Gel removal (30 min), Nail art (45 min), New client? Start with a consult (20 min). Hours: Monday closed, Tuesday 10:00 AM–7:00 PM, Wednesday 10:00 AM–7:00 PM, Thursday 10:00 AM–7:00 PM, Friday 10:00 AM–7:00 PM, Saturday 9:00 AM–4:00 PM, Sunday closed. Book at /book/petal-nail-studio. Phone (843) 555-0144. Clients come from Summerville, Ladson, North Charleston. The suite is in Summerville.</p>
 </div>
@@ -603,7 +673,7 @@ details p { margin: 0 0 0.7rem; }
   <a class="dock-link" href="tel:+18435550144"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 3.8c.3-.3.8-.4 1.2-.2l2.1.9c.4.2.7.6.7 1.1l-.1 2.2c0 .4-.2.7-.6.9L8.7 10a12 12 0 0 0 5.3 5.3l.7-1.2c.2-.4.5-.6.9-.6l2.2-.1c.5 0 .9.3 1.1.7l.9 2.1c.2.4.1.9-.2 1.2l-1.3 1.3c-.3.3-.8.5-1.3.4C9.8 18.4 5.6 14.2 4.9 7.1c-.1-.5.1-1 .4-1.3z"/></svg><span>Call</span></a>
   <a class="dock-link" href="https://www.google.com/maps/search/?api=1&query=Oh+La+La+Salon+%26+Studios+4498+Ladson+Rd+Summerville+SC+29485"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8a6.2 6.2 0 0 0-6.2 6.2c0 4.6 6.2 12.2 6.2 12.2s6.2-7.6 6.2-12.2A6.2 6.2 0 0 0 12 2.8zm0 8.4a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/></svg><span>Directions</span></a>
   <a class="dock-link" href="https://www.instagram.com/petalnails.example"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 3.5h8A4.5 4.5 0 0 1 20.5 8v8a4.5 4.5 0 0 1-4.5 4.5H8A4.5 4.5 0 0 1 3.5 16V8A4.5 4.5 0 0 1 8 3.5zm8 1.8H8A2.7 2.7 0 0 0 5.3 8v8A2.7 2.7 0 0 0 8 18.7h8A2.7 2.7 0 0 0 18.7 16V8A2.7 2.7 0 0 0 16 5.3zM12 8.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 1.7a2.1 2.1 0 1 0 2.1 2.1A2.1 2.1 0 0 0 12 9.9zm4.4-2.6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg><span>Instagram</span></a>
-  <a class="btn btn-solid bar-book" data-hero-book href="/book/petal-nail-studio?service=gel-manicure"><span data-bar-long>Book now</span></a>
+  <a class="btn btn-solid bar-book" data-hero-book data-next="gel-manicure" href="/book/petal-nail-studio?service=gel-manicure"><span data-bar-long>Book now</span></a>
 </nav>
 <script>
 (function(){
@@ -612,15 +682,43 @@ details p { margin: 0 0 0.7rem; }
   }
   var bar=document.querySelector(".topbar");
   var mark=document.querySelector(".scrollmark");
-  var root=document.documentElement;
-  var cta=document.querySelector(".hero-cta");
-  root.classList.add("js");
-  if(!cta) document.body.classList.add("hero-away");
-  else if("IntersectionObserver" in window){
-    new IntersectionObserver(function(entries){
-      document.body.classList.toggle("hero-away", !entries[0].isIntersecting);
-    }, {rootMargin:"0px 0px -120px 0px", threshold:0}).observe(cta);
-  } else document.body.classList.add("hero-away");
+  document.documentElement.classList.add("js");
+  var track=document.querySelector(".ba-track");
+  if(track && "IntersectionObserver" in window){
+    var slides=[].slice.call(track.querySelectorAll(".ba-slide"));
+    var dots=[].slice.call(document.querySelectorAll(".ba-dots a"));
+    var watch=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting) return;
+        var index=slides.indexOf(entry.target);
+        dots.forEach(function(dot, n){
+          if(n===index) dot.setAttribute("aria-current","true");
+          else dot.removeAttribute("aria-current");
+        });
+      });
+    }, {root:track, threshold:0.6});
+    slides.forEach(function(slide){ watch.observe(slide); });
+  }
+  var jumps=document.querySelector(".jumps");
+  if(jumps && "IntersectionObserver" in window){
+    var sections=[].slice.call(jumps.querySelectorAll("a")).map(function(link){
+      return document.getElementById((link.getAttribute("href")||"").slice(1));
+    }).filter(Boolean);
+    var onScreen=new Set();
+    var spot=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting) onScreen.add(entry.target);
+        else onScreen.delete(entry.target);
+      });
+      var active=sections.find(function(section){ return onScreen.has(section); })||null;
+      [].slice.call(jumps.querySelectorAll("a")).forEach(function(link){
+        var on=active && link.getAttribute("href")==="#"+active.id;
+        if(on) link.setAttribute("aria-current","true");
+        else link.removeAttribute("aria-current");
+      });
+    }, {rootMargin:"-40% 0px -45% 0px", threshold:0});
+    sections.forEach(function(section){ spot.observe(section); });
+  }
   if(bar && mark && "IntersectionObserver" in window){
     new IntersectionObserver(function(entries){
       bar.classList.toggle("is-scrolled", !entries[0].isIntersecting);
