@@ -51,7 +51,8 @@ async function captureCalendarHash() {
 }
 
 function renderLogin() {
-  const hint = slug === "demo-stylist" ? `<p>Preview access code: <strong>studio-demo</strong></p>` : "";
+  const previewSlugs = ["demo-stylist", "cultural-hair-care", "petal-nail-studio"];
+  const hint = previewSlugs.includes(slug) ? `<p>Preview access code: <strong>studio-demo</strong></p>` : "";
   app.innerHTML = `
     <main class="dash">
       <h1>Studio desk</h1>

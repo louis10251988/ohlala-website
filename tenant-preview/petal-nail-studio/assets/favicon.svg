@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Petal mark">
+    <rect width="64" height="64" rx="8" fill="#1C5C40"></rect>
+    <g fill="#F4FBF6">
+      <ellipse cx="32" cy="16" rx="7" ry="10"></ellipse>
+      <ellipse cx="48" cy="27" rx="7" ry="10" transform="rotate(72 48 27)"></ellipse>
+      <ellipse cx="42" cy="46" rx="7" ry="10" transform="rotate(144 42 46)"></ellipse>
+      <ellipse cx="22" cy="46" rx="7" ry="10" transform="rotate(216 22 46)"></ellipse>
+      <ellipse cx="16" cy="27" rx="7" ry="10" transform="rotate(288 16 27)"></ellipse>
+    </g>
+    <circle cx="32" cy="33" r="5" fill="#E4C27A"></circle>
+  </svg>

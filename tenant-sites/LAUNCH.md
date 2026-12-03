@@ -1,0 +1,48 @@
+# Launch a tenant site
+
+Each pro gets a separate site on a domain they use with clients. The site is not a page on ohlalasalonstudio.com. Suite Book stays on the Oh La La site at `/book/<slug>`.
+
+Do this later, when a pro is ready. This file does not buy a domain, connect DNS, or deploy.
+
+## 1. Add the pro
+
+Copy `tenant-sites/tenants/cultural-hair-care.json` to `tenant-sites/tenants/<slug>.json`. Fill in only facts the pro gave you. Leave `showPrices` false until they ask to print prices. Leave a price null when they did not give one.
+
+Add the same slug, services, and hours in `booking/lib/tenant-seeds.js` so `/book/<slug>` opens. Keep `showPrices: false` there too.
+
+Build:
+
+```bash
+node tenant-sites/template/build.mjs
+```
+
+`tenant-preview/<slug>/` is the copy this repo can serve before a domain exists. `dist-tenants/<slug>/` is the folder a later Pages project publishes. `dist-tenants/` is gitignored.
+
+## 2. Domain
+
+In the Oh La La Cloudflare account, the owner buys the pro's domain and clicks pay. Use a domain the pro asked for. The sample canonical hosts (`culturalhaircare-example.com`, `petalnails-example.com`) are examples only.
+
+## 3. Pages project
+
+Create a new Cloudflare Pages project for that pro. Point it at this repo.
+
+- Build command: `node tenant-sites/template/build.mjs --slug <slug> --mode standalone`
+- Output directory: `dist-tenants/<slug>`
+
+Leave the existing Oh La La site project alone. Its build command stays empty and its output stays the repo root.
+
+## 4. Custom domain and SSL
+
+In that new Pages project, add the custom domain. Wait until the certificate says it is active before sending the link to clients.
+
+## 5. Google Search Console
+
+Add the pro's domain. Submit `https://<their-domain>/sitemap.xml`.
+
+## 6. Google Business Profile
+
+Create or claim the pro's profile at their suite: Suite \<n\>, Oh La La Salon & Studios, 4498 Ladson Rd, Summerville, SC 29485. Use the pro's phone, not the studio leasing line. Link the new domain.
+
+## 7. Oh La La /pros page
+
+When the pro's site is live, point that pro's Book now link on the Oh La La `/pros` page to the tenant site. The tenant site's own Book now button keeps sending clients to Suite Book at `/book/<slug>`.

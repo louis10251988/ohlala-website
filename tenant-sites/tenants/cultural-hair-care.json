@@ -1,0 +1,123 @@
+{
+  "slug": "cultural-hair-care",
+  "demo": false,
+  "businessName": "Cultural Hair Care",
+  "proName": "Fer Cevallos",
+  "suite": "12",
+  "tagline": "",
+  "bio": "Cultural Hair Care is Fer Cevallos's curly-hair studio inside Oh La La Salon & Studios. She specializes in haircuts for curly hair of all textures, teaches women how to style and care for their natural curls, and offers hair-care products to help them maintain healthy hair at home.",
+  "category": "Textured / natural hair",
+  "schemaType": "HairSalon",
+  "showPrices": false,
+  "colorsPlaceholder": true,
+  "colors": {
+    "bg": "#F4EFE8",
+    "ink": "#1B1916",
+    "muted": "#5C5148",
+    "line": "#DDD4C8",
+    "card": "#FBF8F4",
+    "soft": "#E7DDD2",
+    "accent": "#6E2F2A",
+    "accentInk": "#FFF8F4",
+    "bar": "#F4EFE8",
+    "barInk": "#1B1916"
+  },
+  "fonts": {
+    "display": "Palatino Linotype, Palatino, Book Antiqua, Georgia, serif",
+    "body": "Avenir Next, Segoe UI, Helvetica, Arial, sans-serif"
+  },
+  "layout": "editorial",
+  "logo": {
+    "type": "wordmark",
+    "placeholder": true,
+    "lines": ["Cultural", "Hair Care"]
+  },
+  "phone": "(843) 934-5000",
+  "phoneTel": "+18439345000",
+  "email": "culturalhaircare@gmail.com",
+  "socials": {
+    "instagram": "https://www.instagram.com/culturalhaircare",
+    "tiktok": "https://www.tiktok.com/@culturalhaircare01"
+  },
+  "domain": "culturalhaircare-example.com",
+  "bookingSlug": "cultural-hair-care",
+  "acceptingNewClients": true,
+  "languages": ["English", "Spanish"],
+  "payments": ["Card", "Cash"],
+  "hours": [
+    {"day": "Monday", "opens": "09:00", "closes": "18:00"},
+    {"day": "Tuesday", "opens": "09:00", "closes": "18:00"},
+    {"day": "Wednesday", "opens": "09:00", "closes": "18:00"},
+    {"day": "Thursday", "opens": "09:00", "closes": "18:00"},
+    {"day": "Friday", "opens": "09:00", "closes": "18:00"},
+    {"day": "Saturday", "opens": "09:00", "closes": "15:00"},
+    {"day": "Sunday", "opens": "", "closes": ""}
+  ],
+  "services": [
+    {"slug": "curly-haircut", "name": "Curly Haircut", "durationMin": 60, "price": 85},
+    {"slug": "curly-haircut-and-styling", "name": "Curly Haircut & Styling", "durationMin": 90, "price": 110},
+    {"slug": "curly-hair-wash-and-style", "name": "Curly Hair Wash & Style", "durationMin": 60, "price": 65},
+    {"slug": "curl-definition-treatment", "name": "Curl Definition Treatment", "durationMin": 45, "price": 55},
+    {"slug": "hair-hydration-treatment", "name": "Hair Hydration Treatment", "durationMin": 45, "price": null}
+  ],
+  "photos": {
+    "alt": "Fer Cevallos, Cultural Hair Care",
+    "portrait": "cultural-hair-care/portrait.webp",
+    "portraitSmall": "cultural-hair-care/portrait-640.webp",
+    "width": 880,
+    "height": 1122,
+    "smallWidth": 640,
+    "smallHeight": 816,
+    "cover": "",
+    "gallery": []
+  },
+  "icon": "cultural-hair-care/apple-touch-icon.png",
+  "reviewsReal": false,
+  "reviews": [],
+  "faqIntro": "Cultural Hair Care has not published its own FAQ. These answers only repeat the listing and how booking works on this site.",
+  "faq": [
+    {
+      "q": "How do I book?",
+      "a": "Use Book now, pick a service, and choose a time. You book directly with Fer Cevallos at Cultural Hair Care."
+    },
+    {
+      "q": "Where is the suite?",
+      "a": "Suite 12, located inside Oh La La Salon & Studios, 4498 Ladson Rd, Summerville SC."
+    },
+    {
+      "q": "What are the appointment hours?",
+      "a": "Monday through Friday 9:00 AM–6:00 PM. Saturday 9:00 AM–3:00 PM. Sunday is closed."
+    },
+    {
+      "q": "How do I cancel or reschedule?",
+      "a": "Use the link in your confirmation. The booking page shows how close to the visit you can still change it online."
+    },
+    {
+      "q": "Are new clients welcome?",
+      "a": "Yes. Cultural Hair Care is accepting new clients."
+    },
+    {
+      "q": "Which languages and payments are listed?",
+      "a": "English and Spanish. Card and cash."
+    }
+  ],
+  "policyIntro": "Cultural Hair Care has not published its own policy list. These notes only describe booking on this site.",
+  "policies": [
+    "Book a time with Book now. The visit is with Fer Cevallos.",
+    "To change or cancel, use the link in your confirmation. The booking page shows the cutoff for that visit.",
+    "Come to Suite 12, located inside Oh La La Salon & Studios, 4498 Ladson Rd, Summerville SC.",
+    "Payments listed for this studio: card and cash."
+  ],
+  "placeholders": [
+    "Logo file is empty. The header is a text wordmark, not her wall logo.",
+    "Brand colors were empty. The palette on this site is a placeholder.",
+    "Cover photo is empty. The hero uses her headshot.",
+    "Portfolio photos are empty.",
+    "Reviews are empty. No sample quotes and no star rating.",
+    "Tagline field is empty.",
+    "FAQ field is empty. The questions on the site are generic booking notes.",
+    "Hair Hydration Treatment has no price in the source list.",
+    "Booking URL was empty. Book now uses Suite Book at /book/cultural-hair-care.",
+    "The headshot file also contained a price menu and extra services that are not in this list. That menu is cropped out of the photo used here."
+  ]
+}

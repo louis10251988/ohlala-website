@@ -6,6 +6,7 @@ import test from "node:test";
 import { zonedToUtc, dateKey } from "./time.js";
 import { formatMoney } from "./money.js";
 import { createDemoState } from "./seed.js";
+import { createSeedState } from "./tenant-seeds.js";
 import { generateSlots, explainDate, windowsForDate } from "./engine.js";
 import { reduce } from "./actions.js";
 import { toPublic, assertNoPublicMoney } from "./public.js";
@@ -35,6 +36,38 @@ test("demo menu has open times and hides the taken chair", () => {
   assert.equal(assertNoPublicMoney(toPublic(state)), true);
   assert.equal(formatMoney(6800, "USD", false), "");
   assert.equal(formatMoney(6800, "USD", true)[0], String.fromCharCode(36));
+});
+
+test("suite tenants match the site config and hide prices", () => {
+  const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+  for (const slug of ["cultural-hair-care", "petal-nail-studio"]) {
+    const config = JSON.parse(readFileSync(join(root, "tenant-sites", "tenants", slug + ".json"), "utf8"));
+    const state = createSeedState(slug, NOW);
+    assert.equal(state.tenant.showPrices, false);
+    assert.equal(state.tenant.slug, slug);
+    assert.equal(state.services.length, config.services.length);
+    config.services.forEach((service, index) => {
+      const got = state.services[index];
+      assert.equal(got.name, service.name);
+      assert.equal(got.slug, service.slug);
+      assert.equal(got.durationMin, service.durationMin);
+      if (service.price == null) assert.equal(got.amountKnown, false);
+      else assert.equal(got.amountCents, Math.round(service.price * 100));
+    });
+    const pub = toPublic(state);
+    assert.equal(JSON.stringify(pub).includes("amountCents"), false);
+    assert.equal(assertNoPublicMoney(pub), true);
+    assert.equal(JSON.stringify(state).includes("420-9965"), false);
+    assert.ok(generateSlots(state, state.services[0], NOW).length > 0, slug);
+  }
+  const cultural = createSeedState("cultural-hair-care", NOW);
+  cultural.tenant.showPrices = true;
+  const shown = toPublic(cultural);
+  const hydration = shown.services.find((service) => service.slug === "hair-hydration-treatment");
+  assert.equal(hydration.amountCents, undefined);
+  assert.equal(hydration.paymentRequired, false);
+  const cut = shown.services.find((service) => service.slug === "curly-haircut");
+  assert.equal(cut.amountCents, 8500);
 });
 
 test("buffers from another service keep the next visit out of the gap", () => {

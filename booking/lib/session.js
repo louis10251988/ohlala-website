@@ -1,5 +1,5 @@
 import { reduce } from "./actions.js";
-import { createDemoState } from "./seed.js";
+import { createSeedState } from "./tenant-seeds.js";
 import { publicToState } from "./public.js";
 import { readLocal, writeLocal } from "./browser-state.js";
 
@@ -28,7 +28,8 @@ export async function loadWorkspace(slug, accessCode) {
   }
   const local = readLocal(slug);
   if (local && local.tenant) return { status, state: local };
-  if (slug === "demo-stylist") return { status, state: createDemoState() };
+  const seeded = createSeedState(slug);
+  if (seeded) return { status, state: seeded };
   return { status, state: null };
 }
 
@@ -45,7 +46,7 @@ export async function commit(slug, op, payload, opts = {}) {
     });
     return response.json();
   }
-  const current = opts.state || readLocal(slug) || (slug === "demo-stylist" ? createDemoState() : null);
+  const current = opts.state || readLocal(slug) || createSeedState(slug);
   if (!current) return { ok: false, message: "That studio page was not found." };
   let data = null;
   try {

@@ -1,0 +1,83 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+import { buildSite } from "./render.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const leasing = /420[\s-]*9965|18434209965/;
+const dollar = /\$\s*\d/;
+
+function load(slug) {
+  return JSON.parse(readFileSync(join(root, "tenant-sites", "tenants", `${slug}.json`), "utf8"));
+}
+
+function htmlOf(site) {
+  return Object.entries(site.files)
+    .filter(([name]) => name.endsWith(".html"))
+    .map(([, text]) => text)
+    .join("\n");
+}
+
+test("cultural hair care uses the listing and hides prices", () => {
+  const config = load("cultural-hair-care");
+  assert.equal(config.showPrices, false);
+  assert.equal(config.services.find((service) => service.name === "Hair Hydration Treatment").price, null);
+  const preview = buildSite(config, "preview");
+  const html = htmlOf(preview);
+  assert.equal(dollar.test(html), false);
+  assert.equal(leasing.test(html), false);
+  assert.match(html, /located inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Summerville SC/);
+  assert.match(html, /Suite 12/);
+  assert.match(html, /Fer Cevallos/);
+  assert.match(html, /Curly Haircut/);
+  assert.match(html, /Hair Hydration Treatment/);
+  assert.doesNotMatch(html, /Curl Styling Lesson/);
+  assert.doesNotMatch(html, /aggregateRating/);
+  assert.doesNotMatch(html, /\b85\b/);
+  assert.doesNotMatch(html, /\b110\b/);
+  assert.doesNotMatch(html, /\b65\b/);
+  assert.doesNotMatch(html, /\b55\b/);
+  assert.match(preview.files["index.html"], /id="quick-facts"/);
+  assert.match(preview.files["index.html"], /noindex/);
+  assert.match(preview.files["index.html"], /https:\/\/culturalhaircare-example.com\//);
+  assert.match(preview.files["index.html"], /href="\/book\/cultural-hair-care"/);
+  assert.doesNotMatch(preview.files["index.html"], /embed\.js/);
+  assert.match(preview.files["book/index.html"], /\/booking\/embed\.js/);
+  assert.match(preview.files["llms.txt"], /Quick facts|Fer Cevallos/);
+  assert.match(preview.files["sitemap.xml"], /https:\/\/culturalhaircare-example.com\/services\//);
+  assert.match(html, /HairSalon/);
+  assert.match(html, /BeautySalon/);
+  assert.match(html, /OfferCatalog/);
+  assert.match(preview.files["assets/site.css"], /Palatino/);
+  const live = buildSite(config, "standalone");
+  assert.doesNotMatch(live.files["index.html"], /noindex/);
+  assert.match(live.files["index.html"], /https:\/\/ohlalasalonstudio.com\/book\/cultural-hair-care/);
+});
+
+test("petal nail studio is a different demo brand", () => {
+  const config = load("petal-nail-studio");
+  assert.equal(config.demo, true);
+  assert.equal(config.showPrices, false);
+  const preview = buildSite(config, "preview");
+  const html = htmlOf(preview);
+  assert.equal(dollar.test(html), false);
+  assert.equal(leasing.test(html), false);
+  assert.match(html, /Demo site/);
+  assert.match(html, /Suite 18/);
+  assert.match(html, /NailSalon/);
+  assert.doesNotMatch(html, /aggregateRating/);
+  assert.match(preview.files["assets/site.css"], /Gill Sans/);
+  assert.doesNotMatch(preview.files["assets/site.css"], /Palatino/);
+  assert.match(preview.files["index.html"], /https:\/\/petalnails-example.com\//);
+});
+
+test("the two sites do not share a palette", () => {
+  const cultural = buildSite(load("cultural-hair-care"), "preview");
+  const petal = buildSite(load("petal-nail-studio"), "preview");
+  assert.match(cultural.files["assets/site.css"], /--accent: #6E2F2A/);
+  assert.match(petal.files["assets/site.css"], /--accent: #1C5C40/);
+  assert.match(petal.files["assets/favicon.svg"], /ellipse/);
+  assert.doesNotMatch(cultural.files["assets/favicon.svg"], /ellipse/);
+});

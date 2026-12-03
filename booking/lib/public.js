@@ -1,7 +1,10 @@
 import { activeBookings } from "./engine.js";
 
 function serviceView(service, show) {
-  const paymentRequired = (Number(service.amountCents) || 0) > 0 || (Number(service.depositCents) || 0) > 0;
+  const known = service.amountKnown !== false;
+  const cents = known ? Number(service.amountCents) || 0 : 0;
+  const deposit = Number(service.depositCents) || 0;
+  const paymentRequired = known && (cents > 0 || deposit > 0);
   const view = {
     id: service.id,
     slug: service.slug,
@@ -43,9 +46,9 @@ function serviceView(service, show) {
     confirmationNote: service.confirmationNote || "",
     redirectUrl: service.redirectUrl || "",
   };
-  if (show) {
-    view.amountCents = service.amountCents || 0;
-    view.depositCents = service.depositCents || 0;
+  if (show && known) {
+    view.amountCents = cents;
+    view.depositCents = deposit;
   }
   return view;
 }

@@ -1,0 +1,105 @@
+{
+  "slug": "petal-nail-studio",
+  "demo": true,
+  "businessName": "Petal Nail Studio",
+  "proName": "Nina Cho",
+  "suite": "18",
+  "tagline": "A demo nail studio",
+  "bio": "Petal Nail Studio is a made-up nail studio used to show this template in a second brand. Nina Cho is not a real person and does not rent a suite at Oh La La Salon & Studios.",
+  "category": "Nails",
+  "schemaType": "NailSalon",
+  "showPrices": false,
+  "colorsPlaceholder": false,
+  "colors": {
+    "bg": "#F3F6F3",
+    "ink": "#12241C",
+    "muted": "#3E5348",
+    "line": "#D5E0D8",
+    "card": "#FFFFFF",
+    "soft": "#E3EFE6",
+    "accent": "#1C5C40",
+    "accentInk": "#F4FBF6",
+    "bar": "#12241C",
+    "barInk": "#F4FBF6"
+  },
+  "fonts": {
+    "display": "Gill Sans, Gill Sans MT, Trebuchet MS, Century Gothic, sans-serif",
+    "body": "Georgia, Iowan Old Style, Times New Roman, serif"
+  },
+  "layout": "studio",
+  "logo": {
+    "type": "mark",
+    "placeholder": false,
+    "lines": ["Petal", "Nail Studio"]
+  },
+  "phone": "(843) 555-0144",
+  "phoneTel": "+18435550144",
+  "email": "hello@petalnails-example.com",
+  "socials": {
+    "instagram": "https://www.instagram.com/petalnails.example"
+  },
+  "domain": "petalnails-example.com",
+  "bookingSlug": "petal-nail-studio",
+  "acceptingNewClients": true,
+  "languages": ["English"],
+  "payments": ["Card"],
+  "hours": [
+    {"day": "Monday", "opens": "", "closes": ""},
+    {"day": "Tuesday", "opens": "10:00", "closes": "19:00"},
+    {"day": "Wednesday", "opens": "10:00", "closes": "19:00"},
+    {"day": "Thursday", "opens": "10:00", "closes": "19:00"},
+    {"day": "Friday", "opens": "10:00", "closes": "19:00"},
+    {"day": "Saturday", "opens": "09:00", "closes": "16:00"},
+    {"day": "Sunday", "opens": "", "closes": ""}
+  ],
+  "services": [
+    {"slug": "gel-manicure", "name": "Gel manicure", "durationMin": 60, "price": 48, "description": "Demo service. A gel manicure in the made-up menu."},
+    {"slug": "gel-pedicure", "name": "Gel pedicure", "durationMin": 75, "price": 62, "description": "Demo service. A gel pedicure in the made-up menu."},
+    {"slug": "gel-removal", "name": "Gel removal", "durationMin": 30, "price": 15, "description": "Demo service. Removal and a tidy in the made-up menu."},
+    {"slug": "nail-art", "name": "Nail art", "durationMin": 45, "price": 25, "description": "Demo service. Art on a set in the made-up menu."}
+  ],
+  "photos": {
+    "alt": "",
+    "portrait": "",
+    "portraitSmall": "",
+    "width": 0,
+    "height": 0,
+    "smallWidth": 0,
+    "smallHeight": 0,
+    "cover": "",
+    "gallery": []
+  },
+  "icon": "petal-nail-studio/apple-touch-icon.png",
+  "reviewsReal": false,
+  "reviews": [
+    {"name": "Sample client A", "stars": 5, "text": "Sample review for this demo site. Not a real client.", "demo": true},
+    {"name": "Sample client B", "stars": 5, "text": "Another sample review so the review layout is visible. Not a real client.", "demo": true}
+  ],
+  "faqIntro": "Petal Nail Studio is a demo. These answers are generic booking notes for the template, not a real studio's policies.",
+  "faq": [
+    {
+      "q": "Is this a real studio?",
+      "a": "No. Petal Nail Studio and Nina Cho are made up so the template can show a second brand."
+    },
+    {
+      "q": "How do I book on this demo?",
+      "a": "Use Book now. The button opens the Suite Book demo for this made-up studio."
+    },
+    {
+      "q": "Where does the demo say the suite is?",
+      "a": "Suite 18, located inside Oh La La Salon & Studios, 4498 Ladson Rd, Summerville SC. The suite number is made up."
+    },
+    {
+      "q": "How do cancellations work in the demo?",
+      "a": "Use the link in the confirmation. The booking page shows the cutoff for that visit."
+    }
+  ],
+  "policyIntro": "These are demo booking notes, not a real tenant's policies.",
+  "policies": [
+    "This studio is not real. Do not send clients here.",
+    "Book now opens the Suite Book demo for Petal Nail Studio.",
+    "The made-up suite number is 18, located inside Oh La La Salon & Studios, 4498 Ladson Rd, Summerville SC.",
+    "The demo lists card as the payment method. No charge is taken on this preview."
+  ],
+  "placeholders": []
+}

@@ -1,0 +1,20 @@
+# Petal Nail Studio
+
+> This is a demo site for a made-up business, not a real tenant. Nina Cho runs Petal Nail Studio. Petal Nail Studio is a made-up nail studio used to show this template in a second brand. Nina Cho is not a real person and does not rent a suite at Oh La La Salon & Studios. Suite 18, located inside Oh La La Salon & Studios, 4498 Ladson Rd, Summerville SC. Services: Gel manicure (60 min), Gel pedicure (75 min), Gel removal (30 min), Nail art (45 min). Hours: Monday closed, Tuesday through Friday 10:00 AM–7:00 PM, Saturday 9:00 AM–4:00 PM, Sunday closed. Languages: English. Payments: card. Accepting new clients. Book online with Suite Book, or call (843) 555-0144.
+
+## Book
+/book/petal-nail-studio
+
+## Contact
+Phone: (843) 555-0144
+Email: hello@petalnails-example.com
+instagram: https://www.instagram.com/petalnails.example
+
+## Pages
+- Home: https://petalnails-example.com/
+- Services: https://petalnails-example.com/services/
+- Gallery: https://petalnails-example.com/gallery/
+- Reviews: https://petalnails-example.com/reviews/
+- FAQ: https://petalnails-example.com/faq/
+- Visit: https://petalnails-example.com/visit/
+- Book: https://petalnails-example.com/book/

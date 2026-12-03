@@ -1,4 +1,4 @@
-import { createDemoState } from "../../../booking/lib/seed.js";
+import { createSeedState } from "../../../booking/lib/tenant-seeds.js";
 import { reduce, bookingsCsv } from "../../../booking/lib/actions.js";
 import { toPublic } from "../../../booking/lib/public.js";
 import {
@@ -113,7 +113,8 @@ async function baseState(env, slug, body) {
   if (body && body.state && body.state.tenant && body.state.tenant.slug === slug) {
     return { kind: "", state: body.state };
   }
-  if (slug === "demo-stylist") return { kind: "", state: createDemoState() };
+  const seeded = createSeedState(slug);
+  if (seeded) return { kind: "", state: seeded };
   return { kind: "", state: null };
 }
 

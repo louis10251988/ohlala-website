@@ -1,0 +1,21 @@
+# Cultural Hair Care
+
+> Fer Cevallos runs Cultural Hair Care. Cultural Hair Care is Fer Cevallos's curly-hair studio inside Oh La La Salon & Studios. She specializes in haircuts for curly hair of all textures, teaches women how to style and care for their natural curls, and offers hair-care products to help them maintain healthy hair at home. Suite 12, located inside Oh La La Salon & Studios, 4498 Ladson Rd, Summerville SC. Services: Curly Haircut (60 min), Curly Haircut & Styling (90 min), Curly Hair Wash & Style (60 min), Curl Definition Treatment (45 min), Hair Hydration Treatment (45 min). Hours: Monday through Friday 9:00 AM–6:00 PM, Saturday 9:00 AM–3:00 PM, Sunday closed. Languages: English, Spanish. Payments: card, cash. Accepting new clients. Book online with Suite Book, or call (843) 934-5000.
+
+## Book
+/book/cultural-hair-care
+
+## Contact
+Phone: (843) 934-5000
+Email: culturalhaircare@gmail.com
+instagram: https://www.instagram.com/culturalhaircare
+tiktok: https://www.tiktok.com/@culturalhaircare01
+
+## Pages
+- Home: https://culturalhaircare-example.com/
+- Services: https://culturalhaircare-example.com/services/
+- Gallery: https://culturalhaircare-example.com/gallery/
+- Reviews: https://culturalhaircare-example.com/reviews/
+- FAQ: https://culturalhaircare-example.com/faq/
+- Visit: https://culturalhaircare-example.com/visit/
+- Book: https://culturalhaircare-example.com/book/

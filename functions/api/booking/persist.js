@@ -1,4 +1,4 @@
-import { createDemoState } from "../../../booking/lib/seed.js";
+import { createSeedState } from "../../../booking/lib/tenant-seeds.js";
 
 export function storeKind(env) {
   if (env && env.BOOKING_DB) return "d1";
@@ -17,8 +17,8 @@ export async function loadRecord(env, slug) {
   } else {
     return null;
   }
-  if (slug === "demo-stylist") {
-    const seeded = createDemoState();
+  const seeded = createSeedState(slug);
+  if (seeded) {
     await saveRecord(env, slug, seeded);
     return seeded;
   }
