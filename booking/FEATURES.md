@@ -2,7 +2,7 @@
 
 Statuses: **Done** (works in the preview), **Partial** (real behavior, thinner than the full reference), **Missing** (not built).
 
-Salon priority is first. The preview tenant is Demo Stylist at `/book/demo-stylist`. The desk is `/booking/dashboard.html` with access code `studio-demo`. Prices are hidden on public pages unless the stylist turns them on.
+Salon priority is first. The preview tenant is Demo Stylist at `/book/demo-stylist`. The desk is `/booking/dashboard` with access code `studio-demo`. Prices are hidden on public pages unless the stylist turns them on.
 
 ## Salon priority
 

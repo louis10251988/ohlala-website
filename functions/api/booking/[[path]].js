@@ -237,7 +237,7 @@ function oauthStart(env, url, provider) {
     ? googleConnectUrl(env || {}, redirectUri(url, "google"), slug)
     : outlookConnectUrl(env || {}, redirectUri(url, "outlook"), slug);
   if (!target) {
-    return Response.redirect(`${url.origin}/booking/dashboard.html?tenant=${encodeURIComponent(slug)}&calendar=missing`, 302);
+    return Response.redirect(`${url.origin}/booking/dashboard?tenant=${encodeURIComponent(slug)}&calendar=missing`, 302);
   }
   return Response.redirect(target, 302);
 }
@@ -250,7 +250,7 @@ async function oauthCallback(env, url, provider) {
     : await exchangeOutlookCode(env || {}, code, redirectUri(url, "outlook"));
   const refresh = exchanged && exchanged.refresh_token;
   if (!refresh) {
-    return Response.redirect(`${url.origin}/booking/dashboard.html?tenant=${encodeURIComponent(slug)}&calendar=error`, 302);
+    return Response.redirect(`${url.origin}/booking/dashboard?tenant=${encodeURIComponent(slug)}&calendar=error`, 302);
   }
   const { kind, state } = await baseState(env, slug, null);
   if (state && kind) {
@@ -258,10 +258,10 @@ async function oauthCallback(env, url, provider) {
     state.tenant.calendar[provider === "google" ? "googleRefresh" : "outlookRefresh"] = refresh;
     state.tenant.calendar[provider] = "connected";
     await saveRecord(env, slug, state);
-    return Response.redirect(`${url.origin}/booking/dashboard.html?tenant=${encodeURIComponent(slug)}&calendar=connected`, 302);
+    return Response.redirect(`${url.origin}/booking/dashboard?tenant=${encodeURIComponent(slug)}&calendar=connected`, 302);
   }
   const hash = `${provider}Refresh=${encodeURIComponent(refresh)}`;
-  return Response.redirect(`${url.origin}/booking/dashboard.html?tenant=${encodeURIComponent(slug)}&calendar=connected#${hash}`, 302);
+  return Response.redirect(`${url.origin}/booking/dashboard?tenant=${encodeURIComponent(slug)}&calendar=connected#${hash}`, 302);
 }
 
 async function ics(env, slug, url) {
