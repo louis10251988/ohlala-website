@@ -11,6 +11,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      - run: python3 -m pip install pillow
       - run: npm run check-tenants
       - uses: browser-actions/setup-chrome@v1
       - run: npm run build-tenants -- --mode preview
