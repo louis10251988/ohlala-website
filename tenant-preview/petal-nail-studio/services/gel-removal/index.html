@@ -159,7 +159,8 @@ h2 {
 
 .pair { margin: 0; }
 
-.pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+.pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; align-items: start; }
+.pair-row > .shot { min-width: 0; margin: 0; }
 
 .slot {
   min-height: 132px;
@@ -174,10 +175,16 @@ h2 {
   font-size: 0.92rem;
 }
 
+.shot figcaption,
 .pair figcaption {
-  margin-top: 0.3rem;
-  color: var(--muted);
-  font-size: 0.9rem;
+  display: block;
+  margin: 0.4rem 0 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  overflow: visible;
 }
 
 .reviews { margin: 0.8rem 0 0; }
@@ -238,7 +245,7 @@ h2 {
 .svc h3 { margin: 0; font-size: 1.2rem; }
 .svc .meta, .quiet { color: var(--muted); margin: 0.15rem 0; }
 .svc .book { margin-top: 0.35rem; }
-.next { min-height: 1.2em; margin: 0.3rem 0 0; color: var(--muted); font-size: 0.92rem; }
+.next { min-height: 1.3em; margin: 0.3rem 0 0; color: var(--muted); font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .note { font-size: 0.9rem; }
 
 .where { margin: 1rem 0; }
@@ -334,9 +341,6 @@ details p { margin: 0 0 0.7rem; }
 .svc h3, .svc p, .svc .book { grid-column: 2; }
 .pair-row .frame img { border-radius: 12px; }
 </style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":["NailSalon","BeautySalon","LocalBusiness"],"@id":"https://petalnails-example.com/#business","name":"Petal Nail Studio","url":"https://petalnails-example.com/","description":"Nina Cho is a made-up nail pro for this demo. English.","telephone":"+18435550144","email":"hello@petalnails-example.com","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd, Suite 18","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":32.958014,"longitude":-80.15923},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"16:00"}],"areaServed":[{"@type":"City","name":"Summerville"},{"@type":"City","name":"Ladson"},{"@type":"City","name":"North Charleston"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel manicure","description":"Demo service. Gel color on the nails."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel pedicure","description":"Demo service. Gel color on the toes."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel removal","description":"Demo service. Gel taken off."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Nail art","description":"Demo service. Art on a set."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"New client? Start with a consult","description":"Demo service. A short first visit in this made-up menu."}}]},"containedInPlace":{"@type":"HealthAndBeautyBusiness","name":"Oh La La Salon & Studios","url":"https://ohlalasalonstudio.com/","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"}},"sameAs":["https://www.instagram.com/petalnails.example"]},{"@type":"WebPage","url":"https://petalnails-example.com/services/gel-removal/","name":"Gel removal","description":"Demo service. Gel taken off.","about":{"@type":"Service","name":"Gel removal","description":"Demo service. Gel taken off.","duration":"PT30M","provider":{"@id":"https://petalnails-example.com/#business"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel removal","description":"Demo service. Gel taken off.","duration":"PT30M","provider":{"@id":"https://petalnails-example.com/#business"}}}]}
-</script>
 </head>
 <body class="layout-studio" data-book="petal-nail-studio">
 <p class="demo-flag">Demo site. Petal Nail Studio is made up.</p>
@@ -365,5 +369,8 @@ details p { margin: 0 0 0.7rem; }
   <a class="btn btn-solid" href="/book/petal-nail-studio">Book now</a>
 </div>
 
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":["NailSalon","BeautySalon","LocalBusiness"],"@id":"https://petalnails-example.com/#business","name":"Petal Nail Studio","url":"https://petalnails-example.com/","description":"Nina Cho is a made-up nail pro for this demo. English.","telephone":"+18435550144","email":"hello@petalnails-example.com","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd, Suite 18","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":32.958014,"longitude":-80.15923},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"16:00"}],"areaServed":[{"@type":"City","name":"Summerville"},{"@type":"City","name":"Ladson"},{"@type":"City","name":"North Charleston"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel manicure","description":"Demo service. Gel color on the nails."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel pedicure","description":"Demo service. Gel color on the toes."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel removal","description":"Demo service. Gel taken off."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Nail art","description":"Demo service. Art on a set."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"New client? Start with a consult","description":"Demo service. A short first visit in this made-up menu."}}]},"containedInPlace":{"@type":"HealthAndBeautyBusiness","name":"Oh La La Salon & Studios","url":"https://ohlalasalonstudio.com/","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"}},"sameAs":["https://www.instagram.com/petalnails.example"]},{"@type":"WebPage","url":"https://petalnails-example.com/services/gel-removal/","name":"Gel removal","description":"Demo service. Gel taken off.","about":{"@type":"Service","name":"Gel removal","description":"Demo service. Gel taken off.","duration":"PT30M","provider":{"@id":"https://petalnails-example.com/#business"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel removal","description":"Demo service. Gel taken off.","duration":"PT30M","provider":{"@id":"https://petalnails-example.com/#business"}}}]}
+</script>
 </body>
 </html>

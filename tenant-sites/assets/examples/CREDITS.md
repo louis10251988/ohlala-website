@@ -2,22 +2,21 @@
 
 These files are placeholders. They are not photos of the tenant or of their clients. The page labels each one “Example photo” until the tenant config replaces it with their own image.
 
+Every photo below is a result shot: hair from behind, or a close-up of nails or products. None shows an identifiable face.
+
 License for every file below: [Pexels License](https://www.pexels.com/license/). Free to use. No model is a tenant of Oh La La.
 
 | File | Source | Author |
 | --- | --- | --- |
-| cultural/hero-480.webp, cultural/hero-800.webp and the AVIF twins | https://www.pexels.com/photo/woman-in-blue-v-neckline-dress-20046788/ | TONI&GUY PONDICHERRY |
-| cultural/style-320 and cultural/consult-320 | https://www.pexels.com/photo/portrait-of-brunette-woman-20046790/ | TONI&GUY PONDICHERRY |
-| cultural/cut-320 | https://www.pexels.com/photo/professional-hair-styling-session-indoors-33546087/ | Mery Amiri |
-| cultural/after-360 | https://www.pexels.com/photo/woman-s-hairstyle-3065208/ | Engin Akyurt |
-| cultural/define-320 | https://www.pexels.com/photo/3065209/ | Engin Akyurt |
-| cultural/before-360 | https://www.pexels.com/photo/satisfied-woman-with-her-new-hairstyle-3993463/ | cottonbro studio |
-| cultural/wash-320 | https://www.pexels.com/photo/3993449/ | cottonbro studio |
-| cultural/hydrate-320 | https://www.pexels.com/photo/3738341/ | cottonbro studio |
-| petal/hero, petal/after, petal/art | https://www.pexels.com/photo/939835/ | Pexels contributor (see the source page) |
+| cultural/hero-640 | https://www.pexels.com/photo/woman-s-hairstyle-3065208/ | Engin Akyurt |
+| cultural/iron-280 | https://www.pexels.com/photo/3065209/ | Engin Akyurt |
+| cultural/work-280 | https://www.pexels.com/photo/3065171/ | Engin Akyurt |
+| cultural/back-280 | https://www.pexels.com/photo/back-view-of-a-woman-with-brown-curly-hair-7762473/ | cottonbro studio |
+| cultural/products-280 | https://www.pexels.com/photo/3993450/ | cottonbro studio |
+| petal/hero-640, petal/after-360, petal/art-320 | https://www.pexels.com/photo/939835/ | Pexels contributor (see the source page) |
 | petal/mani-320 | https://www.pexels.com/photo/nail-art-22668324/ | Kerim Eveyik |
+| petal/polish-280 | https://www.pexels.com/photo/close-up-of-woman-covering-nails-with-nail-polish-5237959/ | kaboompics |
 | petal/before-360 and petal/removal-320 | https://www.pexels.com/photo/professional-nail-manicure-in-beauty-salon-34930141/ | José Antonio Otegui Auzmendi |
-| petal/pedi-320 | https://www.pexels.com/photo/person-applying-manicure-4530187/ | ArtHouse Studio |
 | petal/consult-320 | https://www.pexels.com/photo/3997380/ | cottonbro studio |
 | petal/swatch-320 | https://www.pexels.com/photo/3997379/ | cottonbro studio |
 

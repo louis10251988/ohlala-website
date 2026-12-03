@@ -135,10 +135,10 @@
       "includes": "Demo service. Gel color on the toes.",
       "image": {
         "example": true,
-        "src": "examples/petal/pedi-320.webp",
-        "width": 320,
-        "height": 320,
-        "alt": "Example photo. Polish on fingers and toes."
+        "src": "examples/petal/polish-280.webp",
+        "width": 280,
+        "height": 280,
+        "alt": "Example photo. Close-up of polish on nails, with no face."
       }
     },
     {
@@ -225,14 +225,14 @@
   "heroService": "gel-manicure",
   "hero": {
     "example": true,
-    "src": "examples/petal/hero-480.webp",
-    "width": 480,
-    "height": 300,
-    "alt": "Example photo. Finished nail color.",
+    "src": "examples/petal/hero-640.webp",
+    "width": 640,
+    "height": 400,
+    "alt": "Example photo. Close-up of finished nails, with no face.",
     "sources": [
       {
-        "src": "examples/petal/hero-480.webp",
-        "w": 480
+        "src": "examples/petal/hero-640.webp",
+        "w": 640
       }
     ]
   },
@@ -262,10 +262,10 @@
     },
     {
       "example": true,
-      "src": "examples/petal/pedi-320.webp",
-      "width": 320,
-      "height": 320,
-      "alt": "Example photo. A manicure and pedicure."
+      "src": "examples/petal/polish-280.webp",
+      "width": 280,
+      "height": 280,
+      "alt": "Example photo. Close-up of polish on nails."
     },
     {
       "example": true,

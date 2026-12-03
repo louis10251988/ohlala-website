@@ -124,10 +124,10 @@
       "includes": "A haircut for curly or textured hair.",
       "image": {
         "example": true,
-        "src": "examples/cultural/cut-320.webp",
-        "width": 320,
-        "height": 320,
-        "alt": "Example photo. Curly hair being cut."
+        "src": "examples/cultural/iron-280.webp",
+        "width": 280,
+        "height": 280,
+        "alt": "Example photo. Curls from behind, being styled."
       }
     },
     {
@@ -138,10 +138,10 @@
       "includes": "A curly haircut and styling.",
       "image": {
         "example": true,
-        "src": "examples/cultural/style-320.webp",
-        "width": 320,
-        "height": 320,
-        "alt": "Example photo. Styled curly hair."
+        "src": "examples/cultural/back-280.webp",
+        "width": 280,
+        "height": 280,
+        "alt": "Example photo. Finished curls seen from behind."
       }
     },
     {
@@ -152,10 +152,10 @@
       "includes": "A wash and style for curly hair.",
       "image": {
         "example": true,
-        "src": "examples/cultural/wash-320.webp",
-        "width": 320,
-        "height": 320,
-        "alt": "Example photo. Hair being washed."
+        "src": "examples/cultural/work-280.webp",
+        "width": 280,
+        "height": 280,
+        "alt": "Example photo. Curly hair from behind during a wash and style."
       }
     },
     {
@@ -166,10 +166,10 @@
       "includes": "A treatment to define curls.",
       "image": {
         "example": true,
-        "src": "examples/cultural/define-320.webp",
-        "width": 320,
-        "height": 320,
-        "alt": "Example photo. Curls being defined with a curling iron."
+        "src": "examples/cultural/iron-280.webp",
+        "width": 280,
+        "height": 280,
+        "alt": "Example photo. Curls being defined with an iron, seen from behind."
       }
     },
     {
@@ -180,10 +180,10 @@
       "includes": "A hydration treatment for curly hair.",
       "image": {
         "example": true,
-        "src": "examples/cultural/hydrate-320.webp",
-        "width": 320,
-        "height": 320,
-        "alt": "Example photo. Hair being styled in a salon."
+        "src": "examples/cultural/products-280.webp",
+        "width": 280,
+        "height": 280,
+        "alt": "Example photo. Hair products used in a hydration treatment."
       }
     },
     {
@@ -195,10 +195,10 @@
       "includes": "A short first conversation about your hair. Fer has not confirmed this visit yet.",
       "image": {
         "example": true,
-        "src": "examples/cultural/consult-320.webp",
-        "width": 320,
-        "height": 320,
-        "alt": "Example photo. A salon portrait used as a consult example."
+        "src": "examples/cultural/back-280.webp",
+        "width": 280,
+        "height": 280,
+        "alt": "Example photo. Curls from behind, used as a consult example."
       }
     }
   ],
@@ -263,54 +263,54 @@
   "heroService": "curly-haircut",
   "hero": {
     "example": true,
-    "src": "examples/cultural/hero-480.webp",
-    "width": 480,
-    "height": 300,
-    "alt": "Example photo. Curly hair in a salon chair.",
+    "src": "examples/cultural/hero-640.webp",
+    "width": 640,
+    "height": 400,
+    "alt": "Example photo. Curls seen from behind, with no face.",
     "sources": [
       {
-        "src": "examples/cultural/hero-480.webp",
-        "w": 480
+        "src": "examples/cultural/hero-640.webp",
+        "w": 640
       }
     ]
   },
   "beforeAfter": {
     "before": {
       "example": true,
-      "src": "examples/cultural/before-360.webp",
-      "width": 360,
-      "height": 360,
-      "alt": "Example photo. Hair being washed, shown as a before example."
+      "src": "examples/cultural/work-280.webp",
+      "width": 280,
+      "height": 280,
+      "alt": "Example photo. Curly hair from behind, shown as a before example."
     },
     "after": {
       "example": true,
-      "src": "examples/cultural/after-360.webp",
-      "width": 360,
-      "height": 360,
-      "alt": "Example photo. Finished curls, shown as an after example."
+      "src": "examples/cultural/back-280.webp",
+      "width": 280,
+      "height": 280,
+      "alt": "Example photo. Finished curls from behind, shown as an after example."
     }
   },
   "gallery": [
     {
       "example": true,
-      "src": "examples/cultural/cut-320.webp",
-      "width": 320,
-      "height": 320,
-      "alt": "Example photo. Tight curls being styled."
+      "src": "examples/cultural/iron-280.webp",
+      "width": 280,
+      "height": 280,
+      "alt": "Example photo. Curls from behind during styling."
     },
     {
       "example": true,
-      "src": "examples/cultural/style-320.webp",
-      "width": 320,
-      "height": 320,
-      "alt": "Example photo. A person with long curly hair."
+      "src": "examples/cultural/back-280.webp",
+      "width": 280,
+      "height": 280,
+      "alt": "Example photo. Finished curls from behind."
     },
     {
       "example": true,
-      "src": "examples/cultural/wash-320.webp",
-      "width": 320,
-      "height": 320,
-      "alt": "Example photo. A salon wash."
+      "src": "examples/cultural/work-280.webp",
+      "width": 280,
+      "height": 280,
+      "alt": "Example photo. Curly hair from behind in progress."
     }
   ]
 }

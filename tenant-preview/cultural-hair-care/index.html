@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://culturalhaircare-example.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cultural Hair Care">
-<link rel="preload" as="image" href="assets/examples/cultural/hero-480.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/examples/cultural/hero-640.avif" type="image/avif" fetchpriority="high">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Fer Cevallos | Cultural Hair Care | Summerville, SC">
 <meta name="twitter:description" content="Fer Cevallos specializes in haircuts for curly hair of all textures. English and Spanish. Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 12, Summerville SC.">
@@ -160,7 +160,8 @@ h2 {
 
 .pair { margin: 0; }
 
-.pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+.pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; align-items: start; }
+.pair-row > .shot { min-width: 0; margin: 0; }
 
 .slot {
   min-height: 132px;
@@ -175,10 +176,16 @@ h2 {
   font-size: 0.92rem;
 }
 
+.shot figcaption,
 .pair figcaption {
-  margin-top: 0.3rem;
-  color: var(--muted);
-  font-size: 0.9rem;
+  display: block;
+  margin: 0.4rem 0 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  overflow: visible;
 }
 
 .reviews { margin: 0.8rem 0 0; }
@@ -239,7 +246,7 @@ h2 {
 .svc h3 { margin: 0; font-size: 1.2rem; }
 .svc .meta, .quiet { color: var(--muted); margin: 0.15rem 0; }
 .svc .book { margin-top: 0.35rem; }
-.next { min-height: 1.2em; margin: 0.3rem 0 0; color: var(--muted); font-size: 0.92rem; }
+.next { min-height: 1.3em; margin: 0.3rem 0 0; color: var(--muted); font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .note { font-size: 0.9rem; }
 
 .where { margin: 1rem 0; }
@@ -335,9 +342,6 @@ details p { margin: 0 0 0.7rem; }
 .svc h3, .svc p, .svc .book { grid-column: 2; }
 .pair-row .frame img { border-radius: 12px; }
 </style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":["HairSalon","BeautySalon","LocalBusiness"],"@id":"https://culturalhaircare-example.com/#business","name":"Cultural Hair Care","url":"https://culturalhaircare-example.com/","description":"Fer Cevallos specializes in haircuts for curly hair of all textures. English and Spanish.","telephone":"+18439345000","email":"culturalhaircare@gmail.com","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd, Suite 12","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":32.958014,"longitude":-80.15923},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"15:00"}],"areaServed":[{"@type":"City","name":"Summerville"},{"@type":"City","name":"Ladson"},{"@type":"City","name":"North Charleston"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curly Haircut","description":"A haircut for curly or textured hair."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curly Haircut & Styling","description":"A curly haircut and styling."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curly Hair Wash & Style","description":"A wash and style for curly hair."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curl Definition Treatment","description":"A treatment to define curls."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Hair Hydration Treatment","description":"A hydration treatment for curly hair."}}]},"containedInPlace":{"@type":"HealthAndBeautyBusiness","name":"Oh La La Salon & Studios","url":"https://ohlalasalonstudio.com/","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"}},"sameAs":["https://www.instagram.com/culturalhaircare","https://www.tiktok.com/@culturalhaircare01"]},{"@type":"Person","name":"Fer Cevallos","url":"https://culturalhaircare-example.com/","worksFor":{"@id":"https://culturalhaircare-example.com/#business"}},{"@type":"WebPage","url":"https://culturalhaircare-example.com/","name":"Cultural Hair Care","about":{"@id":"https://culturalhaircare-example.com/#business"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do I go?","acceptedAnswer":{"@type":"Answer","text":"Inside Oh La La Salon & Studios, 4498 Ladson Rd, Suite 12, Summerville SC."}},{"@type":"Question","name":"How do I book?","acceptedAnswer":{"@type":"Answer","text":"Tap Book now, pick a service, and choose a time. You book Fer Cevallos directly."}},{"@type":"Question","name":"How long should I plan?","acceptedAnswer":{"@type":"Answer","text":"Each service lists its time. A curly haircut is 60 minutes. A curly haircut and styling is 90 minutes."}},{"@type":"Question","name":"Do you speak Spanish?","acceptedAnswer":{"@type":"Answer","text":"Yes. English and Spanish."}}]}]}
-</script>
 </head>
 <body class="layout-editorial" data-book="cultural-hair-care">
 
@@ -352,7 +356,7 @@ details p { margin: 0 0 0.7rem; }
 <main id="main">
 <div class="wrap">
 <section class="hero">
-  <span class="frame"><span class="ex">Example photo</span><picture><img src="assets/examples/cultural/hero-480.webp" srcset="assets/examples/cultural/hero-480.webp 480w" sizes="(min-width: 800px) 420px, 92vw" width="480" height="300" alt="Example photo. Curly hair in a salon chair." fetchpriority="high" decoding="sync"></picture></span>
+  <span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/hero-640.avif 640w" sizes="(min-width: 800px) 420px, 92vw"><img src="assets/examples/cultural/hero-640.webp" srcset="assets/examples/cultural/hero-640.webp 640w" sizes="(min-width: 800px) 420px, 92vw" width="640" height="400" alt="Example photo. Curls seen from behind, with no face." fetchpriority="high" decoding="async"></picture></span>
   <h1>Fer Cevallos</h1>
   <p>Fer Cevallos specializes in haircuts for curly hair of all textures. English and Spanish.</p>
   <p class="trust">Private suite at Oh La La Salon &amp; Studios.</p>
@@ -363,16 +367,16 @@ details p { margin: 0 0 0.7rem; }
   <h2>Before and after</h2>
   <p class="quiet">Example photos. Not this stylist's clients.</p>
   <div class="pair-row">
-    <figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/before-360.avif 360w" sizes="160px"><img src="assets/examples/cultural/before-360.webp" srcset="assets/examples/cultural/before-360.webp 360w" sizes="160px" width="360" height="360" alt="Example photo. Hair being washed, shown as a before example." loading="lazy" decoding="async"></picture></span><figcaption>Before · Example photo</figcaption></figure>
-    <figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/after-360.avif 360w" sizes="160px"><img src="assets/examples/cultural/after-360.webp" srcset="assets/examples/cultural/after-360.webp 360w" sizes="160px" width="360" height="360" alt="Example photo. Finished curls, shown as an after example." loading="lazy" decoding="async"></picture></span><figcaption>After · Example photo</figcaption></figure>
+    <figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/work-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/work-280.webp" srcset="assets/examples/cultural/work-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Curly hair from behind, shown as a before example." loading="lazy" decoding="async"></picture></span><figcaption>Before</figcaption></figure>
+    <figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/back-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/back-280.webp" srcset="assets/examples/cultural/back-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Finished curls from behind, shown as an after example." loading="lazy" decoding="async"></picture></span><figcaption>After</figcaption></figure>
   </div>
 </section>
-<section><h2>More examples</h2><div class="iggrid"><figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/cut-320.avif 320w" sizes="160px"><img src="assets/examples/cultural/cut-320.webp" srcset="assets/examples/cultural/cut-320.webp 320w" sizes="160px" width="320" height="320" alt="Example photo. Tight curls being styled." loading="lazy" decoding="async"></picture></span><figcaption>Example photo</figcaption></figure><figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/style-320.avif 320w" sizes="160px"><img src="assets/examples/cultural/style-320.webp" srcset="assets/examples/cultural/style-320.webp 320w" sizes="160px" width="320" height="320" alt="Example photo. A person with long curly hair." loading="lazy" decoding="async"></picture></span><figcaption>Example photo</figcaption></figure><figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/wash-320.avif 320w" sizes="160px"><img src="assets/examples/cultural/wash-320.webp" srcset="assets/examples/cultural/wash-320.webp 320w" sizes="160px" width="320" height="320" alt="Example photo. A salon wash." loading="lazy" decoding="async"></picture></span><figcaption>Example photo</figcaption></figure></div></section>
+<section><h2>More examples</h2><div class="iggrid"><figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/iron-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/iron-280.webp" srcset="assets/examples/cultural/iron-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Curls from behind during styling." loading="lazy" decoding="async"></picture></span><figcaption>Example photo</figcaption></figure><figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/back-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/back-280.webp" srcset="assets/examples/cultural/back-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Finished curls from behind." loading="lazy" decoding="async"></picture></span><figcaption>Example photo</figcaption></figure><figure class="shot"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/work-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/work-280.webp" srcset="assets/examples/cultural/work-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Curly hair from behind in progress." loading="lazy" decoding="async"></picture></span><figcaption>Example photo</figcaption></figure></div></section>
 <section>
   <h2>Services</h2>
   <p class="ask">What do you want?</p><nav class="picker" aria-label="Choose a service"><a href="#curly-haircut">Curls cut</a><a href="#curl-definition-treatment">Definition</a><a href="#curly-hair-wash-and-style">Wash and style</a><a href="#new-client-consult">Not sure</a></nav>
   <div class="menu"><article class="svc" id="curly-haircut">
-      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/cut-320.avif 320w" sizes="160px"><img src="assets/examples/cultural/cut-320.webp" srcset="assets/examples/cultural/cut-320.webp 320w" sizes="160px" width="320" height="320" alt="Example photo. Curly hair being cut." loading="lazy" decoding="async"></picture></span></div>
+      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/iron-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/iron-280.webp" srcset="assets/examples/cultural/iron-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Curls from behind, being styled." loading="lazy" decoding="async"></picture></span></div>
       <h3>Curly Haircut</h3>
       <p class="meta">60 min</p>
       <p>A haircut for curly or textured hair.</p>
@@ -381,7 +385,7 @@ details p { margin: 0 0 0.7rem; }
       <a class="btn btn-solid book" href="/book/cultural-hair-care?service=curly-haircut">Book</a>
       <p class="next" data-next="curly-haircut"></p>
     </article><article class="svc" id="curly-haircut-and-styling">
-      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/style-320.avif 320w" sizes="160px"><img src="assets/examples/cultural/style-320.webp" srcset="assets/examples/cultural/style-320.webp 320w" sizes="160px" width="320" height="320" alt="Example photo. Styled curly hair." loading="lazy" decoding="async"></picture></span></div>
+      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/back-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/back-280.webp" srcset="assets/examples/cultural/back-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Finished curls seen from behind." loading="lazy" decoding="async"></picture></span></div>
       <h3>Curly Haircut &amp; Styling</h3>
       <p class="meta">90 min</p>
       <p>A curly haircut and styling.</p>
@@ -390,7 +394,7 @@ details p { margin: 0 0 0.7rem; }
       <a class="btn btn-solid book" href="/book/cultural-hair-care?service=curly-haircut-and-styling">Book</a>
       <p class="next" data-next="curly-haircut-and-styling"></p>
     </article><article class="svc" id="curly-hair-wash-and-style">
-      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/wash-320.avif 320w" sizes="160px"><img src="assets/examples/cultural/wash-320.webp" srcset="assets/examples/cultural/wash-320.webp 320w" sizes="160px" width="320" height="320" alt="Example photo. Hair being washed." loading="lazy" decoding="async"></picture></span></div>
+      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/work-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/work-280.webp" srcset="assets/examples/cultural/work-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Curly hair from behind during a wash and style." loading="lazy" decoding="async"></picture></span></div>
       <h3>Curly Hair Wash &amp; Style</h3>
       <p class="meta">60 min</p>
       <p>A wash and style for curly hair.</p>
@@ -399,7 +403,7 @@ details p { margin: 0 0 0.7rem; }
       <a class="btn btn-solid book" href="/book/cultural-hair-care?service=curly-hair-wash-and-style">Book</a>
       <p class="next" data-next="curly-hair-wash-and-style"></p>
     </article><article class="svc" id="curl-definition-treatment">
-      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/define-320.avif 320w" sizes="160px"><img src="assets/examples/cultural/define-320.webp" srcset="assets/examples/cultural/define-320.webp 320w" sizes="160px" width="320" height="320" alt="Example photo. Curls being defined with a curling iron." loading="lazy" decoding="async"></picture></span></div>
+      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/iron-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/iron-280.webp" srcset="assets/examples/cultural/iron-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Curls being defined with an iron, seen from behind." loading="lazy" decoding="async"></picture></span></div>
       <h3>Curl Definition Treatment</h3>
       <p class="meta">45 min</p>
       <p>A treatment to define curls.</p>
@@ -408,7 +412,7 @@ details p { margin: 0 0 0.7rem; }
       <a class="btn btn-solid book" href="/book/cultural-hair-care?service=curl-definition-treatment">Book</a>
       <p class="next" data-next="curl-definition-treatment"></p>
     </article><article class="svc" id="hair-hydration-treatment">
-      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/hydrate-320.avif 320w" sizes="160px"><img src="assets/examples/cultural/hydrate-320.webp" srcset="assets/examples/cultural/hydrate-320.webp 320w" sizes="160px" width="320" height="320" alt="Example photo. Hair being styled in a salon." loading="lazy" decoding="async"></picture></span></div>
+      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/products-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/products-280.webp" srcset="assets/examples/cultural/products-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Hair products used in a hydration treatment." loading="lazy" decoding="async"></picture></span></div>
       <h3>Hair Hydration Treatment</h3>
       <p class="meta">45 min</p>
       <p>A hydration treatment for curly hair.</p>
@@ -417,7 +421,7 @@ details p { margin: 0 0 0.7rem; }
       <a class="btn btn-solid book" href="/book/cultural-hair-care?service=hair-hydration-treatment">Book</a>
       <p class="next" data-next="hair-hydration-treatment"></p>
     </article><article class="svc" id="new-client-consult">
-      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/consult-320.avif 320w" sizes="160px"><img src="assets/examples/cultural/consult-320.webp" srcset="assets/examples/cultural/consult-320.webp 320w" sizes="160px" width="320" height="320" alt="Example photo. A salon portrait used as a consult example." loading="lazy" decoding="async"></picture></span></div>
+      <div class="svc-photo"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/cultural/back-280.avif 280w" sizes="160px"><img src="assets/examples/cultural/back-280.webp" srcset="assets/examples/cultural/back-280.webp 280w" sizes="160px" width="280" height="280" alt="Example photo. Curls from behind, used as a consult example." loading="lazy" decoding="async"></picture></span></div>
       <h3>New client? Start with a consult</h3>
       <p class="meta">20 min</p>
       <p>A short first conversation about your hair. Fer has not confirmed this visit yet.</p>
@@ -465,6 +469,9 @@ details p { margin: 0 0 0.7rem; }
       }).catch(function(){});
   });
 })();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":["HairSalon","BeautySalon","LocalBusiness"],"@id":"https://culturalhaircare-example.com/#business","name":"Cultural Hair Care","url":"https://culturalhaircare-example.com/","description":"Fer Cevallos specializes in haircuts for curly hair of all textures. English and Spanish.","telephone":"+18439345000","email":"culturalhaircare@gmail.com","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd, Suite 12","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":32.958014,"longitude":-80.15923},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"15:00"}],"areaServed":[{"@type":"City","name":"Summerville"},{"@type":"City","name":"Ladson"},{"@type":"City","name":"North Charleston"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curly Haircut","description":"A haircut for curly or textured hair."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curly Haircut & Styling","description":"A curly haircut and styling."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curly Hair Wash & Style","description":"A wash and style for curly hair."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curl Definition Treatment","description":"A treatment to define curls."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Hair Hydration Treatment","description":"A hydration treatment for curly hair."}}]},"containedInPlace":{"@type":"HealthAndBeautyBusiness","name":"Oh La La Salon & Studios","url":"https://ohlalasalonstudio.com/","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"}},"sameAs":["https://www.instagram.com/culturalhaircare","https://www.tiktok.com/@culturalhaircare01"]},{"@type":"Person","name":"Fer Cevallos","url":"https://culturalhaircare-example.com/","worksFor":{"@id":"https://culturalhaircare-example.com/#business"}},{"@type":"WebPage","url":"https://culturalhaircare-example.com/","name":"Cultural Hair Care","about":{"@id":"https://culturalhaircare-example.com/#business"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do I go?","acceptedAnswer":{"@type":"Answer","text":"Inside Oh La La Salon & Studios, 4498 Ladson Rd, Suite 12, Summerville SC."}},{"@type":"Question","name":"How do I book?","acceptedAnswer":{"@type":"Answer","text":"Tap Book now, pick a service, and choose a time. You book Fer Cevallos directly."}},{"@type":"Question","name":"How long should I plan?","acceptedAnswer":{"@type":"Answer","text":"Each service lists its time. A curly haircut is 60 minutes. A curly haircut and styling is 90 minutes."}},{"@type":"Question","name":"Do you speak Spanish?","acceptedAnswer":{"@type":"Answer","text":"Yes. English and Spanish."}}]}]}
 </script>
 </body>
 </html>

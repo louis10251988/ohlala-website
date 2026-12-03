@@ -131,7 +131,8 @@ h2 {
 
 .pair { margin: 0; }
 
-.pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+.pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; align-items: start; }
+.pair-row > .shot { min-width: 0; margin: 0; }
 
 .slot {
   min-height: 132px;
@@ -146,10 +147,16 @@ h2 {
   font-size: 0.92rem;
 }
 
+.shot figcaption,
 .pair figcaption {
-  margin-top: 0.3rem;
-  color: var(--muted);
-  font-size: 0.9rem;
+  display: block;
+  margin: 0.4rem 0 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  overflow: visible;
 }
 
 .reviews { margin: 0.8rem 0 0; }
@@ -210,7 +217,7 @@ h2 {
 .svc h3 { margin: 0; font-size: 1.2rem; }
 .svc .meta, .quiet { color: var(--muted); margin: 0.15rem 0; }
 .svc .book { margin-top: 0.35rem; }
-.next { min-height: 1.2em; margin: 0.3rem 0 0; color: var(--muted); font-size: 0.92rem; }
+.next { min-height: 1.3em; margin: 0.3rem 0 0; color: var(--muted); font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .note { font-size: 0.9rem; }
 
 .where { margin: 1rem 0; }

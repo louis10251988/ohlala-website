@@ -159,7 +159,8 @@ h2 {
 
 .pair { margin: 0; }
 
-.pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+.pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; align-items: start; }
+.pair-row > .shot { min-width: 0; margin: 0; }
 
 .slot {
   min-height: 132px;
@@ -174,10 +175,16 @@ h2 {
   font-size: 0.92rem;
 }
 
+.shot figcaption,
 .pair figcaption {
-  margin-top: 0.3rem;
-  color: var(--muted);
-  font-size: 0.9rem;
+  display: block;
+  margin: 0.4rem 0 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  overflow: visible;
 }
 
 .reviews { margin: 0.8rem 0 0; }
@@ -238,7 +245,7 @@ h2 {
 .svc h3 { margin: 0; font-size: 1.2rem; }
 .svc .meta, .quiet { color: var(--muted); margin: 0.15rem 0; }
 .svc .book { margin-top: 0.35rem; }
-.next { min-height: 1.2em; margin: 0.3rem 0 0; color: var(--muted); font-size: 0.92rem; }
+.next { min-height: 1.3em; margin: 0.3rem 0 0; color: var(--muted); font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .note { font-size: 0.9rem; }
 
 .where { margin: 1rem 0; }
@@ -334,9 +341,6 @@ details p { margin: 0 0 0.7rem; }
 .svc h3, .svc p, .svc .book { grid-column: 2; }
 .pair-row .frame img { border-radius: 12px; }
 </style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":["HairSalon","BeautySalon","LocalBusiness"],"@id":"https://culturalhaircare-example.com/#business","name":"Cultural Hair Care","url":"https://culturalhaircare-example.com/","description":"Fer Cevallos specializes in haircuts for curly hair of all textures. English and Spanish.","telephone":"+18439345000","email":"culturalhaircare@gmail.com","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd, Suite 12","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":32.958014,"longitude":-80.15923},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"15:00"}],"areaServed":[{"@type":"City","name":"Summerville"},{"@type":"City","name":"Ladson"},{"@type":"City","name":"North Charleston"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curly Haircut","description":"A haircut for curly or textured hair."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curly Haircut & Styling","description":"A curly haircut and styling."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curly Hair Wash & Style","description":"A wash and style for curly hair."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curl Definition Treatment","description":"A treatment to define curls."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Hair Hydration Treatment","description":"A hydration treatment for curly hair."}}]},"containedInPlace":{"@type":"HealthAndBeautyBusiness","name":"Oh La La Salon & Studios","url":"https://ohlalasalonstudio.com/","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"}},"sameAs":["https://www.instagram.com/culturalhaircare","https://www.tiktok.com/@culturalhaircare01"]},{"@type":"WebPage","url":"https://culturalhaircare-example.com/services/curly-hair-wash-and-style/","name":"Curly Hair Wash & Style","description":"A wash and style for curly hair.","about":{"@type":"Service","name":"Curly Hair Wash & Style","description":"A wash and style for curly hair.","duration":"PT60M","provider":{"@id":"https://culturalhaircare-example.com/#business"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curly Hair Wash & Style","description":"A wash and style for curly hair.","duration":"PT60M","provider":{"@id":"https://culturalhaircare-example.com/#business"}}}]}
-</script>
 </head>
 <body class="layout-editorial" data-book="cultural-hair-care">
 
@@ -365,5 +369,8 @@ details p { margin: 0 0 0.7rem; }
   <a class="btn btn-solid" href="/book/cultural-hair-care">Book now</a>
 </div>
 
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":["HairSalon","BeautySalon","LocalBusiness"],"@id":"https://culturalhaircare-example.com/#business","name":"Cultural Hair Care","url":"https://culturalhaircare-example.com/","description":"Fer Cevallos specializes in haircuts for curly hair of all textures. English and Spanish.","telephone":"+18439345000","email":"culturalhaircare@gmail.com","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd, Suite 12","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":32.958014,"longitude":-80.15923},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"15:00"}],"areaServed":[{"@type":"City","name":"Summerville"},{"@type":"City","name":"Ladson"},{"@type":"City","name":"North Charleston"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curly Haircut","description":"A haircut for curly or textured hair."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curly Haircut & Styling","description":"A curly haircut and styling."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curly Hair Wash & Style","description":"A wash and style for curly hair."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curl Definition Treatment","description":"A treatment to define curls."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Hair Hydration Treatment","description":"A hydration treatment for curly hair."}}]},"containedInPlace":{"@type":"HealthAndBeautyBusiness","name":"Oh La La Salon & Studios","url":"https://ohlalasalonstudio.com/","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"}},"sameAs":["https://www.instagram.com/culturalhaircare","https://www.tiktok.com/@culturalhaircare01"]},{"@type":"WebPage","url":"https://culturalhaircare-example.com/services/curly-hair-wash-and-style/","name":"Curly Hair Wash & Style","description":"A wash and style for curly hair.","about":{"@type":"Service","name":"Curly Hair Wash & Style","description":"A wash and style for curly hair.","duration":"PT60M","provider":{"@id":"https://culturalhaircare-example.com/#business"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Curly Hair Wash & Style","description":"A wash and style for curly hair.","duration":"PT60M","provider":{"@id":"https://culturalhaircare-example.com/#business"}}}]}
+</script>
 </body>
 </html>

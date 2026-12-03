@@ -134,7 +134,7 @@ ${site.noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta nam
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.businessName)}">
-${home && site.hero ? `<link rel="preload" as="image" href="${depth}assets/${esc(site.hero.src)}" fetchpriority="high">\n` : ""}<meta name="twitter:card" content="summary">
+${home && site.hero ? `<link rel="preload" as="image" href="${depth}assets/${esc(site.hero.src.replace(/\.webp$/, ".avif"))}" type="image/avif" fetchpriority="high">\n` : ""}<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="theme-color" content="${esc(site.colors.accent)}">
@@ -142,9 +142,6 @@ ${home && site.hero ? `<link rel="preload" as="image" href="${depth}assets/${esc
 <link rel="apple-touch-icon" href="${depth}assets/apple-touch-icon.png">
 <link rel="manifest" href="${depth}manifest.webmanifest">
 <style>${cssFor(site).replace(/<\/style/gi, "<\\/style")}</style>
-<script type="application/ld+json">
-${JSON.stringify(home ? homeLd(site, canonical) : serviceLd(site, service, canonical)).replace(/</g, "\\u003c")}
-</script>
 </head>
 <body class="layout-${site.layout}" data-book="${esc(site.bookingSlug)}">
 ${site.demo ? `<p class="demo-flag">Demo site. ${esc(site.businessName)} is made up.</p>` : ""}
@@ -157,6 +154,9 @@ ${home ? homeBody(site) : serviceBody(site, service)}
 </main>
 ${bookBar(site)}
 ${home ? slotsScript(site) : ""}
+<script type="application/ld+json">
+${JSON.stringify(home ? homeLd(site, canonical) : serviceLd(site, service, canonical)).replace(/</g, "\\u003c")}
+</script>
 </body>
 </html>
 `;
@@ -227,8 +227,8 @@ function beforeAfter(site) {
   <h2>Before and after</h2>
   <p class="quiet">Example photos. Not this stylist's clients.</p>
   <div class="pair-row">
-    <figure class="shot">${frame(pair.before, "", false)}<figcaption>Before${pair.before.example ? " · Example photo" : ""}</figcaption></figure>
-    <figure class="shot">${frame(pair.after, "", false)}<figcaption>After${pair.after.example ? " · Example photo" : ""}</figcaption></figure>
+    <figure class="shot">${frame(pair.before, "", false)}<figcaption>Before</figcaption></figure>
+    <figure class="shot">${frame(pair.after, "", false)}<figcaption>After</figcaption></figure>
   </div>
 </section>`;
 }
@@ -585,9 +585,9 @@ function srcsetAttr(photo, depth) {
 function frame(photo, depth, eager) {
   if (!photo) return "";
   const sizes = eager ? "(min-width: 800px) 420px, 92vw" : "160px";
-  const avif = eager ? [] : photo.sources.filter((item) => item.type === "image/avif");
+  const avif = photo.sources.filter((item) => item.type === "image/avif");
   const webp = photo.sources.filter((item) => item.type !== "image/avif");
-  const loading = eager ? ' fetchpriority="high" decoding="sync"' : ' loading="lazy" decoding="async"';
+  const loading = eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"';
   const label = photo.example ? `<span class="ex">Example photo</span>` : "";
   const source = avif.length ? `<source type="image/avif" srcset="${esc(srcsetAttr({ sources: avif, src: photo.src, width: photo.width }, depth))}" sizes="${sizes}">` : "";
   return `<span class="frame">${label}<picture>${source}<img src="${depth}assets/${esc(photo.src)}" srcset="${esc(srcsetAttr({ sources: webp, src: photo.src, width: photo.width }, depth))}" sizes="${sizes}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}"${loading}></picture></span>`;
