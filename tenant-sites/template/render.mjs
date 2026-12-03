@@ -168,8 +168,7 @@ function topBar(site, depth) {
   return `<header class="topbar">
   <div class="topbar-inner">
     <a class="topbar-brand" href="${depth || "./"}">${mark}<span class="topbar-name">${esc(site.businessName)}</span></a>
-    <p class="topbar-next" data-next="${esc(service.slug)}" data-hero></p>
-    <a class="topbar-book btn btn-solid" data-hero-book href="${esc(bookLink(site, service))}">Book</a>
+    <a class="topbar-book btn btn-solid bar-book" data-hero-book href="${esc(bookLink(site, service))}"><span data-bar-short>Book</span><span class="hero-book-hold" aria-hidden="true">Book 00:00 AM</span></a>
   </div>
 </header>
 <div class="scrollmark" aria-hidden="true"></div>`;
@@ -217,7 +216,7 @@ function hero(site, service) {
   <h1>${esc(site.proName)}</h1>
   <p class="hero-line">${esc(intro)}</p>
   ${trust ? `<p class="trust">${esc(trust)}</p>` : ""}
-  <p class="hero-cta"><a class="btn btn-solid" data-hero-book href="${esc(bookLink(site, service))}"><span data-book-label>Book now</span><span class="hero-book-hold" aria-hidden="true">Book Wed 00:00 AM</span></a></p>
+  <p class="hero-cta"><a class="btn btn-solid" data-next="${esc(service.slug)}" data-hero-book href="${esc(bookLink(site, service))}"><span data-book-label>Book now</span><span class="hero-book-hold" aria-hidden="true">Book Wed 00:00 AM</span></a></p>
   <p class="hero-more"><a href="${esc(bookLink(site, service))}">See all times</a></p>
 </section>`;
 }
@@ -357,6 +356,7 @@ function icon(path) {
 }
 
 function bookBar(site) {
+  const service = site.services.find((item) => item.slug === site.heroService) || site.services[0];
   const ig = site.socials.instagram
     ? `<a class="dock-link" href="${esc(site.socials.instagram)}">${icon('<path fill="currentColor" d="M8 3.5h8A4.5 4.5 0 0 1 20.5 8v8a4.5 4.5 0 0 1-4.5 4.5H8A4.5 4.5 0 0 1 3.5 16V8A4.5 4.5 0 0 1 8 3.5zm8 1.8H8A2.7 2.7 0 0 0 5.3 8v8A2.7 2.7 0 0 0 8 18.7h8A2.7 2.7 0 0 0 18.7 16V8A2.7 2.7 0 0 0 16 5.3zM12 8.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 1.7a2.1 2.1 0 1 0 2.1 2.1A2.1 2.1 0 0 0 12 9.9zm4.4-2.6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/>')}<span>Instagram</span></a>`
     : "";
@@ -364,7 +364,7 @@ function bookBar(site) {
   <a class="dock-link" href="tel:${esc(site.phoneTel)}">${icon('<path fill="currentColor" d="M6.6 3.8c.3-.3.8-.4 1.2-.2l2.1.9c.4.2.7.6.7 1.1l-.1 2.2c0 .4-.2.7-.6.9L8.7 10a12 12 0 0 0 5.3 5.3l.7-1.2c.2-.4.5-.6.9-.6l2.2-.1c.5 0 .9.3 1.1.7l.9 2.1c.2.4.1.9-.2 1.2l-1.3 1.3c-.3.3-.8.5-1.3.4C9.8 18.4 5.6 14.2 4.9 7.1c-.1-.5.1-1 .4-1.3z"/>')}<span>Call</span></a>
   <a class="dock-link" href="${DIRECTIONS}">${icon('<path fill="currentColor" d="M12 2.8a6.2 6.2 0 0 0-6.2 6.2c0 4.6 6.2 12.2 6.2 12.2s6.2-7.6 6.2-12.2A6.2 6.2 0 0 0 12 2.8zm0 8.4a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/>')}<span>Directions</span></a>
   ${ig}
-  <a class="btn btn-solid" href="${esc(site.bookBase)}">Book now</a>
+  <a class="btn btn-solid bar-book" data-hero-book href="${esc(bookLink(site, service))}"><span data-bar-long>Book now</span></a>
 </nav>`;
 }
 
@@ -382,6 +382,15 @@ function slotsScript(site) {
   }
   var bar=document.querySelector(".topbar");
   var mark=document.querySelector(".scrollmark");
+  var root=document.documentElement;
+  var cta=document.querySelector(".hero-cta");
+  root.classList.add("js");
+  if(!cta) document.body.classList.add("hero-away");
+  else if("IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      document.body.classList.toggle("hero-away", !entries[0].isIntersecting);
+    }, {rootMargin:"0px 0px -120px 0px", threshold:0}).observe(cta);
+  } else document.body.classList.add("hero-away");
   if(bar && mark && "IntersectionObserver" in window){
     new IntersectionObserver(function(entries){
       bar.classList.toggle("is-scrolled", !entries[0].isIntersecting);
@@ -413,6 +422,10 @@ function slotsScript(site) {
             target.textContent="Next open "+label;
             return;
           }
+          if(target.hasAttribute("data-hero-book")){
+            hero=true;
+            return;
+          }
           target.textContent="";
           slots.slice(0, 3).forEach(function(slot){
             var chip=document.createElement("span");
@@ -425,8 +438,17 @@ function slotsScript(site) {
         var bits=slots[0].label.split(" ");
         var short=slots[0].label;
         if(bits.length>=3) short=bits[0].replace(",","")+" "+bits.slice(-2).join(" ");
+        var clock=bits.length>=2 ? bits.slice(-2).join(" ") : short;
         document.querySelectorAll("[data-book-label]").forEach(function(node){
           node.textContent="Book "+short;
+        });
+        document.querySelectorAll("[data-bar-long]").forEach(function(node){
+          node.textContent="Book "+short;
+          var btn=node.parentElement;
+          if(btn && btn.scrollWidth>btn.clientWidth+1) node.textContent="Book "+clock;
+        });
+        document.querySelectorAll("[data-bar-short]").forEach(function(node){
+          node.textContent="Book "+clock;
         });
         document.querySelectorAll("[data-hero-book]").forEach(function(book){
           var href=book.getAttribute("href")||"";
