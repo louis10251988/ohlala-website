@@ -318,9 +318,13 @@ function questionField(question) {
 
 function policyLine(service) {
   const hours = Number(service.cancelCutoffHours) || 0;
-  if (!service.allowClientCancel) return "Online cancel is turned off for this service.";
-  if (!hours) return "You can cancel online before the visit starts.";
-  return `Online changes close ${hours} hours before the visit.`;
+  const lines = [];
+  if (!service.allowClientCancel) lines.push("Online cancel is turned off for this service.");
+  else if (!hours) lines.push("You can cancel online before the visit starts.");
+  else lines.push(`Online changes close ${hours} hours before the visit.`);
+  if (Number(service.depositCents) > 0) lines.push("A test card hold is part of this booking. No live card is charged.");
+  if (state.tenant && state.tenant.smsReminders) lines.push("A text reminder is queued in test mode until texting keys are added.");
+  return lines.join(" ");
 }
 
 function bindService(service, slots) {
@@ -471,6 +475,8 @@ function renderConfirm() {
     return;
   }
   const manage = `/book/${state.tenant.slug}/manage?id=${encodeURIComponent(booking.id)}&token=${encodeURIComponent(booking.manageToken || "")}`;
+  const booked = (state.services || []).find((item) => item.id === booking.serviceId);
+  const again = booked && booked.slug ? `/book/${state.tenant.slug}?service=${encodeURIComponent(booked.slug)}` : "";
   const links = calendarLinks(booking, manage);
   const pending = booking.status === "awaiting_approval";
   shell(`
@@ -488,6 +494,7 @@ function renderConfirm() {
       <a class="btn" href="${esc(links.yahoo)}">Yahoo</a>
       <button class="btn primary" type="button" id="ics">Download calendar file</button>
       <a class="btn" href="${esc(manage)}">${esc(tt("manage"))}</a>
+      ${again ? `<a class="btn primary" href="${esc(again)}">Book again</a>` : ""}
     </div>
   `);
   document.querySelector("#ics").addEventListener("click", () => downloadIcs(booking, manage));

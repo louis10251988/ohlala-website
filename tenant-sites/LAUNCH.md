@@ -10,6 +10,10 @@ Copy `tenant-sites/tenants/cultural-hair-care.json` to `tenant-sites/tenants/<sl
 
 Add the same slug, services, and hours in `booking/lib/tenant-seeds.js` so `/book/<slug>` opens. Keep `showPrices: false` there too.
 
+`instagramPosts` can list image URLs (`src`, `href`, `alt`). If `INSTAGRAM_TOKEN` and `INSTAGRAM_USER_ID` are set in the environment when you run the build, the script reads recent image posts from the Instagram graph and uses those instead. Do not commit the token. With neither a token nor URLs, the page keeps the Instagram link and does not show an empty photo grid.
+
+`goals` are the one-tap choices at the top of the service list. `firstVisit` is the new-client note. Leave `firstVisitConfirmed` false until the pro writes it. `depositCents` and `smsReminders` stay off until the pro asks. Deposits use Stripe test mode only. Text reminders stay a stub until texting keys exist. `rebookWeeks` on a service queues a test email that links back to that service. None of these print a price on the public page while `showPrices` is false.
+
 Build:
 
 ```bash

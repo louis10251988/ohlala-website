@@ -27,6 +27,8 @@ if (!configs.length) {
   process.exit(1);
 }
 
+await Promise.all(configs.map((config) => attachInstagram(config)));
+
 for (const config of configs) {
   for (const mode of modes) {
     const site = buildSite(config, mode);
@@ -43,6 +45,38 @@ for (const config of configs) {
       cpSync(join(assetRoot, from), dest);
     }
     console.log(`${mode} ${config.slug} -> ${out}`);
+  }
+}
+
+async function attachInstagram(config) {
+  const listed = Array.isArray(config.instagramPosts) ? config.instagramPosts : [];
+  const token = process.env.INSTAGRAM_TOKEN || "";
+  const user = process.env.INSTAGRAM_USER_ID || config.instagramUserId || "";
+  if (!token || !user) {
+    config.instagramPosts = listed;
+    return;
+  }
+  try {
+    const endpoint = new URL(`https://graph.instagram.com/${encodeURIComponent(user)}/media`);
+    endpoint.searchParams.set("fields", "caption,media_url,permalink,media_type");
+    endpoint.searchParams.set("limit", "6");
+    endpoint.searchParams.set("access_token", token);
+    const response = await fetch(endpoint);
+    if (!response.ok) {
+      config.instagramPosts = listed;
+      return;
+    }
+    const data = await response.json();
+    const posts = (data.data || [])
+      .filter((item) => item.media_type !== "VIDEO" && item.media_url)
+      .map((item) => ({
+        src: item.media_url,
+        href: item.permalink || (config.socials && config.socials.instagram) || "",
+        alt: String(item.caption || config.businessName || "Photo").slice(0, 140),
+      }));
+    config.instagramPosts = posts.length ? posts : listed;
+  } catch {
+    config.instagramPosts = listed;
   }
 }
 

@@ -5,6 +5,13 @@ function fill(template, vars) {
   return String(template || "").replace(/\{(\w+)\}/g, (_, key) => (vars[key] == null ? "" : String(vars[key])));
 }
 
+export function bookAgainPath(state, booking) {
+  const service = (state.services || []).find((item) => item.id === booking.serviceId);
+  const slug = state.tenant && state.tenant.slug;
+  if (!slug || !service || !service.slug) return "";
+  return `/book/${slug}?service=${service.slug}`;
+}
+
 export function visitVars(state, booking) {
   const zone = booking.timezone || state.tenant.timezone;
   return {
@@ -15,6 +22,7 @@ export function visitVars(state, booking) {
     time: formatWhen(booking.start, zone),
     address: booking.location || state.tenant.address || "",
     manage: booking.manageUrl || "",
+    bookAgain: bookAgainPath(state, booking),
   };
 }
 
@@ -40,6 +48,7 @@ export function confirmationEmail(state, booking) {
       booking.status === "awaiting_approval" ? "The stylist still needs to confirm this visit." : "",
       booking.chargeCents ? priceLine : "",
       vars.manage ? `Change or cancel: ${vars.manage}` : "",
+      vars.bookAgain ? `Book again: ${vars.bookAgain}` : "",
     ].filter(Boolean).join("\n");
   return {
     type: "email",
@@ -90,7 +99,7 @@ export function reminderEffect(state, booking, reminder) {
     type: "email",
     to: booking.email,
     subject: fill(reminder.subject || "Reminder: {service}", vars),
-    text: fill(reminder.template || "Hi {client}, this is a reminder for {service} at {time}. {manage}", vars),
+    text: fill(reminder.template || `Hi {client}, this is a reminder for {service} at {time}. {manage}${vars.bookAgain ? " Book again: {bookAgain}" : ""}`, vars),
     kind: "reminder",
     bookingId: booking.id,
   };

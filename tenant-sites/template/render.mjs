@@ -76,6 +76,17 @@ function normalize(config, mode) {
     payments: config.payments || [],
     socials: config.socials || {},
     reviews: config.reviewsReal ? (config.reviews || []) : [],
+    goals: (config.goals || []).filter((goal) => goal && goal.service && goal.label).map((goal) => ({
+      label: String(goal.label),
+      service: mustSlug(goal.service, "goal"),
+    })),
+    instagramPosts: (config.instagramPosts || []).filter((post) => post && safeHttp(post.src)).slice(0, 6).map((post) => ({
+      src: safeHttp(post.src),
+      href: safeHttp(post.href) || safeHttp(config.socials && config.socials.instagram) || "",
+      alt: String(post.alt || config.businessName || "Photo"),
+    })),
+    firstVisit: String(config.firstVisit || "").trim(),
+    firstVisitConfirmed: config.firstVisitConfirmed === true,
     faq: (config.faq || []).slice(0, 4),
     photos: config.photos || {},
     colors: config.colors,
@@ -160,6 +171,7 @@ ${reviews(site)}
 ${who(site)}
 <section>
   <h2>Services</h2>
+  ${picker(site)}
   ${menu(site, true)}
 </section>
 <section class="where">
@@ -171,7 +183,6 @@ ${who(site)}
   <p><a class="btn btn-solid" href="${DIRECTIONS}">Directions</a></p>
   ${faqBlock(site)}
 </section>
-${instagram(site)}
 <p class="sr-only" id="quick-facts">${esc(quickFacts(site))}</p>`;
 }
 
@@ -186,6 +197,12 @@ function serviceBody(site, service) {
 }
 
 function work(site) {
+  if (site.instagramPosts.length) {
+    const shots = site.instagramPosts.map((post) => `<a href="${esc(post.href || site.socials.instagram || "#")}">
+      <img src="${esc(post.src)}" alt="${esc(post.alt)}" width="160" height="160" loading="lazy" decoding="async">
+    </a>`).join("");
+    return `<section><h2>Work</h2><div class="iggrid">${shots}</div></section>`;
+  }
   const caption = site.demo ? "Demo placeholder. Not a client photo." : "Photos coming soon";
   const pairs = [0, 1].map(() => `<figure class="pair">
     <div class="pair-row"><div class="slot">Before<br>${esc(caption)}</div><div class="slot">After<br>${esc(caption)}</div></div>
@@ -195,14 +212,19 @@ function work(site) {
 }
 
 function reviews(site) {
-  if (!site.reviews.length) {
-    const link = site.reviewUrl
-      ? `<p><a href="${esc(site.reviewUrl)}">Leave a review</a></p>`
-      : `<p class="quiet">Leave a review. The link is not added yet.</p>`;
-    return `<section class="reviews"><h2>Reviews</h2><p>No reviews yet.</p>${link}</section>`;
-  }
+  if (!site.reviews.length) return "";
+  const total = site.reviews.reduce((sum, review) => sum + Number(review.stars || 0), 0);
+  const average = (total / site.reviews.length).toFixed(1);
   const cards = site.reviews.map((review) => `<article><h3>${esc(review.name)}</h3><p>${esc(review.text)}</p></article>`).join("");
-  return `<section class="reviews"><h2>Reviews</h2>${cards}</section>`;
+  const link = site.reviewUrl ? `<p><a href="${esc(site.reviewUrl)}">Leave a review</a></p>` : "";
+  return `<section class="reviews"><h2>Reviews</h2><p class="stars">${esc(average)} out of 5</p>${cards}${link}</section>`;
+}
+
+function picker(site) {
+  const goals = site.goals.filter((goal) => site.services.some((service) => service.slug === goal.service));
+  if (!goals.length) return "";
+  const links = goals.map((goal) => `<a href="#${esc(goal.service)}">${esc(goal.label)}</a>`).join("");
+  return `<p class="ask">What do you want?</p><nav class="picker" aria-label="Choose a service">${links}</nav>`;
 }
 
 function who(site) {
@@ -219,12 +241,16 @@ function menu(site, withNext) {
   const rows = site.services.map((service) => {
     const price = site.showPrices && service.price != null ? ` · ${money(service.price)}` : "";
     const next = withNext ? `<p class="next" data-next="${esc(service.slug)}"></p>` : "";
+    const visit = service.slug === "new-client-consult"
+      ? `<p class="note">${esc(site.firstVisitConfirmed ? site.firstVisit : `Not confirmed yet. ${site.firstVisit || "First visit note is not written yet."}`)}</p>`
+      : "";
     const flag = service.placeholder ? `<p class="note">Not confirmed yet.</p>` : "";
     return `<article class="svc" id="${esc(service.slug)}">
       <h3>${esc(service.name)}</h3>
       <p class="meta">${esc(String(service.durationMin))} min${price}</p>
       <p>${esc(service.includes)}</p>
       ${flag}
+      ${visit}
       <a class="btn btn-solid book" href="${esc(bookLink(site, service))}">Book</a>
       ${next}
     </article>`;
@@ -244,13 +270,6 @@ function faqBlock(site) {
   if (!site.faq.length) return "";
   const items = site.faq.map((item) => `<p><strong>${esc(item.q)}</strong> ${esc(item.a)}</p>`).join("");
   return `<details><summary>Before you book</summary>${items}</details>`;
-}
-
-function instagram(site) {
-  const href = site.socials.instagram;
-  if (!href) return "";
-  const tiles = [0, 1, 2, 3].map(() => `<span class="tile"></span>`).join("");
-  return `<section><h2>Instagram</h2><div class="ig"><a href="${esc(href)}">Instagram</a><div class="tiles" aria-hidden="true">${tiles}</div></div><p class="quiet">A photo grid is not connected yet.</p></section>`;
 }
 
 function bookBar(site) {

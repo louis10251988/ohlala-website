@@ -10,6 +10,15 @@
   "schemaType": "HairSalon",
   "showPrices": false,
   "line": "Fer Cevallos specializes in haircuts for curly hair of all textures. English and Spanish.",
+  "goals": [
+    {"label": "Curls cut", "service": "curly-haircut"},
+    {"label": "Definition", "service": "curl-definition-treatment"},
+    {"label": "Wash and style", "service": "curly-hair-wash-and-style"},
+    {"label": "Not sure", "service": "new-client-consult"}
+  ],
+  "firstVisit": "What to expect, how long to plan, and how to prepare are not written yet.",
+  "firstVisitConfirmed": false,
+  "instagramPosts": [],
   "licensed": "",
   "parking": "",
   "reviewUrl": "",

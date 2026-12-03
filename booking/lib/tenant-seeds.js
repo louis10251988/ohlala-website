@@ -26,6 +26,13 @@ const QUESTIONS = [
   },
 ];
 
+const PHOTO = {
+  id: "q_photo",
+  type: "photo",
+  label: "A photo of your hair, if you have one",
+  required: false,
+};
+
 // Kept in step with tenant-sites/tenants/*.json. The site build reads the JSON.
 // This module stays plain JavaScript so the booking worker can bundle it.
 const TENANTS = [
@@ -37,7 +44,8 @@ const TENANTS = [
     bio: "Cultural Hair Care is Fer Cevallos's curly-hair studio inside Oh La La Salon & Studios. She specializes in haircuts for curly hair of all textures, teaches women how to style and care for their natural curls, and offers hair-care products to help them maintain healthy hair at home.",
     phone: "(843) 934-5000",
     email: "culturalhaircare@gmail.com",
-    photo: "/tenant-preview/cultural-hair-care/assets/portrait.webp",
+    photo: "/tenant-preview/cultural-hair-care/assets/face.webp",
+    smsReminders: false,
     theme: { bg: "#F4EFE8", ink: "#1B1916", accent: "#6E2F2A", blush: "#E7DDD2" },
     hours: [
       ["Monday", "09:00", "18:00"],
@@ -65,6 +73,7 @@ const TENANTS = [
     phone: "(843) 555-0144",
     email: "hello@petalnails-example.com",
     photo: "/tenant-preview/petal-nail-studio/assets/favicon.svg",
+    smsReminders: false,
     theme: { bg: "#F3F6F3", ink: "#12241C", accent: "#1C5C40", blush: "#E3EFE6" },
     hours: [
       ["Tuesday", "10:00", "19:00"],
@@ -74,7 +83,7 @@ const TENANTS = [
       ["Saturday", "09:00", "16:00"],
     ],
     services: [
-      ["gel-manicure", "Gel manicure", 60, 48, "Demo service. Gel color on the nails."],
+      ["gel-manicure", "Gel manicure", 60, 48, "Demo service. Gel color on the nails.", 0, 6],
       ["gel-pedicure", "Gel pedicure", 75, 62, "Demo service. Gel color on the toes."],
       ["gel-removal", "Gel removal", 30, 15, "Demo service. Gel taken off."],
       ["nail-art", "Nail art", 45, 25, "Demo service. Art on a set."],
@@ -90,8 +99,9 @@ function schedule(rows) {
 }
 
 function service(row, suite) {
-  const [slug, name, durationMin, price, description] = row;
+  const [slug, name, durationMin, price, description, depositCents, rebookWeeks] = row;
   const known = price != null;
+  const weeks = Number(rebookWeeks) || 0;
   return {
     id: "svc_" + slug.replace(/-/g, "_"),
     slug,
@@ -122,20 +132,26 @@ function service(row, suite) {
     allowClientReschedule: true,
     cancelFeeCents: 0,
     noShowFeeCents: 0,
-    depositCents: 0,
-    questions: QUESTIONS,
+    depositCents: Number(depositCents) || 0,
+    questions: slug === "new-client-consult" ? QUESTIONS.concat([PHOTO]) : QUESTIONS,
     location: { kind: "in_person", address: `${ADDRESS}, Suite ${suite}` },
     reminders: [
       { channel: "email", minutesBefore: 1440 },
       { channel: "email", minutesBefore: 60 },
     ],
-    followups: [],
+    followups: weeks > 0 ? [{ kind: "rebook", minutesAfter: weeks * 7 * 24 * 60, enabled: true }] : [],
     addons: [],
     confirmationNote: "",
   };
 }
 
 function tenantState(spec) {
+  const services = spec.services.map((row, index) => {
+    const item = service(row, spec.suite);
+    item.sort = index + 1;
+    if (spec.smsReminders) item.reminders.push({ channel: "sms", minutesBefore: 120 });
+    return item;
+  });
   return {
     tenant: {
       slug: spec.slug,
@@ -148,6 +164,7 @@ function tenantState(spec) {
       email: spec.email,
       phone: spec.phone,
       showPrices: false,
+      smsReminders: spec.smsReminders === true,
       accessCode: PREVIEW_CODE,
       apiToken: PREVIEW_TOKEN,
       language: "en",
@@ -159,11 +176,7 @@ function tenantState(spec) {
       calendar: { google: "stub", outlook: "stub", icsUrl: "" },
       paymentMode: "test",
     },
-    services: spec.services.map((row, index) => {
-      const item = service(row, spec.suite);
-      item.sort = index + 1;
-      return item;
-    }),
+    services,
     bookings: [],
     reviews: [],
     waitlist: [],

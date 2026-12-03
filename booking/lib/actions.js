@@ -10,7 +10,7 @@ import {
   generateSlots,
   slotBlocked,
 } from "./engine.js";
-import { changeEmail, confirmationEmail, hostEmail, reminderEffect } from "./messages.js";
+import { bookAgainPath, changeEmail, confirmationEmail, hostEmail, reminderEffect } from "./messages.js";
 
 function fail(code, message) {
   const error = new Error(message || code);
@@ -460,13 +460,14 @@ function runReminders(state, now, effects) {
         }
       }
       follow.sent = true;
+      const again = bookAgainPath(state, booking);
       effects.push({
         type: "email",
         to: booking.email,
         subject: follow.kind === "review" ? "How was your visit?" : "Ready to book the next visit?",
         text: follow.kind === "review"
           ? `Hi ${booking.name}, if you have a minute, leave a note for ${state.tenant.name}.`
-          : `Hi ${booking.name}, ${state.tenant.name} has time open when you want to come back.`,
+          : `Hi ${booking.name}, book ${booking.serviceName} again: ${again}`,
         kind: follow.kind,
       });
     }

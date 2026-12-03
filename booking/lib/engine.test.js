@@ -8,6 +8,7 @@ import { formatMoney } from "./money.js";
 import { createDemoState } from "./seed.js";
 import { createSeedState } from "./tenant-seeds.js";
 import { nextOpenings } from "./next.js";
+import { confirmationEmail } from "./messages.js";
 import { generateSlots, explainDate, windowsForDate } from "./engine.js";
 import { reduce } from "./actions.js";
 import { toPublic, assertNoPublicMoney } from "./public.js";
@@ -72,6 +73,24 @@ test("suite tenants match the site config and hide prices", () => {
   assert.equal(hydration.paymentRequired, false);
   const cut = shown.services.find((service) => service.slug === "curly-haircut");
   assert.equal(cut.amountCents, 8500);
+  const booked = createSeedState("cultural-hair-care", NOW);
+  const mail = confirmationEmail(booked, {
+    id: "bk",
+    serviceId: booked.services[0].id,
+    serviceName: booked.services[0].name,
+    name: "Ada",
+    email: "ada@example.com",
+    start: NOW,
+    end: NOW,
+    status: "confirmed",
+    chargeCents: 0,
+    timezone: "America/New_York",
+  });
+  assert.match(mail.text, /Book again: \/book\/cultural-hair-care\?service=curly-haircut/);
+  assert.equal(mail.text.includes(String.fromCharCode(36)), false);
+  const consult = booked.services.find((service) => service.slug === "new-client-consult");
+  assert.equal(consult.questions.some((question) => question.type === "photo"), true);
+  assert.equal(consult.depositCents, 0);
 });
 
 test("buffers from another service keep the next visit out of the gap", () => {

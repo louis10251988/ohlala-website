@@ -10,6 +10,15 @@
   "schemaType": "NailSalon",
   "showPrices": false,
   "line": "Nina Cho is a made-up nail pro for this demo. English.",
+  "goals": [
+    {"label": "Manicure", "service": "gel-manicure"},
+    {"label": "Pedicure", "service": "gel-pedicure"},
+    {"label": "Nail art", "service": "nail-art"},
+    {"label": "Not sure", "service": "new-client-consult"}
+  ],
+  "firstVisit": "Demo note. A first visit here is the consult in this made-up menu.",
+  "firstVisitConfirmed": true,
+  "instagramPosts": [],
   "licensed": "",
   "parking": "",
   "reviewUrl": "",

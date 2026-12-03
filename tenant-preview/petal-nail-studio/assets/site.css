@@ -182,13 +182,30 @@ h2 {
 
 .who p { margin: 0; }
 
+.ask { margin: 0 0 0.4rem; font-family: var(--display); }
+.picker { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.7rem; }
+.picker a {
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+}
+.layout-studio .picker a { border-radius: 4px; }
 .menu { display: grid; gap: 0.55rem; }
 
 .svc {
   border-top: 1px solid var(--line);
   padding: 0.75rem 0 0.2rem;
+  scroll-margin-top: 0.75rem;
+  scroll-margin-bottom: 5.5rem;
   animation: rise 0.45s ease both;
 }
+.iggrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+.iggrid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--soft); }
 
 .layout-studio .svc {
   border: 1px solid var(--line);
