@@ -55,6 +55,12 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.match(preview.files["index.html"], /Private suite at Oh La La/);
   assert.doesNotMatch(preview.files["index.html"], /Licensed pro/);
   assert.match(preview.files["index.html"], /rel="preload" as="image"/);
+  assert.match(preview.files["index.html"], /viewport-fit=cover/);
+  assert.match(preview.files["index.html"], /class="topbar"/);
+  assert.match(preview.files["index.html"], /class="bookbar"/);
+  assert.match(preview.files["index.html"], /Directions/);
+  assert.match(preview.files["index.html"], /maps\/search/);
+  assert.match(preview.files["services/curly-haircut/index.html"], /class="topbar"/);
   assert.match(preview.files["index.html"], /What do you want\?/);
   assert.match(preview.files["index.html"], /href="#curly-haircut"/);
   assert.match(preview.files["index.html"], /Not confirmed yet/);
@@ -86,6 +92,13 @@ test("petal nail studio is a different demo brand", () => {
   assert.match(preview.files["assets/site.css"], /Gill Sans/);
   assert.doesNotMatch(preview.files["assets/site.css"], /Palatino/);
   assert.match(preview.files["index.html"], /https:\/\/petalnails-example.com\//);
+  assert.match(preview.files["index.html"], /class="topbar-mark"/);
+  const quiet = structuredClone(config);
+  quiet.socials = { ...config.socials, instagram: "" };
+  const bare = buildSite(quiet, "preview").files["index.html"];
+  assert.doesNotMatch(bare, />Instagram</);
+  assert.match(bare, />Call</);
+  assert.match(bare, />Directions</);
 });
 
 test("the two sites do not share a palette", () => {

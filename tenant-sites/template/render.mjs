@@ -124,7 +124,7 @@ function page(site, service) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
@@ -146,14 +146,14 @@ ${home && site.hero ? `<link rel="preload" as="image" href="${depth}assets/${esc
 <body class="layout-${site.layout}" data-book="${esc(site.bookingSlug)}">
 ${site.demo ? `<p class="demo-flag">Demo site. ${esc(site.businessName)} is made up.</p>` : ""}
 <a class="skip" href="#main">Skip to content</a>
-${header(site, depth)}
+${topBar(site, depth)}
 <main id="main">
 <div class="wrap">
 ${home ? homeBody(site) : serviceBody(site, service)}
 </div>
 </main>
 ${bookBar(site)}
-${home ? slotsScript(site) : ""}
+${slotsScript(site)}
 <script type="application/ld+json">
 ${JSON.stringify(home ? homeLd(site, canonical) : serviceLd(site, service, canonical)).replace(/</g, "\\u003c")}
 </script>
@@ -162,16 +162,17 @@ ${JSON.stringify(home ? homeLd(site, canonical) : serviceLd(site, service, canon
 `;
 }
 
-function header(site, depth) {
-  const lines = site.logo.lines || [site.businessName];
-  const mark = site.logo.type === "mark" ? `<span class="mark">${flower(site.colors)}</span>` : "";
-  return `<header class="top">
-  <a class="brand" href="${depth || "./"}">
-    ${mark}
-    <span class="brand-copy"><span class="brand-kicker">${esc(lines[0] || "")}</span><span class="brand-main">${esc(lines[1] || site.businessName)}</span></span>
-  </a>
-  <a class="btn btn-solid btn-book" href="${esc(site.bookBase)}">Book now</a>
-</header>`;
+function topBar(site, depth) {
+  const service = site.services.find((item) => item.slug === site.heroService) || site.services[0];
+  const mark = site.logo && site.logo.type === "mark" ? `<span class="topbar-mark">${flower(site.colors)}</span>` : "";
+  return `<header class="topbar">
+  <div class="topbar-inner">
+    <a class="topbar-brand" href="${depth || "./"}">${mark}<span class="topbar-name">${esc(site.businessName)}</span></a>
+    <p class="topbar-next" data-next="${esc(service.slug)}" data-hero></p>
+    <a class="topbar-book btn btn-solid" data-hero-book href="${esc(bookLink(site, service))}">Book</a>
+  </div>
+</header>
+<div class="scrollmark" aria-hidden="true"></div>`;
 }
 
 function homeBody(site) {
@@ -189,7 +190,7 @@ ${gallery(site)}
   <p>${esc(locationLine(site.suite))}.</p>
   ${site.parking ? `<p>${esc(site.parking)}</p>` : ""}
   ${hoursTable(site)}
-  <p><a class="btn btn-solid" href="${DIRECTIONS}">Directions</a></p>
+  <p id="directions"><a class="btn btn-solid" href="${DIRECTIONS}">Directions</a></p>
   ${faqBlock(site)}
 </section>
 <p class="sr-only" id="quick-facts">${esc(quickFacts(site))}</p>`;
@@ -307,7 +308,7 @@ function hoursTable(site) {
     const value = row.opens ? `${clock(row.opens)}–${clock(row.closes)}` : "Closed";
     return `<tr><th scope="row">${esc(row.day)}</th><td>${value}</td></tr>`;
   }).join("");
-  return `<table class="hours"><caption class="sr-only">Hours</caption><tbody>${rows}</tbody></table>`;
+  return `<table class="hours" id="hours"><caption class="sr-only">Hours</caption><tbody>${rows}</tbody></table>`;
 }
 
 function faqBlock(site) {
@@ -316,13 +317,20 @@ function faqBlock(site) {
   return `<details><summary>Before you book</summary>${items}</details>`;
 }
 
+function icon(path) {
+  return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${path}</svg>`;
+}
+
 function bookBar(site) {
-  const ig = site.socials.instagram ? `<a class="textlink" href="${esc(site.socials.instagram)}">Instagram</a>` : "";
-  return `<div class="bookbar" role="region" aria-label="Book">
-  <a class="textlink" href="tel:${esc(site.phoneTel)}">Call</a>
+  const ig = site.socials.instagram
+    ? `<a class="dock-link" href="${esc(site.socials.instagram)}">${icon('<path fill="currentColor" d="M8 3.5h8A4.5 4.5 0 0 1 20.5 8v8a4.5 4.5 0 0 1-4.5 4.5H8A4.5 4.5 0 0 1 3.5 16V8A4.5 4.5 0 0 1 8 3.5zm8 1.8H8A2.7 2.7 0 0 0 5.3 8v8A2.7 2.7 0 0 0 8 18.7h8A2.7 2.7 0 0 0 18.7 16V8A2.7 2.7 0 0 0 16 5.3zM12 8.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 1.7a2.1 2.1 0 1 0 2.1 2.1A2.1 2.1 0 0 0 12 9.9zm4.4-2.6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/>')}<span>Instagram</span></a>`
+    : "";
+  return `<nav class="bookbar" aria-label="Contact and booking">
+  <a class="dock-link" href="tel:${esc(site.phoneTel)}">${icon('<path fill="currentColor" d="M6.6 3.8c.3-.3.8-.4 1.2-.2l2.1.9c.4.2.7.6.7 1.1l-.1 2.2c0 .4-.2.7-.6.9L8.7 10a12 12 0 0 0 5.3 5.3l.7-1.2c.2-.4.5-.6.9-.6l2.2-.1c.5 0 .9.3 1.1.7l.9 2.1c.2.4.1.9-.2 1.2l-1.3 1.3c-.3.3-.8.5-1.3.4C9.8 18.4 5.6 14.2 4.9 7.1c-.1-.5.1-1 .4-1.3z"/>')}<span>Call</span></a>
+  <a class="dock-link" href="${DIRECTIONS}">${icon('<path fill="currentColor" d="M12 2.8a6.2 6.2 0 0 0-6.2 6.2c0 4.6 6.2 12.2 6.2 12.2s6.2-7.6 6.2-12.2A6.2 6.2 0 0 0 12 2.8zm0 8.4a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/>')}<span>Directions</span></a>
   ${ig}
   <a class="btn btn-solid" href="${esc(site.bookBase)}">Book now</a>
-</div>`;
+</nav>`;
 }
 
 function bookLink(site, service) {
@@ -334,23 +342,46 @@ function slotsScript(site) {
   const api = JSON.stringify(site.apiOrigin);
   return `<script>
 (function(){
-  var root=document.body;
-  var slug=root.getAttribute("data-book");
+  var bar=document.querySelector(".topbar");
+  var mark=document.querySelector(".scrollmark");
+  if(bar && mark && "IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      bar.classList.toggle("is-scrolled", !entries[0].isIntersecting);
+    }).observe(mark);
+  }
+  var slug=document.body.getAttribute("data-book");
   if(!slug) return;
   var api=${api};
+  var seen={};
   document.querySelectorAll("[data-next]").forEach(function(node){
-    fetch(api+"/api/booking/t/"+encodeURIComponent(slug)+"/next?service="+encodeURIComponent(node.getAttribute("data-next")))
+    var id=node.getAttribute("data-next");
+    if(!id || seen[id]) return;
+    seen[id]=1;
+    fetch(api+"/api/booking/t/"+encodeURIComponent(slug)+"/next?service="+encodeURIComponent(id))
       .then(function(r){return r.ok?r.json():null;})
       .then(function(data){
         var slots=(data&&data.slots)||[];
         if(!slots.length) return;
-        if(node.hasAttribute("data-hero")){
-          node.textContent="Next open "+slots[0].label;
-          var book=document.querySelector("[data-hero-book]");
-          if(book) book.href=book.getAttribute("href")+"&start="+encodeURIComponent(slots[0].start);
-          return;
-        }
-        node.textContent=slots.map(function(slot){return slot.label;}).join(" · ");
+        var hero=false;
+        document.querySelectorAll("[data-next]").forEach(function(target){
+          if(target.getAttribute("data-next")!==id) return;
+          if(target.hasAttribute("data-hero")){
+            hero=true;
+            var label=slots[0].label;
+            if(target.classList.contains("topbar-next")){
+              var bits=label.split(" ");
+              if(bits.length>=3) label=bits[0].replace(",","")+" "+bits.slice(-2).join(" ");
+            }
+            target.textContent="Next open "+label;
+            return;
+          }
+          target.textContent=slots.map(function(slot){return slot.label;}).join(" · ");
+        });
+        if(!hero) return;
+        document.querySelectorAll("[data-hero-book]").forEach(function(book){
+          var href=book.getAttribute("href")||"";
+          if(href.indexOf("start=")===-1) book.href=href+"&start="+encodeURIComponent(slots[0].start);
+        });
       }).catch(function(){});
   });
 })();
