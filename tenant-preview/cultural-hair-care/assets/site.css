@@ -418,7 +418,8 @@ details p { margin: 0 0 0.7rem; }
   body { padding-top: 0; padding-bottom: 0; }
 }
 
-.hero { margin: 0.7rem 0 0.2rem; }
+.hero { margin: 0.7rem 0 0; padding-bottom: 1.75rem; }
+.hero + section { margin-top: 0; }
 .frame { position: relative; display: block; }
 .frame img { width: 100%; height: auto; display: block; border-radius: 16px; background: var(--soft); }
 .layout-studio .frame img { border-radius: 4px; }
@@ -449,7 +450,7 @@ details p { margin: 0 0 0.7rem; }
   color: var(--muted);
   font-size: 0.875rem;
 }
-.hero-cta { margin: 0.75rem 0 0.5rem; }
+.hero-cta { margin: 0.75rem 0 0; }
 .hero-cta .btn {
   display: inline-grid;
   place-items: center;
