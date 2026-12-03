@@ -11,15 +11,27 @@
   "showPrices": false,
   "line": "Fer Cevallos specializes in haircuts for curly hair of all textures. English and Spanish.",
   "goals": [
-    {"label": "Curls cut", "service": "curly-haircut"},
-    {"label": "Definition", "service": "curl-definition-treatment"},
-    {"label": "Wash and style", "service": "curly-hair-wash-and-style"},
-    {"label": "Not sure", "service": "new-client-consult"}
+    {
+      "label": "Curls cut",
+      "service": "curly-haircut"
+    },
+    {
+      "label": "Definition",
+      "service": "curl-definition-treatment"
+    },
+    {
+      "label": "Wash and style",
+      "service": "curly-hair-wash-and-style"
+    },
+    {
+      "label": "Not sure",
+      "service": "new-client-consult"
+    }
   ],
   "firstVisit": "What to expect, how long to plan, and how to prepare are not written yet.",
   "firstVisitConfirmed": false,
   "instagramPosts": [],
-  "licensed": "",
+  "licensed": false,
   "parking": "",
   "reviewUrl": "",
   "colorsPlaceholder": true,
@@ -43,7 +55,10 @@
   "logo": {
     "type": "wordmark",
     "placeholder": true,
-    "lines": ["Cultural", "Hair Care"]
+    "lines": [
+      "Cultural",
+      "Hair Care"
+    ]
   },
   "phone": "(843) 934-5000",
   "phoneTel": "+18439345000",
@@ -55,24 +70,137 @@
   "domain": "culturalhaircare-example.com",
   "bookingSlug": "cultural-hair-care",
   "acceptingNewClients": true,
-  "languages": ["English", "Spanish"],
-  "payments": ["Card", "Cash"],
+  "languages": [
+    "English",
+    "Spanish"
+  ],
+  "payments": [
+    "Card",
+    "Cash"
+  ],
   "hours": [
-    {"day": "Monday", "opens": "09:00", "closes": "18:00"},
-    {"day": "Tuesday", "opens": "09:00", "closes": "18:00"},
-    {"day": "Wednesday", "opens": "09:00", "closes": "18:00"},
-    {"day": "Thursday", "opens": "09:00", "closes": "18:00"},
-    {"day": "Friday", "opens": "09:00", "closes": "18:00"},
-    {"day": "Saturday", "opens": "09:00", "closes": "15:00"},
-    {"day": "Sunday", "opens": "", "closes": ""}
+    {
+      "day": "Monday",
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "day": "Tuesday",
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "day": "Wednesday",
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "day": "Thursday",
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "day": "Friday",
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "day": "Saturday",
+      "opens": "09:00",
+      "closes": "15:00"
+    },
+    {
+      "day": "Sunday",
+      "opens": "",
+      "closes": ""
+    }
   ],
   "services": [
-    {"slug": "curly-haircut", "name": "Curly Haircut", "durationMin": 60, "price": 85, "includes": "A haircut for curly or textured hair."},
-    {"slug": "curly-haircut-and-styling", "name": "Curly Haircut & Styling", "durationMin": 90, "price": 110, "includes": "A curly haircut and styling."},
-    {"slug": "curly-hair-wash-and-style", "name": "Curly Hair Wash & Style", "durationMin": 60, "price": 65, "includes": "A wash and style for curly hair."},
-    {"slug": "curl-definition-treatment", "name": "Curl Definition Treatment", "durationMin": 45, "price": 55, "includes": "A treatment to define curls."},
-    {"slug": "hair-hydration-treatment", "name": "Hair Hydration Treatment", "durationMin": 45, "price": null, "includes": "A hydration treatment for curly hair."},
-    {"slug": "new-client-consult", "name": "New client? Start with a consult", "durationMin": 20, "price": null, "placeholder": true, "includes": "A short first conversation about your hair. Fer has not confirmed this visit yet."}
+    {
+      "slug": "curly-haircut",
+      "name": "Curly Haircut",
+      "durationMin": 60,
+      "price": 85,
+      "includes": "A haircut for curly or textured hair.",
+      "image": {
+        "example": true,
+        "src": "examples/cultural/cut-320.webp",
+        "width": 320,
+        "height": 320,
+        "alt": "Example photo. Curly hair being cut."
+      }
+    },
+    {
+      "slug": "curly-haircut-and-styling",
+      "name": "Curly Haircut & Styling",
+      "durationMin": 90,
+      "price": 110,
+      "includes": "A curly haircut and styling.",
+      "image": {
+        "example": true,
+        "src": "examples/cultural/style-320.webp",
+        "width": 320,
+        "height": 320,
+        "alt": "Example photo. Styled curly hair."
+      }
+    },
+    {
+      "slug": "curly-hair-wash-and-style",
+      "name": "Curly Hair Wash & Style",
+      "durationMin": 60,
+      "price": 65,
+      "includes": "A wash and style for curly hair.",
+      "image": {
+        "example": true,
+        "src": "examples/cultural/wash-320.webp",
+        "width": 320,
+        "height": 320,
+        "alt": "Example photo. Hair being washed."
+      }
+    },
+    {
+      "slug": "curl-definition-treatment",
+      "name": "Curl Definition Treatment",
+      "durationMin": 45,
+      "price": 55,
+      "includes": "A treatment to define curls.",
+      "image": {
+        "example": true,
+        "src": "examples/cultural/define-320.webp",
+        "width": 320,
+        "height": 320,
+        "alt": "Example photo. Curls being defined with a curling iron."
+      }
+    },
+    {
+      "slug": "hair-hydration-treatment",
+      "name": "Hair Hydration Treatment",
+      "durationMin": 45,
+      "price": null,
+      "includes": "A hydration treatment for curly hair.",
+      "image": {
+        "example": true,
+        "src": "examples/cultural/hydrate-320.webp",
+        "width": 320,
+        "height": 320,
+        "alt": "Example photo. Hair being styled in a salon."
+      }
+    },
+    {
+      "slug": "new-client-consult",
+      "name": "New client? Start with a consult",
+      "durationMin": 20,
+      "price": null,
+      "placeholder": true,
+      "includes": "A short first conversation about your hair. Fer has not confirmed this visit yet.",
+      "image": {
+        "example": true,
+        "src": "examples/cultural/consult-320.webp",
+        "width": 320,
+        "height": 320,
+        "alt": "Example photo. A salon portrait used as a consult example."
+      }
+    }
   ],
   "photos": {
     "alt": "Fer Cevallos, Cultural Hair Care",
@@ -130,5 +258,59 @@
     "Hair Hydration Treatment has no price in the source list.",
     "Booking URL was empty. Book now uses Suite Book at /book/cultural-hair-care.",
     "The headshot file also contained a price menu and extra services that are not in this list. That menu is cropped out of the photo used here."
+  ],
+  "privateSuite": true,
+  "heroService": "curly-haircut",
+  "hero": {
+    "example": true,
+    "src": "examples/cultural/hero-480.webp",
+    "width": 480,
+    "height": 300,
+    "alt": "Example photo. Curly hair in a salon chair.",
+    "sources": [
+      {
+        "src": "examples/cultural/hero-480.webp",
+        "w": 480
+      }
+    ]
+  },
+  "beforeAfter": {
+    "before": {
+      "example": true,
+      "src": "examples/cultural/before-360.webp",
+      "width": 360,
+      "height": 360,
+      "alt": "Example photo. Hair being washed, shown as a before example."
+    },
+    "after": {
+      "example": true,
+      "src": "examples/cultural/after-360.webp",
+      "width": 360,
+      "height": 360,
+      "alt": "Example photo. Finished curls, shown as an after example."
+    }
+  },
+  "gallery": [
+    {
+      "example": true,
+      "src": "examples/cultural/cut-320.webp",
+      "width": 320,
+      "height": 320,
+      "alt": "Example photo. Tight curls being styled."
+    },
+    {
+      "example": true,
+      "src": "examples/cultural/style-320.webp",
+      "width": 320,
+      "height": 320,
+      "alt": "Example photo. A person with long curly hair."
+    },
+    {
+      "example": true,
+      "src": "examples/cultural/wash-320.webp",
+      "width": 320,
+      "height": 320,
+      "alt": "Example photo. A salon wash."
+    }
   ]
 }

@@ -35,10 +35,10 @@ export function buildSite(config, mode) {
     files[`services/${service.slug}/index.html`] = page(site, service);
   }
   const copies = {};
-  if (site.photos.face) copies["assets/face.webp"] = site.photos.face;
-  if (site.photos.portraitSmall) copies["assets/portrait-640.webp"] = site.photos.portraitSmall;
-  else if (site.photos.portrait) copies["assets/portrait-640.webp"] = site.photos.portrait;
   if (site.icon) copies["assets/apple-touch-icon.png"] = site.icon;
+  for (const photo of [site.hero, site.beforeAfter.before, site.beforeAfter.after, ...site.gallery, ...site.services.map((service) => service.image)]) {
+    remember(copies, photo);
+  }
   const packed = { files, copies };
   assertClean(site, packed);
   return packed;
@@ -57,6 +57,7 @@ function normalize(config, mode) {
     price: service.price == null || service.price === "" ? null : Number(service.price),
     includes: String(service.includes || service.description || ""),
     placeholder: service.placeholder === true,
+    image: imageOf(service.image),
   }));
   const bookPath = `/book/${bookingSlug}`;
   return {
@@ -87,6 +88,15 @@ function normalize(config, mode) {
     })),
     firstVisit: String(config.firstVisit || "").trim(),
     firstVisitConfirmed: config.firstVisitConfirmed === true,
+    privateSuite: config.privateSuite === true,
+    licensed: config.licensed === true,
+    heroService: mustSlug(config.heroService || (services[0] && services[0].slug) || "visit", "hero service"),
+    hero: imageOf(config.hero),
+    beforeAfter: {
+      before: imageOf(config.beforeAfter && config.beforeAfter.before),
+      after: imageOf(config.beforeAfter && config.beforeAfter.after),
+    },
+    gallery: (config.gallery || []).map(imageOf).filter(Boolean),
     faq: (config.faq || []).slice(0, 4),
     photos: config.photos || {},
     colors: config.colors,
@@ -94,7 +104,6 @@ function normalize(config, mode) {
     logo: config.logo,
     layout: config.layout === "studio" ? "studio" : "editorial",
     line: String(config.line || ""),
-    licensed: String(config.licensed || "").trim(),
     parking: String(config.parking || "").trim(),
     reviewUrl: safeHttp(config.reviewUrl),
   };
@@ -125,14 +134,14 @@ ${site.noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta nam
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.businessName)}">
-${home && site.photos.face ? `<link rel="preload" as="image" href="${depth}assets/face.webp">\n` : ""}${home && site.photos.portraitSmall ? `<meta property="og:image" content="${esc(site.origin + "/assets/portrait-640.webp")}">\n` : ""}<meta name="twitter:card" content="summary">
+${home && site.hero ? `<link rel="preload" as="image" href="${depth}assets/${esc(site.hero.src)}" fetchpriority="high">\n` : ""}<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="theme-color" content="${esc(site.colors.accent)}">
 <link rel="icon" href="${depth}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${depth}assets/apple-touch-icon.png">
 <link rel="manifest" href="${depth}manifest.webmanifest">
-<link rel="stylesheet" href="${depth}assets/site.css">
+<style>${cssFor(site).replace(/<\/style/gi, "<\\/style")}</style>
 <script type="application/ld+json">
 ${JSON.stringify(home ? homeLd(site, canonical) : serviceLd(site, service, canonical)).replace(/</g, "\\u003c")}
 </script>
@@ -166,9 +175,10 @@ function header(site, depth) {
 }
 
 function homeBody(site) {
-  return `${work(site)}
-${reviews(site)}
-${who(site)}
+  const heroService = site.services.find((service) => service.slug === site.heroService) || site.services[0];
+  return `${hero(site, heroService)}
+${beforeAfter(site)}
+${gallery(site)}
 <section>
   <h2>Services</h2>
   ${picker(site)}
@@ -178,7 +188,6 @@ ${who(site)}
   <h2>Where</h2>
   <p>${esc(locationLine(site.suite))}.</p>
   ${site.parking ? `<p>${esc(site.parking)}</p>` : ""}
-  ${site.licensed ? `<p>${esc(site.licensed)}</p>` : ""}
   ${hoursTable(site)}
   <p><a class="btn btn-solid" href="${DIRECTIONS}">Directions</a></p>
   ${faqBlock(site)}
@@ -194,6 +203,40 @@ function serviceBody(site, service) {
   ${service.placeholder ? `<p class="note">Placeholder. ${esc(site.proName)} has not confirmed this visit yet.</p>` : ""}
   <p><a class="btn btn-solid" href="${esc(bookLink(site, service))}">Book</a></p>
 </header>`;
+}
+
+function hero(site, service) {
+  const trust = [
+    site.privateSuite ? "Private suite at Oh La La Salon & Studios." : "",
+    site.licensed ? "Licensed pro." : "",
+  ].filter(Boolean).join(" ");
+  return `<section class="hero">
+  ${frame(site.hero, "", true)}
+  <h1>${esc(site.proName)}</h1>
+  <p>${esc(site.line || site.bio)}</p>
+  ${trust ? `<p class="trust">${esc(trust)}</p>` : ""}
+  <p class="next" data-next="${esc(service.slug)}" data-hero> </p>
+  <p><a class="btn btn-solid" data-hero-book href="${esc(bookLink(site, service))}">Book now</a></p>
+</section>`;
+}
+
+function beforeAfter(site) {
+  const pair = site.beforeAfter;
+  if (!pair.before || !pair.after) return "";
+  return `<section>
+  <h2>Before and after</h2>
+  <p class="quiet">Example photos. Not this stylist's clients.</p>
+  <div class="pair-row">
+    <figure class="shot">${frame(pair.before, "", false)}<figcaption>Before${pair.before.example ? " · Example photo" : ""}</figcaption></figure>
+    <figure class="shot">${frame(pair.after, "", false)}<figcaption>After${pair.after.example ? " · Example photo" : ""}</figcaption></figure>
+  </div>
+</section>`;
+}
+
+function gallery(site) {
+  if (!site.gallery.length) return "";
+  const shots = site.gallery.map((photo) => `<figure class="shot">${frame(photo, "", false)}${photo.example ? "<figcaption>Example photo</figcaption>" : ""}</figure>`).join("");
+  return `<section><h2>More examples</h2><div class="iggrid">${shots}</div></section>`;
 }
 
 function work(site) {
@@ -246,6 +289,7 @@ function menu(site, withNext) {
       : "";
     const flag = service.placeholder ? `<p class="note">Not confirmed yet.</p>` : "";
     return `<article class="svc" id="${esc(service.slug)}">
+      ${service.image ? `<div class="svc-photo">${frame(service.image, "", false)}</div>` : ""}
       <h3>${esc(service.name)}</h3>
       <p class="meta">${esc(String(service.durationMin))} min${price}</p>
       <p>${esc(service.includes)}</p>
@@ -274,7 +318,7 @@ function faqBlock(site) {
 
 function bookBar(site) {
   const ig = site.socials.instagram ? `<a class="textlink" href="${esc(site.socials.instagram)}">Instagram</a>` : "";
-  return `<div class="bookbar">
+  return `<div class="bookbar" role="region" aria-label="Book">
   <a class="textlink" href="tel:${esc(site.phoneTel)}">Call</a>
   ${ig}
   <a class="btn btn-solid" href="${esc(site.bookBase)}">Book now</a>
@@ -300,6 +344,12 @@ function slotsScript(site) {
       .then(function(data){
         var slots=(data&&data.slots)||[];
         if(!slots.length) return;
+        if(node.hasAttribute("data-hero")){
+          node.textContent="Next open "+slots[0].label;
+          var book=document.querySelector("[data-hero-book]");
+          if(book) book.href=book.getAttribute("href")+"&start="+encodeURIComponent(slots[0].start);
+          return;
+        }
         node.textContent=slots.map(function(slot){return slot.label;}).join(" · ");
       }).catch(function(){});
   });
@@ -496,6 +546,51 @@ function favicon(site) {
 
 function flower(colors) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Petal mark"><rect width="64" height="64" rx="8" fill="${hex(colors.accent)}"/><g fill="${hex(colors.accentInk)}"><ellipse cx="32" cy="16" rx="7" ry="10"/><ellipse cx="46" cy="28" rx="7" ry="10" transform="rotate(72 46 28)"/><ellipse cx="40" cy="46" rx="7" ry="10" transform="rotate(144 40 46)"/><ellipse cx="24" cy="46" rx="7" ry="10" transform="rotate(216 24 46)"/><ellipse cx="18" cy="28" rx="7" ry="10" transform="rotate(288 18 28)"/></g><circle cx="32" cy="33" r="5" fill="#E4C27A"/></svg>`;
+}
+
+function imageOf(photo) {
+  if (!photo || !photo.src) return null;
+  const listed = Array.isArray(photo.sources) ? photo.sources.filter((item) => item && item.src && item.w) : [];
+  const base = listed.length ? listed : [{ src: photo.src, w: photo.width || 800 }];
+  const sources = [];
+  for (const item of base) {
+    if (String(item.src).endsWith(".webp")) {
+      sources.push({ src: String(item.src).replace(/\.webp$/, ".avif"), w: Number(item.w), type: "image/avif" });
+    }
+    sources.push({ src: String(item.src), w: Number(item.w), type: "image/webp" });
+  }
+  return {
+    src: String(photo.src),
+    width: Number(photo.width) || 0,
+    height: Number(photo.height) || 0,
+    alt: String(photo.alt || "Example photo"),
+    example: photo.example !== false,
+    sources,
+  };
+}
+
+function remember(copies, photo) {
+  if (!photo) return;
+  copies[`assets/${photo.src}`] = photo.src;
+  for (const source of photo.sources) copies[`assets/${source.src}`] = source.src;
+}
+
+function srcsetAttr(photo, depth) {
+  const items = photo.sources.length
+    ? photo.sources
+    : [{ src: photo.src, w: photo.width || 800 }];
+  return items.map((item) => `${depth}assets/${item.src} ${item.w}w`).join(", ");
+}
+
+function frame(photo, depth, eager) {
+  if (!photo) return "";
+  const sizes = eager ? "(min-width: 800px) 420px, 92vw" : "160px";
+  const avif = eager ? [] : photo.sources.filter((item) => item.type === "image/avif");
+  const webp = photo.sources.filter((item) => item.type !== "image/avif");
+  const loading = eager ? ' fetchpriority="high" decoding="sync"' : ' loading="lazy" decoding="async"';
+  const label = photo.example ? `<span class="ex">Example photo</span>` : "";
+  const source = avif.length ? `<source type="image/avif" srcset="${esc(srcsetAttr({ sources: avif, src: photo.src, width: photo.width }, depth))}" sizes="${sizes}">` : "";
+  return `<span class="frame">${label}<picture>${source}<img src="${depth}assets/${esc(photo.src)}" srcset="${esc(srcsetAttr({ sources: webp, src: photo.src, width: photo.width }, depth))}" sizes="${sizes}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}"${loading}></picture></span>`;
 }
 
 function clock(value) {

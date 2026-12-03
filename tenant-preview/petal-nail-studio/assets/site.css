@@ -248,6 +248,7 @@ details p { margin: 0 0 0.7rem; }
   position: fixed;
   left: 0; right: 0; bottom: 0;
   z-index: 20;
+  background: var(--bg);
   display: flex;
   gap: 0.45rem;
   align-items: center;
@@ -289,3 +290,25 @@ details p { margin: 0 0 0.7rem; }
   .bookbar, .demo-flag { display: none; }
   body { padding-bottom: 0; }
 }
+
+.hero { margin: 0.7rem 0 0.2rem; }
+.frame { position: relative; display: block; }
+.frame img { width: 100%; height: auto; display: block; border-radius: 16px; background: var(--soft); }
+.layout-studio .frame img { border-radius: 4px; }
+.ex {
+  position: absolute;
+  left: 0.4rem;
+  bottom: 0.4rem;
+  background: #1b1916;
+  color: #fff8f4;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+}
+.trust { font-weight: 600; }
+.svc { display: grid; grid-template-columns: 84px 1fr; column-gap: 0.7rem; }
+.svc-photo { grid-row: 1 / span 6; }
+.svc h3, .svc p, .svc .book { grid-column: 2; }
+.pair-row .frame img { border-radius: 12px; }

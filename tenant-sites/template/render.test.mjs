@@ -51,7 +51,10 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.match(preview.files["sitemap.xml"], /https:\/\/culturalhaircare-example.com\/services\/curly-haircut\//);
   assert.match(preview.files["index.html"], /FAQPage/);
   assert.match(preview.files["index.html"], /areaServed/);
-  assert.match(preview.files["index.html"], /Photos coming soon/);
+  assert.match(preview.files["index.html"], /Example photo/);
+  assert.match(preview.files["index.html"], /Private suite at Oh La La/);
+  assert.doesNotMatch(preview.files["index.html"], /Licensed pro/);
+  assert.match(preview.files["index.html"], /rel="preload" as="image"/);
   assert.match(preview.files["index.html"], /What do you want\?/);
   assert.match(preview.files["index.html"], /href="#curly-haircut"/);
   assert.match(preview.files["index.html"], /Not confirmed yet/);
@@ -75,6 +78,8 @@ test("petal nail studio is a different demo brand", () => {
   assert.equal(dollar.test(html), false);
   assert.equal(leasing.test(html), false);
   assert.match(html, /Demo site/);
+  assert.match(html, /Licensed pro/);
+  assert.match(html, /Private suite at Oh La La/);
   assert.match(html, /Suite 18/);
   assert.match(html, /NailSalon/);
   assert.doesNotMatch(html, /aggregateRating/);

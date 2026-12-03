@@ -19,7 +19,321 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<link rel="stylesheet" href="../../assets/site.css">
+<style>:root{
+  --bg:#F3F6F3;--ink:#12241C;--muted:#3E5348;
+  --line:#D5E0D8;--card:#FFFFFF;--soft:#E3EFE6;
+  --accent:#1C5C40;--accent-ink:#F4FBF6;
+  --bar:#12241C;--bar-ink:#F4FBF6;
+  --display:Gill Sans, Gill Sans MT, Trebuchet MS, Century Gothic, sans-serif;--body:Georgia, Iowan Old Style, Times New Roman, serif;
+}
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.05rem;
+  line-height: 1.45;
+  padding-bottom: 5.4rem;
+}
+
+img, svg { max-width: 100%; height: auto; }
+
+a { color: var(--accent); }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 0.6rem;
+  top: -4rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0.55rem 0.8rem;
+  z-index: 30;
+}
+
+.skip:focus { top: 0.6rem; }
+
+.demo-flag {
+  margin: 0;
+  padding: 0.55rem 1rem;
+  background: #10281c;
+  color: #f4fbf6;
+  font-family: var(--display);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.65rem 1rem;
+  background: var(--bar);
+  color: var(--bar-ink);
+}
+
+.brand {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+}
+
+.brand-copy { display: flex; flex-direction: column; line-height: 1.05; }
+
+.brand-kicker,
+.brand-main,
+h1, h2, h3 { font-family: var(--display); font-weight: 600; }
+
+.brand-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.brand-main { font-size: 1.2rem; }
+
+.mark { width: 40px; height: 40px; flex: none; }
+.mark svg, .face svg { width: 100%; height: auto; display: block; }
+
+.top .btn-book { display: none; margin-left: auto; }
+
+.layout-studio .top .btn-solid {
+  background: var(--accent-ink);
+  color: var(--bar);
+  border-color: var(--accent-ink);
+}
+
+.btn {
+  min-height: 48px;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--body);
+}
+
+.layout-studio .btn,
+.layout-studio .slot,
+.layout-studio .svc,
+.layout-studio .tile { border-radius: 4px; }
+
+.btn-solid { background: var(--accent); color: var(--accent-ink); }
+.btn-ghost { background: transparent; color: var(--ink); }
+
+.wrap { width: min(760px, calc(100% - 1.6rem)); margin: 0 auto; }
+
+main { padding: 0.4rem 0 1.2rem; }
+
+h1 {
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  line-height: 1;
+  margin: 0.15rem 0 0.35rem;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin: 0 0 0.55rem;
+}
+
+.pairs {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.8rem 0 0.2rem;
+}
+
+.pair { margin: 0; }
+
+.pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+
+.slot {
+  min-height: 132px;
+  border: 1px dashed var(--muted);
+  border-radius: 16px;
+  background: var(--soft);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 0.6rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.pair figcaption {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.reviews { margin: 0.8rem 0 0; }
+.reviews p { margin: 0.25rem 0; }
+
+.who {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0.9rem 0 0.2rem;
+}
+
+.face {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--soft);
+}
+
+.face img { width: 100%; height: 100%; object-fit: cover; }
+
+.who p { margin: 0; }
+
+.ask { margin: 0 0 0.4rem; font-family: var(--display); }
+.picker { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.7rem; }
+.picker a {
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+}
+.layout-studio .picker a { border-radius: 4px; }
+.menu { display: grid; gap: 0.55rem; }
+
+.svc {
+  border-top: 1px solid var(--line);
+  padding: 0.75rem 0 0.2rem;
+  scroll-margin-top: 0.75rem;
+  scroll-margin-bottom: 5.5rem;
+  animation: rise 0.45s ease both;
+}
+.iggrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+.iggrid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--soft); }
+
+.layout-studio .svc {
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 0.8rem;
+  border-radius: 4px;
+}
+
+.svc h3 { margin: 0; font-size: 1.2rem; }
+.svc .meta, .quiet { color: var(--muted); margin: 0.15rem 0; }
+.svc .book { margin-top: 0.35rem; }
+.next { min-height: 1.2em; margin: 0.3rem 0 0; color: var(--muted); font-size: 0.92rem; }
+.note { font-size: 0.9rem; }
+
+.where { margin: 1rem 0; }
+.where p { margin: 0.35rem 0; }
+
+.hours { width: 100%; border-collapse: collapse; }
+.hours th, .hours td {
+  text-align: left;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+}
+.hours th { width: 42%; font-family: var(--display); }
+
+.ig { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0.8rem 0 0.2rem; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; width: min(100%, 280px); }
+.tile {
+  aspect-ratio: 1;
+  background: var(--soft);
+  border-radius: 8px;
+}
+
+details { border-top: 1px solid var(--line); margin-top: 0.6rem; }
+summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-family: var(--display); }
+details p { margin: 0 0 0.7rem; }
+
+.bookbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 20;
+  background: var(--bg);
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  padding: 0.5rem 0.7rem calc(0.5rem + env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.bookbar .btn-solid { flex: 1; }
+.bookbar .textlink { min-height: 44px; display: inline-flex; align-items: center; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc { animation: none; }
+}
+
+@media (min-width: 800px) {
+  body { padding-bottom: 0; }
+  .top .btn-book { display: inline-flex; }
+  .bookbar { display: none; }
+  .pairs { grid-template-columns: 1fr 1fr; }
+}
+
+@media print {
+  .bookbar, .demo-flag { display: none; }
+  body { padding-bottom: 0; }
+}
+
+.hero { margin: 0.7rem 0 0.2rem; }
+.frame { position: relative; display: block; }
+.frame img { width: 100%; height: auto; display: block; border-radius: 16px; background: var(--soft); }
+.layout-studio .frame img { border-radius: 4px; }
+.ex {
+  position: absolute;
+  left: 0.4rem;
+  bottom: 0.4rem;
+  background: #1b1916;
+  color: #fff8f4;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+}
+.trust { font-weight: 600; }
+.svc { display: grid; grid-template-columns: 84px 1fr; column-gap: 0.7rem; }
+.svc-photo { grid-row: 1 / span 6; }
+.svc h3, .svc p, .svc .book { grid-column: 2; }
+.pair-row .frame img { border-radius: 12px; }
+</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":["NailSalon","BeautySalon","LocalBusiness"],"@id":"https://petalnails-example.com/#business","name":"Petal Nail Studio","url":"https://petalnails-example.com/","description":"Nina Cho is a made-up nail pro for this demo. English.","telephone":"+18435550144","email":"hello@petalnails-example.com","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd, Suite 18","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":32.958014,"longitude":-80.15923},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"16:00"}],"areaServed":[{"@type":"City","name":"Summerville"},{"@type":"City","name":"Ladson"},{"@type":"City","name":"North Charleston"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel manicure","description":"Demo service. Gel color on the nails."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel pedicure","description":"Demo service. Gel color on the toes."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel removal","description":"Demo service. Gel taken off."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Nail art","description":"Demo service. Art on a set."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"New client? Start with a consult","description":"Demo service. A short first visit in this made-up menu."}}]},"containedInPlace":{"@type":"HealthAndBeautyBusiness","name":"Oh La La Salon & Studios","url":"https://ohlalasalonstudio.com/","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"}},"sameAs":["https://www.instagram.com/petalnails.example"]},{"@type":"WebPage","url":"https://petalnails-example.com/services/gel-pedicure/","name":"Gel pedicure","description":"Demo service. Gel color on the toes.","about":{"@type":"Service","name":"Gel pedicure","description":"Demo service. Gel color on the toes.","duration":"PT75M","provider":{"@id":"https://petalnails-example.com/#business"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel pedicure","description":"Demo service. Gel color on the toes.","duration":"PT75M","provider":{"@id":"https://petalnails-example.com/#business"}}}]}
 </script>
@@ -45,7 +359,7 @@
 </header>
 </div>
 </main>
-<div class="bookbar">
+<div class="bookbar" role="region" aria-label="Book">
   <a class="textlink" href="tel:+18435550144">Call</a>
   <a class="textlink" href="https://www.instagram.com/petalnails.example">Instagram</a>
   <a class="btn btn-solid" href="/book/petal-nail-studio">Book now</a>

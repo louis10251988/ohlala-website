@@ -11,15 +11,27 @@
   "showPrices": false,
   "line": "Nina Cho is a made-up nail pro for this demo. English.",
   "goals": [
-    {"label": "Manicure", "service": "gel-manicure"},
-    {"label": "Pedicure", "service": "gel-pedicure"},
-    {"label": "Nail art", "service": "nail-art"},
-    {"label": "Not sure", "service": "new-client-consult"}
+    {
+      "label": "Manicure",
+      "service": "gel-manicure"
+    },
+    {
+      "label": "Pedicure",
+      "service": "gel-pedicure"
+    },
+    {
+      "label": "Nail art",
+      "service": "nail-art"
+    },
+    {
+      "label": "Not sure",
+      "service": "new-client-consult"
+    }
   ],
   "firstVisit": "Demo note. A first visit here is the consult in this made-up menu.",
   "firstVisitConfirmed": true,
   "instagramPosts": [],
-  "licensed": "",
+  "licensed": true,
   "parking": "",
   "reviewUrl": "",
   "colorsPlaceholder": false,
@@ -43,7 +55,10 @@
   "logo": {
     "type": "mark",
     "placeholder": false,
-    "lines": ["Petal", "Nail Studio"]
+    "lines": [
+      "Petal",
+      "Nail Studio"
+    ]
   },
   "phone": "(843) 555-0144",
   "phoneTel": "+18435550144",
@@ -54,23 +69,120 @@
   "domain": "petalnails-example.com",
   "bookingSlug": "petal-nail-studio",
   "acceptingNewClients": true,
-  "languages": ["English"],
-  "payments": ["Card"],
+  "languages": [
+    "English"
+  ],
+  "payments": [
+    "Card"
+  ],
   "hours": [
-    {"day": "Monday", "opens": "", "closes": ""},
-    {"day": "Tuesday", "opens": "10:00", "closes": "19:00"},
-    {"day": "Wednesday", "opens": "10:00", "closes": "19:00"},
-    {"day": "Thursday", "opens": "10:00", "closes": "19:00"},
-    {"day": "Friday", "opens": "10:00", "closes": "19:00"},
-    {"day": "Saturday", "opens": "09:00", "closes": "16:00"},
-    {"day": "Sunday", "opens": "", "closes": ""}
+    {
+      "day": "Monday",
+      "opens": "",
+      "closes": ""
+    },
+    {
+      "day": "Tuesday",
+      "opens": "10:00",
+      "closes": "19:00"
+    },
+    {
+      "day": "Wednesday",
+      "opens": "10:00",
+      "closes": "19:00"
+    },
+    {
+      "day": "Thursday",
+      "opens": "10:00",
+      "closes": "19:00"
+    },
+    {
+      "day": "Friday",
+      "opens": "10:00",
+      "closes": "19:00"
+    },
+    {
+      "day": "Saturday",
+      "opens": "09:00",
+      "closes": "16:00"
+    },
+    {
+      "day": "Sunday",
+      "opens": "",
+      "closes": ""
+    }
   ],
   "services": [
-    {"slug": "gel-manicure", "name": "Gel manicure", "durationMin": 60, "price": 48, "includes": "Demo service. Gel color on the nails."},
-    {"slug": "gel-pedicure", "name": "Gel pedicure", "durationMin": 75, "price": 62, "includes": "Demo service. Gel color on the toes."},
-    {"slug": "gel-removal", "name": "Gel removal", "durationMin": 30, "price": 15, "includes": "Demo service. Gel taken off."},
-    {"slug": "nail-art", "name": "Nail art", "durationMin": 45, "price": 25, "includes": "Demo service. Art on a set."},
-    {"slug": "new-client-consult", "name": "New client? Start with a consult", "durationMin": 20, "price": null, "includes": "Demo service. A short first visit in this made-up menu."}
+    {
+      "slug": "gel-manicure",
+      "name": "Gel manicure",
+      "durationMin": 60,
+      "price": 48,
+      "includes": "Demo service. Gel color on the nails.",
+      "image": {
+        "example": true,
+        "src": "examples/petal/mani-320.webp",
+        "width": 320,
+        "height": 320,
+        "alt": "Example photo. A gel manicure."
+      }
+    },
+    {
+      "slug": "gel-pedicure",
+      "name": "Gel pedicure",
+      "durationMin": 75,
+      "price": 62,
+      "includes": "Demo service. Gel color on the toes.",
+      "image": {
+        "example": true,
+        "src": "examples/petal/pedi-320.webp",
+        "width": 320,
+        "height": 320,
+        "alt": "Example photo. Polish on fingers and toes."
+      }
+    },
+    {
+      "slug": "gel-removal",
+      "name": "Gel removal",
+      "durationMin": 30,
+      "price": 15,
+      "includes": "Demo service. Gel taken off.",
+      "image": {
+        "example": true,
+        "src": "examples/petal/removal-320.webp",
+        "width": 320,
+        "height": 320,
+        "alt": "Example photo. Nails being filed."
+      }
+    },
+    {
+      "slug": "nail-art",
+      "name": "Nail art",
+      "durationMin": 45,
+      "price": 25,
+      "includes": "Demo service. Art on a set.",
+      "image": {
+        "example": true,
+        "src": "examples/petal/art-320.webp",
+        "width": 320,
+        "height": 320,
+        "alt": "Example photo. Painted nails."
+      }
+    },
+    {
+      "slug": "new-client-consult",
+      "name": "New client? Start with a consult",
+      "durationMin": 20,
+      "price": null,
+      "includes": "Demo service. A short first visit in this made-up menu.",
+      "image": {
+        "example": true,
+        "src": "examples/petal/consult-320.webp",
+        "width": 320,
+        "height": 320,
+        "alt": "Example photo. Choosing a nail color."
+      }
+    }
   ],
   "photos": {
     "alt": "",
@@ -108,5 +220,59 @@
     "The made-up suite number is 18, located inside Oh La La Salon & Studios, 4498 Ladson Rd, Summerville SC.",
     "The demo lists card as the payment method. No charge is taken on this preview."
   ],
-  "placeholders": []
+  "placeholders": [],
+  "privateSuite": true,
+  "heroService": "gel-manicure",
+  "hero": {
+    "example": true,
+    "src": "examples/petal/hero-480.webp",
+    "width": 480,
+    "height": 300,
+    "alt": "Example photo. Finished nail color.",
+    "sources": [
+      {
+        "src": "examples/petal/hero-480.webp",
+        "w": 480
+      }
+    ]
+  },
+  "beforeAfter": {
+    "before": {
+      "example": true,
+      "src": "examples/petal/before-360.webp",
+      "width": 360,
+      "height": 360,
+      "alt": "Example photo. Nails being filed, shown as a before example."
+    },
+    "after": {
+      "example": true,
+      "src": "examples/petal/after-360.webp",
+      "width": 360,
+      "height": 360,
+      "alt": "Example photo. Finished nail color, shown as an after example."
+    }
+  },
+  "gallery": [
+    {
+      "example": true,
+      "src": "examples/petal/mani-320.webp",
+      "width": 320,
+      "height": 320,
+      "alt": "Example photo. Gel polish being applied."
+    },
+    {
+      "example": true,
+      "src": "examples/petal/pedi-320.webp",
+      "width": 320,
+      "height": 320,
+      "alt": "Example photo. A manicure and pedicure."
+    },
+    {
+      "example": true,
+      "src": "examples/petal/swatch-320.webp",
+      "width": 320,
+      "height": 320,
+      "alt": "Example photo. Nail color swatches."
+    }
+  ]
 }
