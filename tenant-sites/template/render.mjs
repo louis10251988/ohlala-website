@@ -188,9 +188,11 @@ ${gallery(site)}
 <section class="where">
   <h2>Where</h2>
   <p>${esc(locationLine(site.suite))}.</p>
+  ${site.privateSuite ? "<p>Private suite at Oh La La Salon &amp; Studios.</p>" : ""}
+  ${site.licensed ? "<p>Licensed pro.</p>" : ""}
   ${site.parking ? `<p>${esc(site.parking)}</p>` : ""}
   ${hoursTable(site)}
-  <p id="directions"><a class="btn btn-solid" href="${DIRECTIONS}">Directions</a></p>
+  <p id="directions"><a href="${DIRECTIONS}">Directions</a></p>
   ${faqBlock(site)}
 </section>
 <p class="sr-only" id="quick-facts">${esc(quickFacts(site))}</p>`;
@@ -199,25 +201,21 @@ ${gallery(site)}
 function serviceBody(site, service) {
   return `<header>
   <h1>${esc(service.name)}</h1>
-  <p>${esc(service.includes)}</p>
+  <p>${esc(visitorText(service.includes))}</p>
   <p>${esc(String(service.durationMin))} minutes. ${esc(locationLine(site.suite))}.</p>
-  ${service.placeholder ? `<p class="note">Placeholder. ${esc(site.proName)} has not confirmed this visit yet.</p>` : ""}
+  ${service.placeholder ? `<p class="note draft" hidden>Not confirmed yet.</p>` : ""}
   <p><a class="btn btn-solid" href="${esc(bookLink(site, service))}">Book</a></p>
 </header>`;
 }
 
 function hero(site, service) {
-  const trust = [
-    site.privateSuite ? "Private suite at Oh La La Salon & Studios." : "",
-    site.licensed ? "Licensed pro." : "",
-  ].filter(Boolean).join(" ");
   return `<section class="hero">
   ${frame(site.hero, "", true)}
-  <h1>${esc(site.proName)}</h1>
-  <p>${esc(site.line || site.bio)}</p>
-  ${trust ? `<p class="trust">${esc(trust)}</p>` : ""}
-  <p class="next" data-next="${esc(service.slug)}" data-hero> </p>
-  <p><a class="btn btn-solid" data-hero-book href="${esc(bookLink(site, service))}">Book now</a></p>
+  <div class="hero-copy">
+    <h1>${esc(site.proName)}</h1>
+    <p>${esc(site.line || site.bio)}</p>
+    <p><a class="btn btn-solid" data-hero-book href="${esc(bookLink(site, service))}">Book now</a></p>
+  </div>
 </section>`;
 }
 
