@@ -124,15 +124,20 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; }
   overflow: visible;
 }
 
-.topbar-book {
+.topbar-book.btn {
   display: inline-grid;
   place-items: center;
-  flex: none;
+  flex: 0 0 auto;
+  width: max-content;
+  align-self: center;
   min-height: 36px;
   padding: 0.25rem 0.7rem;
   font-size: 0.85rem;
 }
 .topbar-book > span { grid-area: 1 / 1; white-space: nowrap; }
+@media (max-width: 799px) {
+  .topbar-book.btn { display: none; }
+}
 .js .bar-book {
   visibility: hidden;
   opacity: 0;
