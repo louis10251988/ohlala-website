@@ -536,41 +536,63 @@ a.pill-cta,a.pill-cta:link,a.pill-cta:visited,a.pill-cta:hover{text-decoration:n
 .studio-where{color:var(--muted)}
 .studio-facts{display:grid;gap:20px;margin-top:36px}
 .studio-facts h2{font-size:22px;margin-bottom:8px}
-.tenant-hero{background:linear-gradient(#F8EBE6,#FDFAF8);padding:20px 0 12px}
-.tenant-hero-in{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;justify-items:center;text-align:center}
-.tenant-photo{width:min(196px,54vw);aspect-ratio:1;border-radius:28px;overflow:hidden;background:var(--blush);display:grid;place-items:center;border:6px solid #fff;box-shadow:0 10px 28px rgba(93,26,58,.14)}
+.tenant-shell{--serif:'Playfair Display',Georgia,serif}
+.tenant-shell[data-style="editorial"]{--serif:'Cormorant Garamond',Georgia,serif}
+.tenant-shell[data-style="modern"]{--serif:Outfit,var(--sans);--sans:Outfit,system-ui,sans-serif}
+.tenant-shell[data-style="soft"]{--serif:Fraunces,Georgia,serif}
+.tenant-shell .btn-primary{color:var(--pro-on,#fff)}
+.tenant-shell .btn-primary:hover{color:var(--pro-on,#fff)}
+.tenant-cover{position:relative;height:188px;background:linear-gradient(145deg,var(--burgundy),var(--deep) 62%,var(--blush));overflow:hidden}
+.tenant-cover-img{width:100%;height:100%;object-fit:cover;max-width:none}
+.tenant-hero{background:transparent;padding:0 0 8px;position:relative}
+.tenant-hero-in{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;justify-items:center;text-align:center}
+.tenant-photo{width:min(168px,46vw);aspect-ratio:1;margin-top:-64px;border-radius:28px;overflow:hidden;background:var(--blush);display:grid;place-items:center;border:6px solid #fff;box-shadow:0 12px 32px rgba(42,23,32,.16)}
 .tenant-photo img{width:100%;height:100%;object-fit:cover;border-radius:22px;aspect-ratio:auto;max-width:none}
 .tenant-initials{font-family:var(--serif);font-size:64px;color:var(--burgundy)}
 .tenant-id{min-width:0;width:100%}
+.tenant-logo{display:flex;justify-content:center;margin:0 0 8px}
+.tenant-logo img{height:48px;width:auto;max-width:200px;object-fit:contain}
 .tenant-specialty{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--burgundy)}
 .tenant-id h1{font-size:clamp(32px, 9vw, 40px);line-height:1.1;margin:0}
+.tenant-tagline{margin:8px 0 0;font-family:var(--serif);font-size:clamp(20px, 5vw, 26px);line-height:1.25;color:var(--ink)}
 .tenant-kicker{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:10px 0 0;color:var(--ink);font-weight:700}
 .tenant-suite-badge{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;background:#fff;color:var(--burgundy);border:1.5px solid var(--burgundy)}
 .tenant-city{margin:6px 0 0;color:var(--muted)}
 .tenant-accept{display:inline-flex;align-items:center;min-height:32px;margin-top:10px;padding:0 12px;border-radius:999px;background:#e5f4e8;color:#1d6b32;font-weight:700}
 .tenant-sample{font-size:16px;color:var(--muted)}
-.tenant-actions{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:8px;width:100%;max-width:100%;min-width:0;margin:16px 0 0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.tenant-actions{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px;width:100%;max-width:100%;min-width:0;margin:16px 0 0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
 .tenant-actions .tenant-action{position:relative;flex:0 0 auto;min-height:44px;min-width:44px;white-space:nowrap}
 .tenant-actions .btn-primary{min-width:0;padding:0 16px}
 .tenant-action-icon{width:22px;height:22px;flex:none}
 .tenant-actions .tenant-action:not(.btn-primary){width:44px;height:44px;padding:0;border-radius:12px}
 .tenant-actions .tenant-share-btn{min-height:44px}
 .tenant-actions .tenant-action:not(.btn-primary) .tenant-action-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
-@media(min-width:700px){
-  .tenant-actions{overflow:visible}
-}
+.tenant-jump{display:flex;gap:8px;width:100%;margin-top:14px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.tenant-jump a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--burgundy);background:#fff;color:var(--burgundy);font-weight:700;font-size:15px;text-decoration:none}
+.tenant-jump a:focus-visible{outline:3px solid var(--burgundy);outline-offset:2px}
 .tenant-body{padding-bottom:28px}
-.tenant-block{margin-top:28px}
-.tenant-block h2{font-size:clamp(24px, 6vw, 28px);margin-bottom:10px}
-.tenant-bio p{font-size:18px;max-width:42rem}
+.tenant-block{margin-top:32px}
+.tenant-block h2{font-size:clamp(26px, 6vw, 34px);margin-bottom:10px}
+.tenant-bio p,.tenant-block > p{font-size:17px;max-width:42rem}
+.tenant-bio a,.tenant-block a{color:var(--burgundy)}
 .tenant-hours,.tenant-trust{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.tenant-hours li,.tenant-trust li{padding:10px 0;border-bottom:1px solid rgba(93,26,58,.12);font-size:16px}
-.tenant-services{list-style:none;padding:0;margin:0;display:grid}
-.tenant-services li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid rgba(93,26,58,.12);min-height:48px}
+.tenant-hours li,.tenant-trust li{padding:12px 14px;border:1px solid color-mix(in srgb, var(--burgundy) 14%, transparent);border-radius:12px;background:#fff;font-size:16px}
+.tenant-services{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.tenant-services li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:14px 16px;min-height:52px;background:#fff;border:1px solid color-mix(in srgb, var(--burgundy) 16%, transparent);border-radius:16px}
 .tenant-svc-name{font-weight:700;min-width:0}
 .tenant-svc-time{color:var(--muted);white-space:nowrap}
+.tenant-bookline{margin-top:14px}
+.tenant-bookline a{font-weight:700}
 .tenant-gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tenant-gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:var(--blush);max-width:none}
+.tenant-gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:var(--blush);max-width:none}
+.tenant-quotes{display:grid;gap:12px}
+.tenant-quote{margin:0;padding:16px 18px;background:#fff;border-radius:16px;border-left:4px solid var(--burgundy)}
+.tenant-quote blockquote{font-family:var(--serif);font-size:clamp(20px, 5vw, 26px);line-height:1.3;color:var(--ink)}
+.tenant-quote figcaption{margin-top:10px;font-weight:700;color:var(--muted)}
+.tenant-faq details{border-bottom:1px solid color-mix(in srgb, var(--burgundy) 16%, transparent)}
+.tenant-faq summary{display:flex;align-items:center;min-height:48px;font-weight:700;cursor:pointer}
+.tenant-faq summary:focus-visible{outline:3px solid var(--burgundy);outline-offset:2px}
+.tenant-faq details p{margin:0 0 14px;max-width:42rem}
 .tenant-place{font-weight:700;color:var(--burgundy)}
 .tenant-back{margin-top:8px}
 .tenant-back a,.tenant-rent a,.pro-page p a{display:inline-flex;align-items:center;min-height:44px;color:var(--burgundy);font-weight:700}
@@ -585,25 +607,32 @@ a.pill-cta,a.pill-cta:link,a.pill-cta:visited,a.pill-cta:hover{text-decoration:n
 .tenant-open,.tenant-closed{display:inline-flex;align-items:center;min-height:32px;margin-left:8px;padding:0 12px;border-radius:999px;font-family:var(--sans);font-size:16px;font-weight:700;vertical-align:middle}
 .tenant-open{background:#e5f4e8;color:#1d6b32}
 .tenant-closed{background:#fdecef;color:var(--burgundy)}
-.tenant-shot{padding:0;border:0;background:transparent;border-radius:14px;cursor:pointer;min-height:44px}
+.tenant-shot{padding:0;border:0;background:transparent;border-radius:16px;cursor:pointer;min-height:44px}
 .tenant-shot:focus-visible{outline:3px solid var(--burgundy);outline-offset:2px}
 .tenant-light{border:0;padding:0;background:transparent;max-width:min(92vw,720px)}
 .tenant-light::backdrop{background:rgba(42,23,32,.72)}
 .tenant-light img{width:100%;height:auto;border-radius:12px;background:#fff}
 .tenant-light-x{min-height:48px;margin-bottom:8px;border:0;border-radius:999px;padding:0 16px;background:#fff;color:var(--burgundy);font:700 16px var(--sans)}
-.tenant-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;align-items:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--cream);border-top:1px solid rgba(93,26,58,.16)}
+.tenant-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;align-items:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid color-mix(in srgb, var(--burgundy) 18%, transparent)}
 .tenant-bar .btn{width:100%;min-height:48px}
-.tenant-page{padding-bottom:88px}
+.tenant-shell.has-book{padding-bottom:88px}
+.tenant-shell[data-style="soft"] .tenant-photo,
+.tenant-shell[data-style="soft"] .tenant-services li,
+.tenant-shell[data-style="soft"] .tenant-quote,
+.tenant-shell[data-style="soft"] .tenant-gallery img{border-radius:28px}
 @media(min-width:800px){
   .tenant-bar{display:none}
-  .tenant-page{padding-bottom:0}
-  .tenant-hero{padding:36px 0 12px}
-  .tenant-hero-in{grid-template-columns:280px minmax(0,1fr);justify-items:start;text-align:left;align-items:center;gap:36px}
-  .tenant-photo{width:280px}
-  .tenant-id h1{font-size:48px}
-  .tenant-kicker{justify-content:flex-start}
-  .tenant-actions{margin-left:0;margin-right:0}
+  .tenant-shell.has-book{padding-bottom:0}
+  .tenant-cover{height:340px}
+  .tenant-hero{padding:0 0 12px}
+  .tenant-hero-in{grid-template-columns:280px minmax(0,1fr);justify-items:start;text-align:left;align-items:start;gap:36px}
+  .tenant-photo{width:280px;margin-top:-132px}
+  .tenant-logo{justify-content:flex-start}
+  .tenant-id h1{font-size:52px}
+  .tenant-kicker,.tenant-jump{justify-content:flex-start}
+  .tenant-actions{justify-content:flex-start;margin-left:0;margin-right:0;overflow:visible}
   .tenant-gallery{grid-template-columns:1fr 1fr 1fr}
+  .tenant-quotes{grid-template-columns:1fr 1fr}
   .pro-tile{grid-template-columns:88px minmax(0,1fr) auto}
   .pro-tile .avatar,.pro-tile .mono{width:88px;height:88px;font-size:28px}
   .pro-tile .book-mini{grid-column:auto;width:auto}

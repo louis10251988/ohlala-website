@@ -6,7 +6,7 @@
 <title>Join the directory | Oh La La Salon &amp; Studios</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Oh La La tenants can submit a directory profile. It stays pending until we review it.">
-<link rel="stylesheet" href="/styles.css?v=20261203b">
+<link rel="stylesheet" href="/styles.css?v=20261203c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -67,7 +67,7 @@
           <ul class="type-menu" id="typeMenu" role="listbox" aria-multiselectable="true" hidden></ul>
           <p class="join-note" id="typeHint">You can choose more than one.</p>
         </div>
-        <div class="fg"><label for="services">Services (optional)</label><textarea id="services" name="services" placeholder="One per line: Name · duration&#10;Balayage · 2.5 hr"></textarea></div>
+        <div class="fg"><label for="services">Services (optional)</label><textarea id="services" name="services" placeholder="One per line: Name · duration&#10;Balayage · 2.5 hr"></textarea><p class="join-note">Leave prices off. The website does not show prices.</p></div>
         <div class="fg"><label for="bio">Bio <span id="bioCount">0 / 600</span></label><textarea id="bio" name="bio" maxlength="600"></textarea></div>
         <fieldset class="hours-grid">
           <legend>Weekly hours</legend>
@@ -84,6 +84,18 @@
         <div class="fg"><label for="tiktok">TikTok</label><input id="tiktok" name="tiktok"></div>
         <div class="fg"><label for="facebook">Facebook</label><input id="facebook" name="facebook"></div>
         <div class="fg"><label for="web">Website</label><input id="web" name="web" type="url" placeholder="https://"></div>
+        <p class="join-note">Brand, optional. Leave these blank and the page still looks finished.</p>
+        <div class="fg"><label for="tagline">Tagline (optional)</label><input id="tagline" name="tagline" maxlength="140"></div>
+        <div class="fg"><label for="logo">Logo URL (optional)</label><input id="logo" name="logo" type="url" placeholder="https://"></div>
+        <div class="fg"><label for="cover">Cover photo URL (optional)</label><input id="cover" name="cover" type="url" placeholder="https://"></div>
+        <div class="fg"><label for="primaryColor">Brand color (optional)</label><input id="primaryColor" name="primaryColor" placeholder="#5D1A3A" maxlength="7" spellcheck="false"></div>
+        <div class="fg"><label for="accentColor">Accent color (optional)</label><input id="accentColor" name="accentColor" placeholder="#E8B4A8" maxlength="7" spellcheck="false"></div>
+        <div class="fg"><label for="style">Style (optional)</label><select id="style" name="style"><option value="">Classic</option><option>Editorial</option><option>Modern</option><option>Soft</option></select></div>
+        <div class="fg"><label for="specialties">Specialties (optional)</label><textarea id="specialties" name="specialties" placeholder="One per line"></textarea></div>
+        <div class="fg"><label for="reviews">Reviews (optional)</label><textarea id="reviews" name="reviews" placeholder="One per line: Quote | Client first name"></textarea></div>
+        <div class="fg"><label for="faq">FAQ (optional)</label><textarea id="faq" name="faq" placeholder="One per line: Question | Answer"></textarea></div>
+        <div class="fg"><label for="seoTitle">Page title (optional)</label><input id="seoTitle" name="seoTitle" maxlength="110"></div>
+        <div class="fg"><label for="seoDescription">Page description (optional)</label><textarea id="seoDescription" name="seoDescription" maxlength="160"></textarea></div>
         <fieldset class="checks">
           <legend>Languages</legend>
           <label><input type="checkbox" name="languages" value="English"> English</label>
@@ -262,7 +274,7 @@ document.getElementById('joinForm').addEventListener('submit',async e=>{
     services:f.services.value.split('\n').map(line=>{
       const parts=line.split('·').map(s=>s.trim());
       if(!parts[0]) return null;
-      return {name:parts[0], duration:parts[1]||'', price:parts[2]||''};
+      return {name:parts[0], duration:parts[1]||''};
     }).filter(Boolean),
     bio:f.bio.value.trim(),
     hours,
@@ -271,6 +283,17 @@ document.getElementById('joinForm').addEventListener('submit',async e=>{
     tiktok:f.tiktok.value.trim(),
     facebook:f.facebook.value.trim(),
     web:f.web.value.trim(),
+    tagline:f.tagline.value.trim(),
+    logo:f.logo.value.trim(),
+    cover:f.cover.value.trim(),
+    primaryColor:f.primaryColor.value.trim(),
+    accentColor:f.accentColor.value.trim(),
+    style:document.getElementById('style').value,
+    specialties:f.specialties.value.trim(),
+    reviews:f.reviews.value.trim(),
+    faq:f.faq.value.trim(),
+    seoTitle:f.seoTitle.value.trim(),
+    seoDescription:f.seoDescription.value.trim(),
     languages:vals('languages'),
     payments:vals('payments'),
     accepting:f.accepting.checked,

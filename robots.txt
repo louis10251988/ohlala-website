@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ohlalasalonstudio.com/sitemap.xml
+
+# Facts for answer engines: https://ohlalasalonstudio.com/llms.txt

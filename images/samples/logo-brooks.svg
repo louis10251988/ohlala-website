@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" role="img">
+  <title>Brooks Color Room</title>
+  <circle cx="28" cy="28" r="20" fill="none" stroke="#5D1A3A" stroke-width="1.5"/>
+  <text x="28" y="33" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#5D1A3A">BC</text>
+  <text x="58" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#5D1A3A">Brooks</text>
+  <text x="58" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="10" letter-spacing="2.2" fill="#5D1A3A">COLOR ROOM</text>
+</svg>

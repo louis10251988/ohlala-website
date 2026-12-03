@@ -27,6 +27,17 @@
  *   Payments                 multi_select
  *   Accepting New Clients    checkbox
  *   Photo URL                url (a pasted link, or the stable /headshots address after a file upload)
+ *   Logo URL                 url (optional)
+ *   Cover photo              url (optional)
+ *   Primary color            rich_text (optional hex)
+ *   Accent color             rich_text (optional hex)
+ *   Style                    select (optional: Classic, Editorial, Modern, Soft)
+ *   Tagline                  rich_text (optional)
+ *   Specialties              rich_text (optional, one per line)
+ *   Reviews                  rich_text (optional, Quote | Name)
+ *   FAQ                      rich_text (optional, Question | Answer)
+ *   SEO title                rich_text (optional)
+ *   SEO description          rich_text (optional)
  *   Consent                  checkbox
  *   Status                   select (Pending)
  *   Location                 select (Summerville, from ?location=)
@@ -36,6 +47,7 @@
 import { studioFromInput } from "./locations.js";
 import { canonicalCategories } from "./business-types.js";
 import { HEADSHOT_MAX, inspectHeadshot, storeHeadshot } from "./headshot.js";
+import { hexColor, stripMoney } from "./pros-data.js";
 
 const NOTION_VERSION = "2022-06-28";
 
@@ -55,6 +67,29 @@ const PAYMENTS = new Map([
   ["buy now pay later", "Buy Now Pay Later"],
   ["cash", "Cash"],
 ]);
+
+const STYLES = new Map([
+  ["classic", "Classic"],
+  ["editorial", "Editorial"],
+  ["modern", "Modern"],
+  ["soft", "Soft"],
+]);
+
+const OPTIONAL_PROPS = [
+  "Vagaro link",
+  "Portfolio photos",
+  "Logo URL",
+  "Cover photo",
+  "Primary color",
+  "Accent color",
+  "Style",
+  "Tagline",
+  "Specialties",
+  "Reviews",
+  "FAQ",
+  "SEO title",
+  "SEO description",
+];
 
 function clip(value, max) {
   return String(value ?? "").replace(/\s+/g, " ").trim().slice(0, max);
@@ -163,11 +198,13 @@ export async function onRequestPost(context) {
   const em = clip(body.em, 120);
   const serviceLines = Array.isArray(body.services)
     ? body.services.map((item) => {
-        if (!item || typeof item === "string") return clip(item, 160);
-        return [clip(item.name, 80), clip(item.duration, 40), clip(item.price, 40)].filter(Boolean).join(" · ");
+        if (!item || typeof item === "string") return stripMoney(clip(item, 160));
+        const name = stripMoney(clip(item.name, 80));
+        const duration = stripMoney(clip(item.duration, 40));
+        return [name, duration].filter(Boolean).join(" · ");
       }).filter(Boolean).slice(0, 30)
-    : clip(body.services, 2000).split("\n").map((line) => clip(line, 160)).filter(Boolean);
-  const services = serviceLines.join("\n").slice(0, 2000);
+    : clip(body.services, 2000).split("\n").map((line) => stripMoney(clip(line, 160))).filter(Boolean);
+  const services = stripMoney(serviceLines.join("\n")).slice(0, 2000);
   const bio = clip(body.bio, 600);
   const hours = clip(body.hours, 800);
   const booking = clip(body.booking, 300);
@@ -178,6 +215,17 @@ export async function onRequestPost(context) {
   const web = clip(body.web, 300);
   const photo = clip(body.photo, 300);
   const photos = (Array.isArray(body.photos) ? body.photos : asList(body.photos)).map((item) => clip(item, 300)).filter(Boolean).slice(0, 9);
+  const logo = clip(body.logo, 300);
+  const cover = clip(body.cover, 300);
+  const primaryColor = clip(body.primaryColor || body.primary, 20);
+  const accentColor = clip(body.accentColor || body.accent, 20);
+  const styleRaw = clip(body.style, 40);
+  const tagline = stripMoney(clip(body.tagline, 140));
+  const specialties = stripMoney(clip(body.specialties, 800));
+  const reviews = stripMoney(clip(body.reviews, 2000));
+  const faq = stripMoney(clip(body.faq, 2000));
+  const seoTitle = stripMoney(clip(body.seoTitle, 110));
+  const seoDescription = stripMoney(clip(body.seoDescription, 160));
   const consent = body.consent === true || body.consent === "yes" || body.consent === "on";
   const accepting = body.accepting === true || body.accepting === "yes" || body.accepting === "on";
   const studio = studioFromInput(body.location);
@@ -227,6 +275,21 @@ export async function onRequestPost(context) {
   if (photos.some((item) => !validUrl(item))) {
     return json({ ok: false, error: "Each portfolio photo needs to start with http:// or https://." }, 400);
   }
+  for (const [label, value] of [["Logo URL", logo], ["Cover photo", cover]]) {
+    if (value && !validUrl(value)) {
+      return json({ ok: false, error: `That ${label} needs to start with http:// or https://.` }, 400);
+    }
+  }
+  if (primaryColor && !hexColor(primaryColor)) {
+    return json({ ok: false, error: "Brand color needs to be a hex color like #5D1A3A." }, 400);
+  }
+  if (accentColor && !hexColor(accentColor)) {
+    return json({ ok: false, error: "Accent color needs to be a hex color like #E8B4A8." }, 400);
+  }
+  const styleName = styleRaw ? STYLES.get(styleRaw.toLowerCase()) : "";
+  if (styleRaw && !styleName) {
+    return json({ ok: false, error: "Please choose a style from the list." }, 400);
+  }
 
   const token = env.NOTION_LEADS_TOKEN;
   const databaseId = env.NOTION_PROS_DB_ID;
@@ -266,6 +329,17 @@ export async function onRequestPost(context) {
   if (languages.length) properties.Languages = { multi_select: languages.map((name) => ({ name })) };
   if (payments.length) properties.Payments = { multi_select: payments.map((name) => ({ name })) };
   if (!headshot && photo) properties["Photo URL"] = { url: photo };
+  if (logo) properties["Logo URL"] = { url: logo };
+  if (cover) properties["Cover photo"] = { url: cover };
+  if (primaryColor) properties["Primary color"] = richText(hexColor(primaryColor));
+  if (accentColor) properties["Accent color"] = richText(hexColor(accentColor));
+  if (styleName) properties.Style = { select: { name: styleName } };
+  if (tagline) properties.Tagline = richText(tagline);
+  if (specialties) properties.Specialties = richText(specialties);
+  if (reviews) properties.Reviews = richText(reviews);
+  if (faq) properties.FAQ = richText(faq);
+  if (seoTitle) properties["SEO title"] = richText(seoTitle);
+  if (seoDescription) properties["SEO description"] = richText(seoDescription);
 
   async function ensureLocation() {
     const res = await fetch("https://api.notion.com/v1/databases/" + databaseId, {
@@ -309,7 +383,7 @@ export async function onRequestPost(context) {
       if (/property with name or id: Location/i.test(detail) && await ensureLocation()) {
         notionRes = await createPage(properties);
       } else {
-        const optional = ["Vagaro link", "Portfolio photos"].filter((name) => properties[name] && detail.includes(name));
+        const optional = OPTIONAL_PROPS.filter((name) => properties[name] && detail.includes(name));
         if (optional.length) {
           console.error("Notion is missing properties; retrying without them", optional.join(", "));
           for (const name of optional) delete properties[name];
