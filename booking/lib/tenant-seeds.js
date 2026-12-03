@@ -48,11 +48,12 @@ const TENANTS = [
       ["Saturday", "09:00", "15:00"],
     ],
     services: [
-      ["curly-haircut", "Curly Haircut", 60, 85],
-      ["curly-haircut-and-styling", "Curly Haircut & Styling", 90, 110],
-      ["curly-hair-wash-and-style", "Curly Hair Wash & Style", 60, 65],
-      ["curl-definition-treatment", "Curl Definition Treatment", 45, 55],
-      ["hair-hydration-treatment", "Hair Hydration Treatment", 45, null],
+      ["curly-haircut", "Curly Haircut", 60, 85, "A haircut for curly or textured hair."],
+      ["curly-haircut-and-styling", "Curly Haircut & Styling", 90, 110, "A curly haircut and styling."],
+      ["curly-hair-wash-and-style", "Curly Hair Wash & Style", 60, 65, "A wash and style for curly hair."],
+      ["curl-definition-treatment", "Curl Definition Treatment", 45, 55, "A treatment to define curls."],
+      ["hair-hydration-treatment", "Hair Hydration Treatment", 45, null, "A hydration treatment for curly hair."],
+      ["new-client-consult", "New client? Start with a consult", 20, null, "A short first conversation about your hair. Fer has not confirmed this visit yet."],
     ],
   },
   {
@@ -73,10 +74,11 @@ const TENANTS = [
       ["Saturday", "09:00", "16:00"],
     ],
     services: [
-      ["gel-manicure", "Gel manicure", 60, 48],
-      ["gel-pedicure", "Gel pedicure", 75, 62],
-      ["gel-removal", "Gel removal", 30, 15],
-      ["nail-art", "Nail art", 45, 25],
+      ["gel-manicure", "Gel manicure", 60, 48, "Demo service. Gel color on the nails."],
+      ["gel-pedicure", "Gel pedicure", 75, 62, "Demo service. Gel color on the toes."],
+      ["gel-removal", "Gel removal", 30, 15, "Demo service. Gel taken off."],
+      ["nail-art", "Nail art", 45, 25, "Demo service. Art on a set."],
+      ["new-client-consult", "New client? Start with a consult", 20, null, "Demo service. A short first visit in this made-up menu."],
     ],
   },
 ];
@@ -88,13 +90,13 @@ function schedule(rows) {
 }
 
 function service(row, suite) {
-  const [slug, name, durationMin, price] = row;
+  const [slug, name, durationMin, price, description] = row;
   const known = price != null;
   return {
     id: "svc_" + slug.replace(/-/g, "_"),
     slug,
     name,
-    description: "",
+    description: description || "",
     durationMin,
     amountCents: known ? Math.round(price * 100) : 0,
     amountKnown: known,

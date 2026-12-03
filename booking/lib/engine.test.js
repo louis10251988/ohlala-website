@@ -7,6 +7,7 @@ import { zonedToUtc, dateKey } from "./time.js";
 import { formatMoney } from "./money.js";
 import { createDemoState } from "./seed.js";
 import { createSeedState } from "./tenant-seeds.js";
+import { nextOpenings } from "./next.js";
 import { generateSlots, explainDate, windowsForDate } from "./engine.js";
 import { reduce } from "./actions.js";
 import { toPublic, assertNoPublicMoney } from "./public.js";
@@ -59,6 +60,9 @@ test("suite tenants match the site config and hide prices", () => {
     assert.equal(assertNoPublicMoney(pub), true);
     assert.equal(JSON.stringify(state).includes("420-9965"), false);
     assert.ok(generateSlots(state, state.services[0], NOW).length > 0, slug);
+    const next = nextOpenings(state, state.services[0].slug, NOW, 3);
+    assert.equal(next.length, 3);
+    assert.equal(JSON.stringify(next).includes("amountCents"), false);
   }
   const cultural = createSeedState("cultural-hair-care", NOW);
   cultural.tenant.showPrices = true;

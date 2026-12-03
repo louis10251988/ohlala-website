@@ -9,6 +9,10 @@
   "category": "Nails",
   "schemaType": "NailSalon",
   "showPrices": false,
+  "line": "Nina Cho is a made-up nail pro for this demo. English.",
+  "licensed": "",
+  "parking": "",
+  "reviewUrl": "",
   "colorsPlaceholder": false,
   "colors": {
     "bg": "#F3F6F3",
@@ -53,10 +57,11 @@
     {"day": "Sunday", "opens": "", "closes": ""}
   ],
   "services": [
-    {"slug": "gel-manicure", "name": "Gel manicure", "durationMin": 60, "price": 48, "description": "Demo service. A gel manicure in the made-up menu."},
-    {"slug": "gel-pedicure", "name": "Gel pedicure", "durationMin": 75, "price": 62, "description": "Demo service. A gel pedicure in the made-up menu."},
-    {"slug": "gel-removal", "name": "Gel removal", "durationMin": 30, "price": 15, "description": "Demo service. Removal and a tidy in the made-up menu."},
-    {"slug": "nail-art", "name": "Nail art", "durationMin": 45, "price": 25, "description": "Demo service. Art on a set in the made-up menu."}
+    {"slug": "gel-manicure", "name": "Gel manicure", "durationMin": 60, "price": 48, "includes": "Demo service. Gel color on the nails."},
+    {"slug": "gel-pedicure", "name": "Gel pedicure", "durationMin": 75, "price": 62, "includes": "Demo service. Gel color on the toes."},
+    {"slug": "gel-removal", "name": "Gel removal", "durationMin": 30, "price": 15, "includes": "Demo service. Gel taken off."},
+    {"slug": "nail-art", "name": "Nail art", "durationMin": 45, "price": 25, "includes": "Demo service. Art on a set."},
+    {"slug": "new-client-consult", "name": "New client? Start with a consult", "durationMin": 20, "price": null, "includes": "Demo service. A short first visit in this made-up menu."}
   ],
   "photos": {
     "alt": "",
@@ -71,27 +76,20 @@
   },
   "icon": "petal-nail-studio/apple-touch-icon.png",
   "reviewsReal": false,
-  "reviews": [
-    {"name": "Sample client A", "stars": 5, "text": "Sample review for this demo site. Not a real client.", "demo": true},
-    {"name": "Sample client B", "stars": 5, "text": "Another sample review so the review layout is visible. Not a real client.", "demo": true}
-  ],
+  "reviews": [],
   "faqIntro": "Petal Nail Studio is a demo. These answers are generic booking notes for the template, not a real studio's policies.",
   "faq": [
     {
       "q": "Is this a real studio?",
-      "a": "No. Petal Nail Studio and Nina Cho are made up so the template can show a second brand."
+      "a": "No. Petal Nail Studio and Nina Cho are made up."
     },
     {
-      "q": "How do I book on this demo?",
-      "a": "Use Book now. The button opens the Suite Book demo for this made-up studio."
+      "q": "How do I book this demo?",
+      "a": "Tap Book now and pick a service. It opens the Suite Book demo."
     },
     {
-      "q": "Where does the demo say the suite is?",
-      "a": "Suite 18, located inside Oh La La Salon & Studios, 4498 Ladson Rd, Summerville SC. The suite number is made up."
-    },
-    {
-      "q": "How do cancellations work in the demo?",
-      "a": "Use the link in the confirmation. The booking page shows the cutoff for that visit."
+      "q": "Where does the demo place the suite?",
+      "a": "Inside Oh La La Salon & Studios, 4498 Ladson Rd, Suite 18, Summerville SC. Suite 18 is made up."
     }
   ],
   "policyIntro": "These are demo booking notes, not a real tenant's policies.",

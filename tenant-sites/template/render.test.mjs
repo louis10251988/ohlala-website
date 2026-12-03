@@ -28,7 +28,7 @@ test("cultural hair care uses the listing and hides prices", () => {
   const html = htmlOf(preview);
   assert.equal(dollar.test(html), false);
   assert.equal(leasing.test(html), false);
-  assert.match(html, /located inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Summerville SC/);
+  assert.match(html, /Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 12, Summerville SC/);
   assert.match(html, /Suite 12/);
   assert.match(html, /Fer Cevallos/);
   assert.match(html, /Curly Haircut/);
@@ -42,11 +42,17 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.match(preview.files["index.html"], /id="quick-facts"/);
   assert.match(preview.files["index.html"], /noindex/);
   assert.match(preview.files["index.html"], /https:\/\/culturalhaircare-example.com\//);
-  assert.match(preview.files["index.html"], /href="\/book\/cultural-hair-care"/);
+  assert.match(preview.files["index.html"], /href="\/book\/cultural-hair-care\?service=curly-haircut"/);
   assert.doesNotMatch(preview.files["index.html"], /embed\.js/);
-  assert.match(preview.files["book/index.html"], /\/booking\/embed\.js/);
-  assert.match(preview.files["llms.txt"], /Quick facts|Fer Cevallos/);
-  assert.match(preview.files["sitemap.xml"], /https:\/\/culturalhaircare-example.com\/services\//);
+  assert.equal(preview.files["gallery/index.html"], undefined);
+  assert.equal(preview.files["faq/index.html"], undefined);
+  assert.match(preview.files["services/curly-haircut/index.html"], /Book/);
+  assert.match(preview.files["llms.txt"], /Fer Cevallos/);
+  assert.match(preview.files["sitemap.xml"], /https:\/\/culturalhaircare-example.com\/services\/curly-haircut\//);
+  assert.match(preview.files["index.html"], /FAQPage/);
+  assert.match(preview.files["index.html"], /areaServed/);
+  assert.match(preview.files["index.html"], /Photos coming soon/);
+  assert.doesNotMatch(preview.files["index.html"], /aggregateRating/);
   assert.match(html, /HairSalon/);
   assert.match(html, /BeautySalon/);
   assert.match(html, /OfferCatalog/);
@@ -76,8 +82,8 @@ test("petal nail studio is a different demo brand", () => {
 test("the two sites do not share a palette", () => {
   const cultural = buildSite(load("cultural-hair-care"), "preview");
   const petal = buildSite(load("petal-nail-studio"), "preview");
-  assert.match(cultural.files["assets/site.css"], /--accent: #6E2F2A/);
-  assert.match(petal.files["assets/site.css"], /--accent: #1C5C40/);
+  assert.match(cultural.files["assets/site.css"], /--accent:#6E2F2A/);
+  assert.match(petal.files["assets/site.css"], /--accent:#1C5C40/);
   assert.match(petal.files["assets/favicon.svg"], /ellipse/);
   assert.doesNotMatch(cultural.files["assets/favicon.svg"], /ellipse/);
 });

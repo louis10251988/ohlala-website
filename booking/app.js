@@ -74,6 +74,8 @@ function parseRoute(pathname) {
   if (rest === "manage") return { slug, view: "manage" };
   if (rest === "poll") return { slug, view: "poll", pollId: parts[3] || "" };
   if (rest) return { slug, view: "service", serviceSlug: rest };
+  const picked = params.get("service") || "";
+  if (picked) return { slug, view: "service", serviceSlug: picked };
   return { slug, view: "menu" };
 }
 

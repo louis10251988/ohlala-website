@@ -9,6 +9,10 @@
   "category": "Textured / natural hair",
   "schemaType": "HairSalon",
   "showPrices": false,
+  "line": "Fer Cevallos specializes in haircuts for curly hair of all textures. English and Spanish.",
+  "licensed": "",
+  "parking": "",
+  "reviewUrl": "",
   "colorsPlaceholder": true,
   "colors": {
     "bg": "#F4EFE8",
@@ -54,16 +58,20 @@
     {"day": "Sunday", "opens": "", "closes": ""}
   ],
   "services": [
-    {"slug": "curly-haircut", "name": "Curly Haircut", "durationMin": 60, "price": 85},
-    {"slug": "curly-haircut-and-styling", "name": "Curly Haircut & Styling", "durationMin": 90, "price": 110},
-    {"slug": "curly-hair-wash-and-style", "name": "Curly Hair Wash & Style", "durationMin": 60, "price": 65},
-    {"slug": "curl-definition-treatment", "name": "Curl Definition Treatment", "durationMin": 45, "price": 55},
-    {"slug": "hair-hydration-treatment", "name": "Hair Hydration Treatment", "durationMin": 45, "price": null}
+    {"slug": "curly-haircut", "name": "Curly Haircut", "durationMin": 60, "price": 85, "includes": "A haircut for curly or textured hair."},
+    {"slug": "curly-haircut-and-styling", "name": "Curly Haircut & Styling", "durationMin": 90, "price": 110, "includes": "A curly haircut and styling."},
+    {"slug": "curly-hair-wash-and-style", "name": "Curly Hair Wash & Style", "durationMin": 60, "price": 65, "includes": "A wash and style for curly hair."},
+    {"slug": "curl-definition-treatment", "name": "Curl Definition Treatment", "durationMin": 45, "price": 55, "includes": "A treatment to define curls."},
+    {"slug": "hair-hydration-treatment", "name": "Hair Hydration Treatment", "durationMin": 45, "price": null, "includes": "A hydration treatment for curly hair."},
+    {"slug": "new-client-consult", "name": "New client? Start with a consult", "durationMin": 20, "price": null, "placeholder": true, "includes": "A short first conversation about your hair. Fer has not confirmed this visit yet."}
   ],
   "photos": {
     "alt": "Fer Cevallos, Cultural Hair Care",
     "portrait": "cultural-hair-care/portrait.webp",
     "portraitSmall": "cultural-hair-care/portrait-640.webp",
+    "face": "cultural-hair-care/face.webp",
+    "faceWidth": 100,
+    "faceHeight": 128,
     "width": 880,
     "height": 1122,
     "smallWidth": 640,
@@ -77,28 +85,20 @@
   "faqIntro": "Cultural Hair Care has not published its own FAQ. These answers only repeat the listing and how booking works on this site.",
   "faq": [
     {
+      "q": "Where do I go?",
+      "a": "Inside Oh La La Salon & Studios, 4498 Ladson Rd, Suite 12, Summerville SC."
+    },
+    {
       "q": "How do I book?",
-      "a": "Use Book now, pick a service, and choose a time. You book directly with Fer Cevallos at Cultural Hair Care."
+      "a": "Tap Book now, pick a service, and choose a time. You book Fer Cevallos directly."
     },
     {
-      "q": "Where is the suite?",
-      "a": "Suite 12, located inside Oh La La Salon & Studios, 4498 Ladson Rd, Summerville SC."
+      "q": "How long should I plan?",
+      "a": "Each service lists its time. A curly haircut is 60 minutes. A curly haircut and styling is 90 minutes."
     },
     {
-      "q": "What are the appointment hours?",
-      "a": "Monday through Friday 9:00 AM–6:00 PM. Saturday 9:00 AM–3:00 PM. Sunday is closed."
-    },
-    {
-      "q": "How do I cancel or reschedule?",
-      "a": "Use the link in your confirmation. The booking page shows how close to the visit you can still change it online."
-    },
-    {
-      "q": "Are new clients welcome?",
-      "a": "Yes. Cultural Hair Care is accepting new clients."
-    },
-    {
-      "q": "Which languages and payments are listed?",
-      "a": "English and Spanish. Card and cash."
+      "q": "Do you speak Spanish?",
+      "a": "Yes. English and Spanish."
     }
   ],
   "policyIntro": "Cultural Hair Care has not published its own policy list. These notes only describe booking on this site.",
@@ -111,11 +111,13 @@
   "placeholders": [
     "Logo file is empty. The header is a text wordmark, not her wall logo.",
     "Brand colors were empty. The palette on this site is a placeholder.",
-    "Cover photo is empty. The hero uses her headshot.",
+    "Cover photo is empty. A small photo of Fer sits by her one-line intro. Before-and-after slots say photos coming soon.",
     "Portfolio photos are empty.",
-    "Reviews are empty. No sample quotes and no star rating.",
-    "Tagline field is empty.",
-    "FAQ field is empty. The questions on the site are generic booking notes.",
+    "Reviews are empty. No sample quotes and no star rating. The leave-a-review link is empty.",
+    "Tagline field is empty. The one line on the page is her curly-hair specialty plus English and Spanish.",
+    "FAQ field was empty. Three booking questions repeat the address, how to book, the service times, and English and Spanish.",
+    "New client consult is a placeholder. Fer has not confirmed that visit.",
+    "licensed and parking are empty, so the page does not mention them.",
     "Hair Hydration Treatment has no price in the source list.",
     "Booking URL was empty. Book now uses Suite Book at /book/cultural-hair-care.",
     "The headshot file also contained a price menu and extra services that are not in this list. That menu is cropped out of the photo used here."
