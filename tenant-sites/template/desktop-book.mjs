@@ -8,16 +8,66 @@ const port = 8771;
 const slugs = ["cultural-hair-care", "petal-nail-studio", "marigold-lash"];
 const widths = [1440, 1024];
 
-function chromePath() {
-  const named = [process.env.CHROME_PATH, process.env.CHROME_BIN].filter(Boolean);
-  const known = ["/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser"];
-  for (const path of [...named, ...known]) {
-    if (existsSync(path)) return path;
+function chromeCandidates() {
+  const listed = [];
+  const push = (path) => {
+    if (path && existsSync(path) && !listed.includes(path)) listed.push(path);
+  };
+  push(process.env.CHROME_PATH);
+  push(process.env.CHROME_BIN);
+  const found = spawnSync("bash", ["-lc", "command -v chrome || true"], { encoding: "utf8" });
+  push((found.stdout || "").trim());
+  for (const path of ["/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser"]) push(path);
+  if (!listed.length) throw new Error("Chrome was not found. Set CHROME_PATH.");
+  return listed;
+}
+
+async function debuggerWorks() {
+  try {
+    const res = await fetch("http://127.0.0.1:9349/json/new?about:blank", { method: "PUT", signal: AbortSignal.timeout(3000) });
+    if (!res.ok) return false;
+    const tab = await res.json();
+    await fetch(`http://127.0.0.1:9349/json/close/${tab.id}`, { signal: AbortSignal.timeout(2000) });
+    return Boolean(tab.webSocketDebuggerUrl);
+  } catch {
+    return false;
   }
-  const found = spawnSync("bash", ["-lc", "command -v chrome || command -v google-chrome || command -v chromium || true"], { encoding: "utf8" });
-  const path = (found.stdout || "").trim().split("\n").pop();
-  if (path) return path;
-  throw new Error("Chrome was not found. Set CHROME_PATH.");
+}
+
+async function chromePortOpen() {
+  try {
+    return (await fetch("http://127.0.0.1:9349/json/version", { signal: AbortSignal.timeout(250) })).ok;
+  } catch {
+    return false;
+  }
+}
+
+async function launchChrome() {
+  const errors = [];
+  for (const [index, bin] of chromeCandidates().entries()) {
+    const child = spawn(bin, [
+      "--headless=new", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage", "--hide-scrollbars",
+      "--remote-debugging-port=9349", `--user-data-dir=/tmp/chrome-desktop-book-${index}`,
+    ], {
+      env: { ...process.env, DBUS_SESSION_BUS_ADDRESS: "" },
+      stdio: ["ignore", "ignore", "pipe"],
+    });
+    let note = "";
+    child.on("error", (err) => { note = err.message; });
+    child.stderr.on("data", (chunk) => { note = `${note}${chunk}`.slice(-400); });
+    for (let i = 0; i < 12; i += 1) {
+      if (await chromePortOpen()) {
+        if (await debuggerWorks()) return child;
+        break;
+      }
+      if (child.exitCode != null) break;
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    child.kill("SIGKILL");
+    errors.push(`${bin}: ${note || "debugging port stayed closed"}`);
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  throw new Error(`Chrome did not open. ${errors.join(" | ")}`);
 }
 
 function startServer() {
@@ -47,8 +97,9 @@ function connect(url) {
     ws.addEventListener("open", () => resolve({
       send(method, params = {}) {
         const messageId = ++id;
+        const promise = new Promise((res, rej) => pending.set(messageId, { res, rej }));
         ws.send(JSON.stringify({ id: messageId, method, params }));
-        return new Promise((res, rej) => pending.set(messageId, { res, rej }));
+        return promise;
       },
       close() { ws.close(); },
     }));
@@ -84,8 +135,11 @@ async function check(browser) {
   for (const slug of slugs) {
     for (const width of widths) {
       const url = `http://127.0.0.1:${port}/tenant-preview/${slug}/`;
-      const tab = await (await fetch(`http://127.0.0.1:9349/json/new?${encodeURIComponent(url)}`, { method: "PUT" })).json();
-      const cdp = await connect(tab.webSocketDebuggerUrl);
+      const tab = await (await fetch(`http://127.0.0.1:9349/json/new?${encodeURIComponent(url)}`, { method: "PUT", signal: AbortSignal.timeout(8000) })).json();
+      const cdp = await Promise.race([
+        connect(tab.webSocketDebuggerUrl),
+        new Promise((_, reject) => setTimeout(() => reject(new Error("debugger socket timed out")), 8000)),
+      ]);
       await cdp.send("Page.enable");
       await cdp.send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: false });
       await cdp.send("Page.navigate", { url });
@@ -104,34 +158,17 @@ async function check(browser) {
         if (n !== 1) failures.push(`${slug} ${width}px y=${y} book-now=${n}`);
       }
       await cdp.close();
-      await fetch(`http://127.0.0.1:9349/json/close/${tab.id}`);
+      await fetch(`http://127.0.0.1:9349/json/close/${tab.id}`, { signal: AbortSignal.timeout(4000) });
     }
   }
   return failures;
 }
 
-const browserBin = chromePath();
-const browser = spawn(browserBin, [
-  "--headless=new", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage", "--hide-scrollbars",
-  "--remote-debugging-port=9349", "--user-data-dir=/tmp/chrome-desktop-book",
-], { stdio: ["ignore", "ignore", "pipe"] });
-let chromeError = "";
-browser.on("error", (err) => { chromeError = err.message; });
-browser.stderr.on("data", (chunk) => { chromeError = `${chromeError}${chunk}`.slice(-500); });
 const server = startServer();
+let browser;
 try {
   await waitServer();
-  let chromeReady = false;
-  for (let i = 0; i < 40; i += 1) {
-    try {
-      if ((await fetch("http://127.0.0.1:9349/json/version")).ok) {
-        chromeReady = true;
-        break;
-      }
-    } catch { /* retry */ }
-    await new Promise((r) => setTimeout(r, 150));
-  }
-  if (!chromeReady) throw new Error(`Chrome did not open (${browserBin}). ${chromeError}`);
+  browser = await launchChrome();
   const failures = await check(browser);
   if (failures.length) {
     console.error(failures.join("\n"));
@@ -139,6 +176,6 @@ try {
   }
   console.log("desktop book check: one Book Now at 1440 and 1024");
 } finally {
-  browser.kill("SIGKILL");
+  if (browser) browser.kill("SIGKILL");
   server.kill("SIGKILL");
 }

@@ -44,7 +44,7 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.match(preview.files["index.html"], /https:\/\/culturalhaircare-example.com\//);
   assert.match(preview.files["index.html"], /href="\/book\/cultural-hair-care\?service=curly-haircut"/);
   assert.doesNotMatch(preview.files["index.html"], /embed\.js/);
-  assert.match(preview.files["gallery/index.html"], /url=\.\.\/#gallery/);
+  assert.match(preview.files["gallery/index.html"], /url=\.\.\/#portfolio/);
   assert.match(preview.files["services/index.html"], /url=\.\.\/#services/);
   assert.match(preview.files["faq/index.html"], /url=\.\.\/#faq/);
   assert.match(preview.files["location/index.html"], /url=\.\.\/#location/);
@@ -56,9 +56,13 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.match(preview.files["index.html"], /Is it a private suite\?/);
   assert.doesNotMatch(preview.files["index.html"], /What should I do before my first visit\?/);
   assert.doesNotMatch(preview.files["index.html"], /Where do I park\?/);
-  assert.match(preview.files["index.html"], /href="\.\/#gallery">Gallery</);
-  assert.match(preview.files["index.html"], /<span id="work" class="anchor-alias"><\/span>/);
-  assert.doesNotMatch(preview.files["index.html"], />Work</);
+  assert.match(preview.files["index.html"], /href="\.\/#portfolio">Portfolio</);
+  assert.match(preview.files["index.html"], /<span id="gallery" class="anchor-alias"><\/span><span id="work" class="anchor-alias"><\/span>/);
+  assert.match(preview.files["index.html"], /aria-label="Portfolio"/);
+  assert.match(preview.files["assets/site.css"], /text-transform: uppercase/);
+  assert.match(preview.files["assets/site.css"], /letter-spacing: 0\.07em/);
+  assert.doesNotMatch(preview.files["index.html"], />Work<|>Gallery<|>PORTFOLIO<|>BOOK NOW</);
+  assert.doesNotMatch(preview.files["index.html"], /aria-label="Gallery"|aria-label="Work"|aria-label="PORTFOLIO"/);
   assert.doesNotMatch(preview.files["index.html"], /href="\.\/#about">About</);
   assert.doesNotMatch(preview.files["index.html"], /View on Google Maps|map-sketch|map-facade|map-load/);
   assert.match(preview.files["index.html"], /rootMargin:"300px 0px"/);
@@ -76,7 +80,7 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.doesNotMatch(preview.files["sitemap.xml"], /\/faq\//);
   assert.doesNotMatch(preview.files["sitemap.xml"], /\/location\//);
   assert.match(preview.files["sitemap.xml"], /https:\/\/culturalhaircare-example.com\/services\/curly-haircut\//);
-  assert.match(preview.files["_redirects"], /\/gallery\/ \/\#gallery 301/);
+  assert.match(preview.files["_redirects"], /\/gallery\/ \/\#portfolio 301/);
   assert.match(preview.files["index.html"], /areaServed/);
   assert.match(preview.files["index.html"], /Example photo/);
   assert.match(preview.files["index.html"], /Private suite at Oh La La/);
@@ -119,7 +123,7 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.doesNotMatch(preview.files["index.html"], /<p class="note">Not confirmed/);
   assert.doesNotMatch(preview.files["index.html"], /<p>A short first conversation about your hair\. Fer has not confirmed/);
   assert.match(preview.files["index.html"], /id="about"/);
-  assert.match(preview.files["index.html"], /id="gallery"/);
+  assert.match(preview.files["index.html"], /id="portfolio"/);
   assert.match(preview.files["index.html"], /aria-controls="site-menu"/);
   assert.match(preview.files["index.html"], />Book Now</);
   assert.doesNotMatch(preview.files["index.html"], /class="topbar-book"/);

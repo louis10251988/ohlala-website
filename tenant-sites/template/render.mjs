@@ -129,7 +129,8 @@ export function buildSite(config, mode) {
   for (const kind of ["gallery", "services", "faq", "location"]) {
     if (!sectionReady(site, kind)) continue;
     files[`${kind}/index.html`] = redirectPage(site, kind);
-    redirects.push(`/${kind} /#${kind} 301`, `/${kind}/ /#${kind} 301`);
+    const anchor = sectionAnchor(kind);
+    redirects.push(`/${kind} /#${anchor} 301`, `/${kind}/ /#${anchor} 301`);
   }
   if (redirects.length) files["_redirects"] = `${redirects.join("\n")}\n`;
   for (const service of site.services) {
@@ -301,7 +302,12 @@ ${JSON.stringify(ld).replace(/</g, "\\u003c")}
 }
 
 function labelFor(kind) {
-  return { work: "Work", gallery: "Gallery", services: "Services", faq: "FAQ", location: "Location", about: "About" }[kind] || kind;
+  return { work: "Portfolio", gallery: "Portfolio", portfolio: "Portfolio", services: "Services", faq: "FAQ", location: "Location", about: "About" }[kind] || kind;
+}
+
+function sectionAnchor(kind) {
+  if (kind === "gallery" || kind === "work") return "portfolio";
+  return kind;
 }
 
 function metaDescription(site, kind, service) {
@@ -317,7 +323,7 @@ function metaDescription(site, kind, service) {
 function menuItems(site) {
   return ["work", "services", "location", "faq"]
     .filter((id) => sectionReady(site, id))
-    .map((id) => (id === "work" ? { id: "gallery", label: "Gallery" } : { id, label: labelFor(id) }));
+    .map((id) => (id === "work" ? { id: "portfolio", label: "Portfolio" } : { id, label: labelFor(id) }));
 }
 
 function menuHref(depth, item) {
@@ -330,8 +336,8 @@ function redirectPage(site, kind) {
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="${esc(site.origin)}/#${kind}">
-<meta http-equiv="refresh" content="0; url=../#${kind}">
+<link rel="canonical" href="${esc(site.origin)}/#${sectionAnchor(kind)}">
+<meta http-equiv="refresh" content="0; url=../#${sectionAnchor(kind)}">
 <title>${esc(labelFor(kind))} | ${esc(site.businessName)}</title>
 </head>
 <body>
@@ -418,7 +424,7 @@ function topBar(site, depth) {
 }
 
 function homeBody(site) {
-  return `<div id="gallery"><span id="work" class="anchor-alias"></span>${hero(site)}
+  return `<div id="portfolio"><span id="gallery" class="anchor-alias"></span><span id="work" class="anchor-alias"></span>${hero(site)}
 ${about(site)}</div>
 ${servicesBody(site, "")}
 ${location(site)}
@@ -471,7 +477,7 @@ function hero(site) {
     ? `<button type="button" class="slide-toggle" aria-pressed="true" aria-label="Pause slides"><span aria-hidden="true">❚❚</span></button>`
     : "";
   const track = figures
-    ? `<div class="ba-viewport"><div class="ba-track" tabindex="0" aria-label="Gallery">${figures}</div></div><div class="ba-dots">${dots}${toggle}</div>`
+    ? `<div class="ba-viewport"><div class="ba-track" tabindex="0" aria-label="Portfolio">${figures}</div></div><div class="ba-dots">${dots}${toggle}</div>`
     : "";
   const status = confirmedHours(site) ? `<p class="status-slot hero-status"><span data-open-status></span></p>` : "";
   const service = site.services.find((item) => item.slug === site.heroService) || site.services[0];
@@ -528,14 +534,14 @@ function work(site) {
     const shots = site.instagramPosts.map((post) => `<a href="${esc(post.href || site.socials.instagram || "#")}">
       <img src="${esc(post.src)}" alt="${esc(post.alt)}" width="160" height="160" loading="lazy" decoding="async">
     </a>`).join("");
-    return `<section><h2>Gallery</h2><div class="iggrid">${shots}</div></section>`;
+    return `<section><h2>Portfolio</h2><div class="iggrid">${shots}</div></section>`;
   }
   const caption = site.demo ? "Demo placeholder. Not a client photo." : "Photos coming soon";
   const pairs = [0, 1].map(() => `<figure class="pair">
     <div class="pair-row"><div class="slot">Before<br>${esc(caption)}</div><div class="slot">After<br>${esc(caption)}</div></div>
     <figcaption>${esc(caption)}</figcaption>
   </figure>`).join("");
-  return `<section><h2>Gallery</h2><div class="pairs">${pairs}</div></section>`;
+  return `<section><h2>Portfolio</h2><div class="pairs">${pairs}</div></section>`;
 }
 
 function reviews(site) {

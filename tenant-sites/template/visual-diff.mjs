@@ -106,6 +106,7 @@ async function shoot(slug) {
         location: box(document.querySelector("#location")),
         faq: box(document.querySelector("#faq")),
         slider: box(document.querySelector(".hero .ba-track")),
+        topbar: box(document.querySelector(".topbar")),
       });
     })()`,
     returnByValue: true,
@@ -151,6 +152,9 @@ for slug, info in current.items():
         masks.append({"x": s["x"], "y": s["y"], "w": s["w"], "h": s["h"], "name": "fer-slider"})
     w = min(before.width, after.width)
     h = max(before.height, after.height)
+    bar = info["boxes"].get("topbar")
+    if bar:
+        masks.append({"x": 0, "y": 0, "w": w, "h": max(1, bar["y"] + bar["h"]), "name": "topbar"})
     canvas_b = Image.new("RGB", (w, h), (244, 239, 232))
     canvas_a = Image.new("RGB", (w, h), (244, 239, 232))
     canvas_b.paste(before.crop((0, 0, w, min(h, before.height))), (0, 0))
