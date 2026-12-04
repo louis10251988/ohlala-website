@@ -265,8 +265,8 @@
     "src": "cultural-hair-care/slides/slide-1-1280.jpg",
     "width": 1280,
     "height": 960,
-    "alt": "Example photo. Brown curls filling the frame on a warm cream background, with no face visible.",
-    "credit": "Photo by Olha Ruskykh on Pexels",
+    "alt": "Example photo. Warm auburn curls filling the frame in salon light, with no face visible.",
+    "credit": "Photo by Engin Akyurt on Pexels",
     "sources": [
       { "src": "cultural-hair-care/slides/slide-1-412.avif", "w": 412, "type": "image/avif" },
       { "src": "cultural-hair-care/slides/slide-1-824.avif", "w": 824, "type": "image/avif" },
@@ -284,8 +284,8 @@
       "src": "cultural-hair-care/slides/slide-2-1280.jpg",
       "width": 1280,
       "height": 960,
-      "alt": "Example photo. Golden curls in warm light, filling the frame, with no face visible.",
-      "credit": "Photo by Alina Skazka on Pexels",
+      "alt": "Example photo. Caramel ringlets filling the frame in warm light, with no face visible.",
+      "credit": "Photo by Engin Akyurt on Pexels",
       "sources": [
         { "src": "cultural-hair-care/slides/slide-2-412.avif", "w": 412, "type": "image/avif" },
         { "src": "cultural-hair-care/slides/slide-2-824.avif", "w": 824, "type": "image/avif" },
@@ -302,7 +302,7 @@
       "src": "cultural-hair-care/slides/slide-3-1280.jpg",
       "width": 1280,
       "height": 960,
-      "alt": "Example photo. Tight curls at the back of the head, with a hand in the hair and no face visible.",
+      "alt": "Example photo. Dark coily hair filling the frame under a hand, on a warm cream background, with no face visible.",
       "credit": "Photo by PNW Production on Pexels",
       "sources": [
         { "src": "cultural-hair-care/slides/slide-3-412.avif", "w": 412, "type": "image/avif" },

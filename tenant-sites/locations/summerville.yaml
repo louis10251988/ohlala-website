@@ -10,13 +10,15 @@ city: Summerville
 region: SC
 postal: "29485"
 country: US
-# Geocoded once on 2026-12-04. Not estimated.
-# Query: 4498 Ladson Rd, Summerville, SC 29485
-# Source: Nominatim https://nominatim.openstreetmap.org/search
-# OSM node 14329754898, house number 4498 on Ladson Road.
+# Building that contains the 4498 Ladson Rd address node.
+# Nominatim node 14329754898 (a shop point at that house number) falls inside
+# OSM way 735750971. The pin is that building's centroid, not the shop node.
+# Centroid is 17.2 m from 32.9583691, -80.1599950.
+# Source: Overpass way(around:150)[building] on 2026-12-04, way 735750971.
 shortName: Oh La La
-lat: 32.9583691
-lng: -80.1599950
+lat: 32.9584996
+lng: -80.1600938
+osmWay: 735750971
 mapImage:
   src: locations/summerville/map.webp
   webp: locations/summerville/map.webp

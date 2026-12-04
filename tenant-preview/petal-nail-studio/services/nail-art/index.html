@@ -810,7 +810,7 @@ details p { margin: 0 0 0.7rem; }
   .bookbar { display: none; }
   .topbar { min-height: calc(68px + env(safe-area-inset-top)); }
   .topbar-inner { min-height: 68px; align-items: center; }
-  .topbar-logo, .topbar-logo img { height: 48px; width: auto; }
+  .topbar-logo, .topbar-logo img { height: 52px; width: auto; }
   body { padding-top: calc(68px + env(safe-area-inset-top)); padding-bottom: 3rem; }
   #work, #about, #gallery, #services, #faq, #location {
     scroll-margin-top: calc(80px + env(safe-area-inset-top));
@@ -836,8 +836,8 @@ details p { margin: 0 0 0.7rem; }
   }
   .where-main { display: block; }
   .map-card { display: block; }
-  .map-actions { display: grid; }
-  .loc-actions { display: none; }
+  .map-actions { display: none; }
+  .loc-actions { display: grid; margin-top: 1rem; }
   #location h2 { margin-bottom: 0.8rem; }
   #about { max-width: none; }
   .about-layout {
@@ -924,45 +924,54 @@ details p { margin: 0 0 0.7rem; }
 </nav>
 <script>
 (function(){
-  function openStatus(rows){
-    var order=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-    var short={Sunday:"Sun",Monday:"Mon",Tuesday:"Tue",Wednesday:"Wed",Thursday:"Thu",Friday:"Fri",Saturday:"Sat"};
-    var by={};
-    rows.forEach(function(row){ if(row&&row.day) by[row.day]=row; });
-    var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"long",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
-    var part=function(type){ return parts.find(function(item){ return item.type===type; }).value; };
-    var today=part("weekday");
-    var now=Number(part("hour"))*60+Number(part("minute"));
-    function mins(value){
-      if(!value) return null;
-      var bits=String(value).split(":");
-      return Number(bits[0])*60+Number(bits[1]||0);
-    }
-    function label(value){
-      var bits=String(value).split(":");
-      var hour=Number(bits[0]);
-      var minute=Number(bits[1]||0);
-      var suffix=hour>=12?"PM":"AM";
-      var h12=hour%12||12;
-      return minute? h12+":"+(minute<10?"0":"")+minute+" "+suffix : h12+" "+suffix;
-    }
-    var todayRow=by[today];
-    var open=todayRow?mins(todayRow.opens):null;
-    var close=todayRow?mins(todayRow.closes):null;
-    if(open!=null && close!=null && now>=open && now<close) return {short:"Open now", place:"Open now · until "+label(todayRow.closes), state:"open", nextDay:""};
-    var start=order.indexOf(today);
-    if(start<0) return null;
-    for(var step=0; step<7; step++){
-      var name=order[(start+step)%7];
-      var row=by[name];
-      var at=row?mins(row.opens):null;
-      if(at==null) continue;
-      if(step===0 && now>=at) continue;
-      var when=short[name]+" "+label(row.opens);
-      return {short:"Opens "+when, place:"Closed · opens "+when, state:"closed", nextDay:short[name]};
-    }
-    return null;
+  var placeStatus = function placeStatus(date, hours) {
+  const order = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const short = { Sunday: "Sun", Monday: "Mon", Tuesday: "Tue", Wednesday: "Wed", Thursday: "Thu", Friday: "Fri", Saturday: "Sat" };
+  const by = {};
+  for (const row of hours || []) if (row && row.day) by[row.day] = row;
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    weekday: "long",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+  const part = (type) => parts.find((item) => item.type === type).value;
+  const today = part("weekday");
+  const now = Number(part("hour")) * 60 + Number(part("minute"));
+  const mins = (value) => {
+    if (!value) return null;
+    const bits = String(value).split(":");
+    return Number(bits[0]) * 60 + Number(bits[1] || 0);
+  };
+  const label = (value) => {
+    const bits = String(value).split(":");
+    const hour = Number(bits[0]);
+    const minute = Number(bits[1] || 0);
+    const suffix = hour >= 12 ? "PM" : "AM";
+    const h12 = hour % 12 || 12;
+    return minute ? `${h12}:${String(minute).padStart(2, "0")} ${suffix}` : `${h12} ${suffix}`;
+  };
+  const todayRow = by[today];
+  const open = todayRow ? mins(todayRow.opens) : null;
+  const close = todayRow ? mins(todayRow.closes) : null;
+  if (open != null && close != null && now >= open && now < close) {
+    return { short: "Open now", place: `Open now · until ${label(todayRow.closes)}`, state: "open", nextDay: "" };
   }
+  const start = order.indexOf(today);
+  if (start < 0) return null;
+  for (let step = 0; step < 7; step += 1) {
+    const name = order[(start + step) % 7];
+    const row = by[name];
+    const at = row ? mins(row.opens) : null;
+    if (at == null) continue;
+    if (step === 0 && now >= at) continue;
+    const when = `${short[name]} ${label(row.opens)}`;
+    return { short: `Opens ${when}`, place: `Closed · opens ${when}`, state: "closed", nextDay: short[name] };
+  }
+  return null;
+};
+  function openStatus(rows){ return placeStatus(new Date(), rows); }
   if (/[?&]draft=1(?:&|$)/.test(location.search)) {
     document.querySelectorAll(".draft").forEach(function(node){ node.hidden = false; });
   }
@@ -1196,7 +1205,7 @@ details p { margin: 0 0 0.7rem; }
 })();
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":["NailSalon","BeautySalon","LocalBusiness"],"@id":"https://petalnails-example.com/#business","name":"Petal Nail Studio","url":"https://petalnails-example.com/","description":"Nina Cho is a made-up nail pro for this demo. English.","telephone":"+18435550144","email":"hello@petalnails-example.com","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd, Suite 18","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US","address2":"Suite 18"},"geo":{"@type":"GeoCoordinates","latitude":32.9583691,"longitude":-80.159995},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"16:00"}],"areaServed":[{"@type":"City","name":"Summerville"},{"@type":"City","name":"Ladson"},{"@type":"City","name":"North Charleston"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel manicure","description":"Demo service. Gel color on the nails."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel pedicure","description":"Demo service. Gel color on the toes."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel removal","description":"Demo service. Gel taken off."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Nail art","description":"Demo service. Art on a set."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"New client? Start with a consult","description":"Demo service. A short first visit in this made-up menu."}}]},"containedInPlace":{"@type":"HealthAndBeautyBusiness","name":"Oh La La Salon & Studios","url":"https://ohlalasalonstudio.com/","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"}},"sameAs":["https://www.instagram.com/petalnails.example"]},{"@type":"WebPage","url":"https://petalnails-example.com/services/nail-art/","name":"Nail art","description":"Demo service. Art on a set.","about":{"@type":"Service","name":"Nail art","description":"Demo service. Art on a set.","duration":"PT45M","provider":{"@id":"https://petalnails-example.com/#business"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Nail art","description":"Demo service. Art on a set.","duration":"PT45M","provider":{"@id":"https://petalnails-example.com/#business"}}}]}
+{"@context":"https://schema.org","@graph":[{"@type":["NailSalon","BeautySalon","LocalBusiness"],"@id":"https://petalnails-example.com/#business","name":"Petal Nail Studio","url":"https://petalnails-example.com/","description":"Nina Cho is a made-up nail pro for this demo. English.","telephone":"+18435550144","email":"hello@petalnails-example.com","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd, Suite 18","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US","address2":"Suite 18"},"geo":{"@type":"GeoCoordinates","latitude":32.9584996,"longitude":-80.1600938},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"16:00"}],"areaServed":[{"@type":"City","name":"Summerville"},{"@type":"City","name":"Ladson"},{"@type":"City","name":"North Charleston"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel manicure","description":"Demo service. Gel color on the nails."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel pedicure","description":"Demo service. Gel color on the toes."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel removal","description":"Demo service. Gel taken off."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Nail art","description":"Demo service. Art on a set."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"New client? Start with a consult","description":"Demo service. A short first visit in this made-up menu."}}]},"containedInPlace":{"@type":"HealthAndBeautyBusiness","name":"Oh La La Salon & Studios","url":"https://ohlalasalonstudio.com/","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"}},"sameAs":["https://www.instagram.com/petalnails.example"]},{"@type":"WebPage","url":"https://petalnails-example.com/services/nail-art/","name":"Nail art","description":"Demo service. Art on a set.","about":{"@type":"Service","name":"Nail art","description":"Demo service. Art on a set.","duration":"PT45M","provider":{"@id":"https://petalnails-example.com/#business"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Nail art","description":"Demo service. Art on a set.","duration":"PT45M","provider":{"@id":"https://petalnails-example.com/#business"}}}]}
 </script>
 </body>
 </html>

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { buildSite, groupHours, loadLocation } from "./render.mjs";
+import { buildSite, groupHours, loadLocation, placeStatus } from "./render.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const leasing = /420[\s-]*9965|18434209965/;
@@ -160,6 +160,31 @@ test("petal nail studio is a different demo brand", () => {
   assert.doesNotMatch(bare, />Instagram</);
   assert.match(bare, />Call</);
   assert.match(bare, />Directions</);
+});
+
+test("open status uses Eastern time, including a 9 PM Thursday", () => {
+  const hours = [
+    { day: "Monday", opens: "09:00", closes: "18:00" },
+    { day: "Tuesday", opens: "09:00", closes: "18:00" },
+    { day: "Wednesday", opens: "09:00", closes: "18:00" },
+    { day: "Thursday", opens: "09:00", closes: "18:00" },
+    { day: "Friday", opens: "09:00", closes: "18:00" },
+    { day: "Saturday", opens: "09:00", closes: "15:00" },
+    { day: "Sunday", opens: "", closes: "" },
+  ];
+  const thursdayNight = new Date("2026-12-04T02:00:00.000Z");
+  const tokyoClock = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", weekday: "long", hour: "numeric", hourCycle: "h23" }).format(thursdayNight);
+  assert.match(tokyoClock, /Friday/);
+  const closed = placeStatus(thursdayNight, hours);
+  assert.equal(closed.place, "Closed · opens Fri 9 AM");
+  assert.equal(closed.nextDay, "Fri");
+  assert.equal(closed.state, "closed");
+  const wednesdayAfternoon = new Date("2026-12-02T20:00:00.000Z");
+  assert.equal(placeStatus(wednesdayAfternoon, hours).place, "Open now · until 6 PM");
+  const html = buildSite(load("cultural-hair-care"), "preview").files["index.html"];
+  assert.match(html, /timeZone:"America\/New_York"/);
+  assert.match(html, /placeStatus\(new Date\(\), rows\)/);
+  assert.match(html, /<span data-place-status><\/span>/);
 });
 
 test("hours merge consecutive days that share a schedule", () => {

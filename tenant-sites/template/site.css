@@ -780,7 +780,7 @@ details p { margin: 0 0 0.7rem; }
   .bookbar { display: none; }
   .topbar { min-height: calc(68px + env(safe-area-inset-top)); }
   .topbar-inner { min-height: 68px; align-items: center; }
-  .topbar-logo, .topbar-logo img { height: 48px; width: auto; }
+  .topbar-logo, .topbar-logo img { height: 52px; width: auto; }
   body { padding-top: calc(68px + env(safe-area-inset-top)); padding-bottom: 3rem; }
   #work, #about, #gallery, #services, #faq, #location {
     scroll-margin-top: calc(80px + env(safe-area-inset-top));
@@ -806,8 +806,8 @@ details p { margin: 0 0 0.7rem; }
   }
   .where-main { display: block; }
   .map-card { display: block; }
-  .map-actions { display: grid; }
-  .loc-actions { display: none; }
+  .map-actions { display: none; }
+  .loc-actions { display: grid; margin-top: 1rem; }
   #location h2 { margin-bottom: 0.8rem; }
   #about { max-width: none; }
   .about-layout {

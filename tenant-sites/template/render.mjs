@@ -788,49 +788,60 @@ function bookLink(site, service) {
   return `${site.bookBase}${join}service=${service.slug}`;
 }
 
+export function placeStatus(date, hours) {
+  const order = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const short = { Sunday: "Sun", Monday: "Mon", Tuesday: "Tue", Wednesday: "Wed", Thursday: "Thu", Friday: "Fri", Saturday: "Sat" };
+  const by = {};
+  for (const row of hours || []) if (row && row.day) by[row.day] = row;
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    weekday: "long",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+  const part = (type) => parts.find((item) => item.type === type).value;
+  const today = part("weekday");
+  const now = Number(part("hour")) * 60 + Number(part("minute"));
+  const mins = (value) => {
+    if (!value) return null;
+    const bits = String(value).split(":");
+    return Number(bits[0]) * 60 + Number(bits[1] || 0);
+  };
+  const label = (value) => {
+    const bits = String(value).split(":");
+    const hour = Number(bits[0]);
+    const minute = Number(bits[1] || 0);
+    const suffix = hour >= 12 ? "PM" : "AM";
+    const h12 = hour % 12 || 12;
+    return minute ? `${h12}:${String(minute).padStart(2, "0")} ${suffix}` : `${h12} ${suffix}`;
+  };
+  const todayRow = by[today];
+  const open = todayRow ? mins(todayRow.opens) : null;
+  const close = todayRow ? mins(todayRow.closes) : null;
+  if (open != null && close != null && now >= open && now < close) {
+    return { short: "Open now", place: `Open now · until ${label(todayRow.closes)}`, state: "open", nextDay: "" };
+  }
+  const start = order.indexOf(today);
+  if (start < 0) return null;
+  for (let step = 0; step < 7; step += 1) {
+    const name = order[(start + step) % 7];
+    const row = by[name];
+    const at = row ? mins(row.opens) : null;
+    if (at == null) continue;
+    if (step === 0 && now >= at) continue;
+    const when = `${short[name]} ${label(row.opens)}`;
+    return { short: `Opens ${when}`, place: `Closed · opens ${when}`, state: "closed", nextDay: short[name] };
+  }
+  return null;
+}
+
 function slotsScript(site) {
   const api = JSON.stringify(site.apiOrigin);
   return `<script>
 (function(){
-  function openStatus(rows){
-    var order=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-    var short={Sunday:"Sun",Monday:"Mon",Tuesday:"Tue",Wednesday:"Wed",Thursday:"Thu",Friday:"Fri",Saturday:"Sat"};
-    var by={};
-    rows.forEach(function(row){ if(row&&row.day) by[row.day]=row; });
-    var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"long",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
-    var part=function(type){ return parts.find(function(item){ return item.type===type; }).value; };
-    var today=part("weekday");
-    var now=Number(part("hour"))*60+Number(part("minute"));
-    function mins(value){
-      if(!value) return null;
-      var bits=String(value).split(":");
-      return Number(bits[0])*60+Number(bits[1]||0);
-    }
-    function label(value){
-      var bits=String(value).split(":");
-      var hour=Number(bits[0]);
-      var minute=Number(bits[1]||0);
-      var suffix=hour>=12?"PM":"AM";
-      var h12=hour%12||12;
-      return minute? h12+":"+(minute<10?"0":"")+minute+" "+suffix : h12+" "+suffix;
-    }
-    var todayRow=by[today];
-    var open=todayRow?mins(todayRow.opens):null;
-    var close=todayRow?mins(todayRow.closes):null;
-    if(open!=null && close!=null && now>=open && now<close) return {short:"Open now", place:"Open now · until "+label(todayRow.closes), state:"open", nextDay:""};
-    var start=order.indexOf(today);
-    if(start<0) return null;
-    for(var step=0; step<7; step++){
-      var name=order[(start+step)%7];
-      var row=by[name];
-      var at=row?mins(row.opens):null;
-      if(at==null) continue;
-      if(step===0 && now>=at) continue;
-      var when=short[name]+" "+label(row.opens);
-      return {short:"Opens "+when, place:"Closed · opens "+when, state:"closed", nextDay:short[name]};
-    }
-    return null;
-  }
+  var placeStatus = ${placeStatus.toString()};
+  function openStatus(rows){ return placeStatus(new Date(), rows); }
   if (/[?&]draft=1(?:&|$)/.test(location.search)) {
     document.querySelectorAll(".draft").forEach(function(node){ node.hidden = false; });
   }
