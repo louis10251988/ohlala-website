@@ -23,6 +23,25 @@ export function textOf(prop) {
   return "";
 }
 
+const PHOTO_PART = "(?:left|center|right|top|bottom|\\d{1,3}(?:\\.\\d+)?%)";
+const PHOTO_POSITION = new RegExp("^" + PHOTO_PART + "(?:\\s+" + PHOTO_PART + ")?$");
+
+export function cleanPhotoPosition(value) {
+  const raw = String(value || "").trim().toLowerCase();
+  return PHOTO_POSITION.test(raw) ? raw : "";
+}
+
+export function cleanPhotoZoom(value) {
+  const n = Number(String(value || "").trim());
+  if (!Number.isFinite(n) || n <= 1 || n > 1.6) return "";
+  return String(Math.round(n * 100) / 100);
+}
+
+function propPlain(prop) {
+  if (prop && prop.type === "number" && prop.number != null) return String(prop.number);
+  return textOf(prop);
+}
+
 export function safeUrl(value) {
   const raw = String(value || "").trim();
   if (!raw) return "";
@@ -169,6 +188,8 @@ function mapPage(page, used) {
     website: safeUrl(textOf(props.Website)),
     bookHref,
     href: bookHref,
+    photoPosition: cleanPhotoPosition(propPlain(props["Photo position"])),
+    photoZoom: cleanPhotoZoom(propPlain(props["Photo zoom"])),
     locationId: studio.id,
     studio,
     slug,
@@ -186,6 +207,8 @@ export function toCard(profile) {
   delete card.hours;
   delete card.photos;
   delete card.studio;
+  if (!card.photoPosition) delete card.photoPosition;
+  if (!card.photoZoom) delete card.photoZoom;
   card.services = (card.services || []).map((item) => {
     const name = stripMoney(item && item.name);
     const duration = stripMoney(item && item.duration);

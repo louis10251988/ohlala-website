@@ -57,9 +57,37 @@
     if (pays.length && !pays.some((pay) => (pro.payments || []).includes(pay))) return false;
     return true;
   }
+  const PHOTO_PART = "(?:left|center|right|top|bottom|\\d{1,3}(?:\\.\\d+)?%)";
+  const PHOTO_POSITION = new RegExp("^" + PHOTO_PART + "(?:\\s+" + PHOTO_PART + ")?$");
+  // Measured crops for the current headshots. A Photo position / Photo zoom
+  // value on the pro record replaces these.
+  const PHOTO_FOCUS = {
+    "birchel-canty-jr-suite-8": { position: "center 38%" },
+    "kadika-gethers-suite-23": { position: "center 42%", zoom: 1.3 },
+    "tikeyah-jenkins-suite-6": { position: "center 18%" },
+    "fer-cevallos-suite-12": { position: "left 42%" },
+  };
+  function cssPosition(value) {
+    const raw = String(value || "").trim().toLowerCase();
+    return PHOTO_POSITION.test(raw) ? raw : "";
+  }
+  function cssZoom(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n) || n <= 1 || n > 1.6) return "";
+    return String(Math.round(n * 100) / 100);
+  }
+  function photoStyle(pro) {
+    const preset = PHOTO_FOCUS[pro.slug] || {};
+    const position = cssPosition(pro.photoPosition) || preset.position || "";
+    const zoom = cssZoom(pro.photoZoom) || cssZoom(preset.zoom) || "";
+    const parts = [];
+    if (position) parts.push("--photo-position:" + position);
+    if (zoom) parts.push("--photo-zoom:" + zoom);
+    return parts.length ? ' style="' + parts.join(";") + '"' : "";
+  }
   function card(pro) {
     const photo = pro.photo
-      ? '<img src="' + esc(pro.photo) + '" alt="" width="480" height="360">'
+      ? '<img src="' + esc(pro.photo) + '" alt="" width="480" height="600"' + photoStyle(pro) + ">"
       : '<span class="studio-mono" aria-hidden="true">' + esc(initials(pro.name)) + "</span>";
     const featured = pro.featured ? '<span class="featured-pill">Featured</span>' : "";
     const stars = typeof pro.rating === "number"
@@ -70,10 +98,11 @@
       ? esc(pro.suite) + " at Oh La La " + esc(city)
       : "Oh La La " + esc(city);
     const body = '<div class="studio-card-photo">' + photo + featured + "</div>" +
-      '<div class="studio-card-body">' + stars +
+      '<div class="studio-card-body">' +
       "<h3>" + esc(pro.name) + "</h3>" +
       '<p class="studio-biz">' + esc(pro.businessName || "") + "</p>" +
       '<p class="studio-where">' + where + "</p>" +
+      stars +
       '<p class="pills">' + pills + "</p>" +
       "</div>";
     const profile = pro.profilePath || (pro.slug ? "/pros/" + pro.slug : "");
