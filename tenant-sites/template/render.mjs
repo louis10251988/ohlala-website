@@ -403,7 +403,7 @@ function topBar(site, depth) {
   const links = menuItems(site).map((item) => `<a href="${esc(menuHref(depth, item))}">${esc(item.label)}</a>`).join("");
   const status = confirmedHours(site) ? statusSlot() : "";
   const service = site.services.find((item) => item.slug === site.heroService) || site.services[0];
-  const book = service ? `<a class="btn btn-solid topbar-book" data-track="book" href="${esc(bookLink(site, service))}">${esc("Book Now")}</a>` : "";
+  const book = service ? bookTag(site, service, "topbar", "btn btn-solid topbar-book") : "";
   return `<header class="topbar">
   <div class="topbar-inner">
     <a class="topbar-brand" href="${depth || "./"}">${logo || `<span class="topbar-name">${esc(site.businessName)}</span>`}</a>
@@ -438,7 +438,7 @@ function serviceBody(site, service) {
   <p>${esc(service.includes)}</p>
   <p>${esc(String(service.durationMin))} minutes. ${esc(locationLine(site))}.</p>
   ${service.placeholder ? `<p class="note">Placeholder. ${esc(site.proName)} has not confirmed this visit yet.</p>` : ""}
-  <p><a class="btn btn-solid" href="${esc(bookLink(site, service))}">Book</a></p>
+  <p>${bookTag(site, service, "card", "btn btn-solid")}</p>
 </header>`;
 }
 
@@ -481,7 +481,7 @@ function hero(site) {
     : "";
   const status = confirmedHours(site) ? `<p class="status-slot hero-status"><span data-open-status></span></p>` : "";
   const service = site.services.find((item) => item.slug === site.heroService) || site.services[0];
-  const book = service ? `<p class="hero-book"><a class="btn btn-solid" data-track="book" href="${esc(bookLink(site, service))}">${esc("Book Now")}</a></p>` : "";
+  const book = service ? `<p class="hero-book">${bookTag(site, service, "other", "btn btn-solid")}</p>` : "";
   return `<section class="hero">
   <div class="hero-media">${track}</div>
   <div class="hero-copy">
@@ -507,7 +507,7 @@ function factsCard(site) {
   }
   if (languages.length) bits.push(`<p class="facts-lang">${esc(languages.join(" and "))}.</p>`);
   if (service) {
-    bits.push(`<p class="facts-book"><a class="btn btn-solid" data-track="book" href="${esc(bookLink(site, service))}">${esc("Book Now")}</a></p>`);
+    bits.push(`<p class="facts-book">${bookTag(site, service, "other", "btn btn-solid")}</p>`);
   }
   if (!bits.length) return "";
   return `<aside class="facts-card">${bits.join("")}</aside>`;
@@ -586,7 +586,7 @@ function menu(site, withNext, depth) {
       ${includes ? `<p>${esc(includes)}</p>` : ""}
       ${visit}
       ${draft ? `<p class="note draft" hidden>${esc(draft)}</p>` : ""}
-      <a class="btn btn-solid book" data-track="book" href="${esc(bookLink(site, service))}">${esc("Book")}</a>
+      ${bookTag(site, service, "card", "btn btn-solid book")}
       ${next}
     </article>`;
   }).join("");
@@ -662,7 +662,7 @@ export function visitorFaq(site) {
     used.add(hit);
     return answer;
   }
-  items.push({ q: "How do I book?", a: take("how do i book") || "Tap Book Now, pick a service, and choose a time." });
+  items.push({ q: "How do I book?", a: take("how do i book") || bookAnswer(site) });
   const plan = take("how long") || durationAnswer(site);
   if (plan) items.push({ q: "How long should I plan?", a: plan });
   if (speaksSpanish(site)) {
@@ -739,7 +739,7 @@ function location(site) {
   const lines = addressParts(site);
   const service = site.services.find((item) => item.slug === site.heroService) || site.services[0];
   const book = service
-    ? `<a class="book-next" data-book-next data-track="book" href="${esc(bookLink(site, service))}" hidden></a>`
+    ? bookTag(site, service, "next", "book-next", " data-book-next hidden")
     : "";
   const status = confirmedHours(site)
     ? `<p class="loc-status"><span class="dot" aria-hidden="true"></span><span data-place-status></span>${book}</p>`
@@ -780,13 +780,50 @@ function bookBar(site) {
   <a class="dock-link" data-track="call" href="tel:${esc(site.phoneTel)}">${icon('<path fill="currentColor" d="M6.6 3.8c.3-.3.8-.4 1.2-.2l2.1.9c.4.2.7.6.7 1.1l-.1 2.2c0 .4-.2.7-.6.9L8.7 10a12 12 0 0 0 5.3 5.3l.7-1.2c.2-.4.5-.6.9-.6l2.2-.1c.5 0 .9.3 1.1.7l.9 2.1c.2.4.1.9-.2 1.2l-1.3 1.3c-.3.3-.8.5-1.3.4C9.8 18.4 5.6 14.2 4.9 7.1c-.1-.5.1-1 .4-1.3z"/>')}<span>${esc("Call")}</span></a>
   <a class="dock-link" data-track="directions" href="${directionsLink(site)}">${icon('<path fill="currentColor" d="M12 2.8a6.2 6.2 0 0 0-6.2 6.2c0 4.6 6.2 12.2 6.2 12.2s6.2-7.6 6.2-12.2A6.2 6.2 0 0 0 12 2.8zm0 8.4a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/>')}<span>${esc("Directions")}</span></a>
   ${ig}
-  <a class="btn btn-solid bar-book" data-track="book" href="${esc(bookLink(site, service))}">${esc("Book Now")}</a>
+  ${bookTag(site, service, "bar", "btn btn-solid bar-book")}
 </nav>`;
 }
 
 function bookLink(site, service) {
   const join = site.bookBase.includes("?") ? "&" : "?";
   return `${site.bookBase}${join}service=${service.slug}`;
+}
+
+// Tenant pages stay on the phone while Suite Book is hidden in production.
+// Flip this and rebuild to point the buttons at /book/<slug> again.
+const SUITE_BOOK_PUBLIC_LINKS = false;
+
+function externalBookingUrl(site) {
+  const raw = String(site.bookingUrl || site.booking_url || "").trim();
+  return /^https?:\/\//i.test(raw) ? raw : "";
+}
+
+function callHref(site) {
+  const tel = String(site.phoneTel || "").trim();
+  if (!/^\+\d{11,15}$/.test(tel)) throw new Error(`Missing phone for ${site.slug || "tenant"}`);
+  return `tel:${tel}`;
+}
+
+function bookControl(site, service, role) {
+  const external = externalBookingUrl(site);
+  if (external) {
+    return { href: external, label: role === "card" ? "Book" : "Book Now", track: "book" };
+  }
+  if (SUITE_BOOK_PUBLIC_LINKS) {
+    return { href: bookLink(site, service), label: role === "card" ? "Book" : "Book Now", track: "book" };
+  }
+  if (role === "topbar") return { href: callHref(site), label: "Book Now", track: "book" };
+  return { href: callHref(site), label: "Call to book", track: "call" };
+}
+
+function bookAnswer(site) {
+  if (externalBookingUrl(site) || SUITE_BOOK_PUBLIC_LINKS) return "Tap Book Now, pick a service, and choose a time.";
+  return "Call to book. The phone number is on this page.";
+}
+
+function bookTag(site, service, role, className, extra = "") {
+  const action = bookControl(site, service, role);
+  return `<a class="${className}" data-track="${action.track}" href="${esc(action.href)}"${extra}>${esc(action.label)}</a>`;
 }
 
 export function placeStatus(date, hours) {
@@ -874,7 +911,7 @@ function slotsScript(site) {
       document.querySelectorAll("[data-book-next]").forEach(function(link){
         if(statusText.state==="closed" && statusText.nextDay){
           link.hidden=false;
-          link.textContent="Book for "+statusText.nextDay;
+          link.textContent=${SUITE_BOOK_PUBLIC_LINKS ? '"Book for "+statusText.nextDay' : '"Call to book"'};
         }
       });
     }
@@ -1223,7 +1260,8 @@ function businessNode(site) {
 
 function quickFacts(site) {
   const services = site.services.filter((service) => !service.placeholder).map((service) => `${service.name} (${service.durationMin} min)`).join(", ");
-  return `${site.proName} runs ${site.businessName}. ${site.line} ${locationLine(site)}. Services: ${services}. Hours: ${hoursSentence(site.hours)}. Book at ${site.bookBase}. Phone ${site.phone}. Clients come from ${(site.location.areas || []).join(", ")}. The suite is in ${site.location.city}.`;
+  const how = SUITE_BOOK_PUBLIC_LINKS ? `Book at ${site.bookBase}` : `Call ${site.phone} to book`;
+  return `${site.proName} runs ${site.businessName}. ${site.line} ${locationLine(site)}. Services: ${services}. Hours: ${hoursSentence(site.hours)}. ${how}. Phone ${site.phone}. Clients come from ${(site.location.areas || []).join(", ")}. The suite is in ${site.location.city}.`;
 }
 
 function hoursSentence(hours) {
@@ -1231,7 +1269,7 @@ function hoursSentence(hours) {
 }
 
 function llms(site) {
-  const services = site.services.map((service) => `- ${service.name} (${service.durationMin} min): ${site.origin}/services/${service.slug}/ — book ${bookLink(site, service)}`).join("\n");
+  const services = site.services.map((service) => `- ${service.name} (${service.durationMin} min): ${site.origin}/services/${service.slug}/ — ${bookControl(site, service, "card").label} ${bookControl(site, service, "card").href}`).join("\n");
   const faqs = realFaq(site).map((item) => `Q: ${item.q}\nA: ${item.a}`).join("\n\n");
   return `# ${site.businessName}
 

@@ -880,7 +880,7 @@ details p { margin: 0 0 0.7rem; }
     <a class="topbar-brand" href="../../"><picture class="topbar-logo"><source media="(min-width: 1024px)" type="image/avif" srcset="../../assets/cultural-hair-care/logo.avif 1.67x"><source type="image/avif" srcset="../../assets/cultural-hair-care/logo.avif 2x"><source media="(min-width: 1024px)" type="image/webp" srcset="../../assets/cultural-hair-care/logo.webp 1.67x"><source type="image/webp" srcset="../../assets/cultural-hair-care/logo.webp 2x"><img src="../../assets/cultural-hair-care/logo.png" srcset="../../assets/cultural-hair-care/logo.png 2x" width="123" height="40" alt="Cultural Hair Care" decoding="async"></picture></a>
     <nav class="topnav" aria-label="Pages"><a href="../../#portfolio">Portfolio</a><a href="../../#services">Services</a><a href="../../#location">Location</a><a href="../../#faq">FAQ</a></nav>
     <div class="topbar-tools">
-      <a class="btn btn-solid topbar-book" data-track="book" href="/book/cultural-hair-care?service=curly-haircut">Book Now</a>
+      <a class="btn btn-solid topbar-book" data-track="book" href="tel:+18439345000">Book Now</a>
       <div class="sitemenu">
         <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span class="burger" aria-hidden="true"></span></button>
         <details class="menu-fallback">
@@ -899,7 +899,7 @@ details p { margin: 0 0 0.7rem; }
   <p>A wash and style for curly hair.</p>
   <p>60 minutes. Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 12, Summerville, SC 29485.</p>
   
-  <p><a class="btn btn-solid" href="/book/cultural-hair-care?service=curly-hair-wash-and-style">Book</a></p>
+  <p><a class="btn btn-solid" data-track="call" href="tel:+18439345000">Call to book</a></p>
 </header>
 <p class="sr-only">Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 12, Summerville, SC 29485.</p>
 </div>
@@ -908,7 +908,7 @@ details p { margin: 0 0 0.7rem; }
   <a class="dock-link" data-track="call" href="tel:+18439345000"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 3.8c.3-.3.8-.4 1.2-.2l2.1.9c.4.2.7.6.7 1.1l-.1 2.2c0 .4-.2.7-.6.9L8.7 10a12 12 0 0 0 5.3 5.3l.7-1.2c.2-.4.5-.6.9-.6l2.2-.1c.5 0 .9.3 1.1.7l.9 2.1c.2.4.1.9-.2 1.2l-1.3 1.3c-.3.3-.8.5-1.3.4C9.8 18.4 5.6 14.2 4.9 7.1c-.1-.5.1-1 .4-1.3z"/></svg><span>Call</span></a>
   <a class="dock-link" data-track="directions" href="https://www.google.com/maps/dir/?api=1&destination=Oh%20La%20La%20Salon%20%26%20Studios%2C%204498%20Ladson%20Rd%2C%20Summerville%2C%20SC%2C%2029485&destination_place_id=ChIJnUVyetuJ_ogRow1D3xsE6tc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8a6.2 6.2 0 0 0-6.2 6.2c0 4.6 6.2 12.2 6.2 12.2s6.2-7.6 6.2-12.2A6.2 6.2 0 0 0 12 2.8zm0 8.4a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/></svg><span>Directions</span></a>
   <a class="dock-link" data-track="instagram" data-ig="culturalhaircare" href="https://www.instagram.com/culturalhaircare"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 3.5h8A4.5 4.5 0 0 1 20.5 8v8a4.5 4.5 0 0 1-4.5 4.5H8A4.5 4.5 0 0 1 3.5 16V8A4.5 4.5 0 0 1 8 3.5zm8 1.8H8A2.7 2.7 0 0 0 5.3 8v8A2.7 2.7 0 0 0 8 18.7h8A2.7 2.7 0 0 0 18.7 16V8A2.7 2.7 0 0 0 16 5.3zM12 8.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 1.7a2.1 2.1 0 1 0 2.1 2.1A2.1 2.1 0 0 0 12 9.9zm4.4-2.6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg><span>Instagram</span></a>
-  <a class="btn btn-solid bar-book" data-track="book" href="/book/cultural-hair-care?service=curly-haircut">Book Now</a>
+  <a class="btn btn-solid bar-book" data-track="call" href="tel:+18439345000">Call to book</a>
 </nav>
 <script>
 (function(){
@@ -991,7 +991,7 @@ details p { margin: 0 0 0.7rem; }
       document.querySelectorAll("[data-book-next]").forEach(function(link){
         if(statusText.state==="closed" && statusText.nextDay){
           link.hidden=false;
-          link.textContent="Book for "+statusText.nextDay;
+          link.textContent="Call to book";
         }
       });
     }
