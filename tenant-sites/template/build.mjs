@@ -105,7 +105,7 @@ function esc(value) {
 if (modes.includes("preview")) {
   const links = loadTenants().map((config) => {
     const note = config.demo ? "Demo brand" : "Real listing";
-    const call = config.phoneTel ? ` <a href="tel:${esc(config.phoneTel)}">Call to book</a>` : "";
+    const call = config.phoneTel ? ` <a href="tel:${esc(config.phoneTel)}">Book Now</a>` : "";
     return `<li><a href="${esc(config.slug)}/">${esc(config.businessName)}</a> — ${note}.${call}</li>`;
   }).join("");
   const html = `<!DOCTYPE html>
