@@ -82,6 +82,11 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.match(preview.files["index.html"], /"address2":"Suite 12"/);
   assert.doesNotMatch(preview.files["index.html"], />Map</);
   assert.match(preview.files["index.html"], /topbar-logo/);
+  assert.match(preview.files["index.html"], /logo\.avif 2x/);
+  assert.match(preview.files["index.html"], /logo\.avif 1\.67x/);
+  assert.match(preview.files["index.html"], /class="facts-card"/);
+  assert.match(preview.files["index.html"], /Inside Oh La La Salon &amp; Studios, Suite 12/);
+  assert.match(preview.files["index.html"], /class="facts-lang">English and Spanish\./);
   assert.match(preview.files["index.html"], /Do you speak Spanish/);
   assert.doesNotMatch(preview.files["index.html"], /Traducci/);
   assert.match(preview.files["index.html"], /lang="en"/);

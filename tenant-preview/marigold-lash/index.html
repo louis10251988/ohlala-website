@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Marigold Lash Room">
 <meta property="og:image" content="assets/og.png">
 <meta name="twitter:image" content="assets/og.png">
-<link rel="preload" as="image" href="assets/marigold-lash/hero.avif" type="image/avif" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" imagesrcset="assets/marigold-lash/hero.avif 640w" imagesizes="(min-width: 1024px) 680px, 92vw" fetchpriority="high">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Avery Quinn | Marigold Lash Room | Summerville, SC">
 <meta name="twitter:description" content="Avery Quinn is a made-up lash and brow pro for this demo. English. Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 7, Summerville, SC 29485.">
@@ -671,7 +671,7 @@ details p { margin: 0 0 0.7rem; }
   padding: 0;
   min-height: 2.8em;
   color: var(--ink);
-  font-family: var(--display);
+  font-family: var(--body);
   font-size: 1.45rem;
   font-weight: 600;
   line-height: 1.2;
@@ -719,8 +719,8 @@ details p { margin: 0 0 0.7rem; }
 .pair-row .frame img { border-radius: 12px; }
 
 .topnav { display: none; }
-.hero-media, .hero-copy, .where-layout, .where-main { display: contents; }
-.hero-book, .map-card { display: none; }
+.hero-media, .hero-copy, .where-layout, .where-main, .about-layout, .about-copy { display: contents; }
+.hero-book, .map-card, .facts-card { display: none; }
 #location h2, #faq h2, .faq-q { font-family: var(--body); }
 .addr {
   display: flex;
@@ -758,7 +758,6 @@ details p { margin: 0 0 0.7rem; }
 }
 
 @media (min-width: 1024px) {
-  body { padding-bottom: 3rem; }
   .wrap { width: min(1200px, calc(100% - 4rem)); }
   .topbar-inner { max-width: 1200px; padding: 0 1.5rem; gap: 1.25rem; }
   .topnav {
@@ -781,6 +780,13 @@ details p { margin: 0 0 0.7rem; }
   .topbar-book.btn { display: inline-flex; min-height: 44px; }
   .sitemenu { display: none; }
   .bookbar { display: none; }
+  .topbar { min-height: calc(68px + env(safe-area-inset-top)); }
+  .topbar-inner { min-height: 68px; align-items: center; }
+  .topbar-logo, .topbar-logo img { height: 48px; width: auto; }
+  body { padding-top: calc(68px + env(safe-area-inset-top)); padding-bottom: 3rem; }
+  #about, #gallery, #services, #faq, #location {
+    scroll-margin-top: calc(80px + env(safe-area-inset-top));
+  }
   .hero {
     display: grid;
     grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.15fr);
@@ -788,8 +794,8 @@ details p { margin: 0 0 0.7rem; }
     align-items: center;
     margin-top: 1.25rem;
   }
-  .hero-media, .hero-copy { display: block; }
-  .hero-copy { order: -1; display: flex; flex-direction: column; justify-content: center; }
+  .hero-media, .hero-copy { display: block; align-self: center; }
+  .hero-copy { order: -1; }
   .hero h1 { margin-top: 0; font-size: clamp(3.1rem, 4.6vw, 4.8rem); }
   .hero-book { display: block; margin: 0.4rem 0 0; }
   .hero-book .btn { min-width: 11rem; }
@@ -804,6 +810,43 @@ details p { margin: 0 0 0.7rem; }
   .map-card { display: block; }
   .loc-actions { display: none; }
   #location h2 { margin-bottom: 0.8rem; }
+  #about { max-width: none; }
+  .about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 68ch) minmax(240px, 1fr);
+    gap: 2.5rem 3rem;
+    align-items: start;
+  }
+  .about-copy { display: block; max-width: 68ch; }
+  .facts-card {
+    display: block;
+    padding: 1.25rem 1.35rem 1.35rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .facts-status {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.85rem;
+    min-height: 1.6em;
+    font-family: var(--body);
+    font-weight: 650;
+  }
+  .facts-status .dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--line);
+    flex: none;
+  }
+  .facts-status.is-open .dot { background: #1F7A4D; }
+  .facts-status.is-closed .dot { background: #8C8178; }
+  .facts-suite, .facts-lang { margin: 0 0 0.55rem; }
+  .facts-book { margin: 1rem 0 0; }
+  .layout-studio .facts-card { border-radius: 4px; }
+  #faq { max-width: 68ch; margin-left: auto; margin-right: auto; }
 }
 
 @media (min-width: 1280px) {
@@ -817,7 +860,7 @@ details p { margin: 0 0 0.7rem; }
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="topbar-brand" href="./"><picture class="topbar-logo"><source type="image/avif" srcset="assets/marigold-lash/logo.avif"><source type="image/webp" srcset="assets/marigold-lash/logo.webp"><img src="assets/marigold-lash/logo.png" width="223" height="40" alt="Marigold Lash Room" decoding="async"></picture></a>
+    <a class="topbar-brand" href="./"><picture class="topbar-logo"><source media="(min-width: 1024px)" type="image/avif" srcset="assets/marigold-lash/logo.avif 1.67x"><source type="image/avif" srcset="assets/marigold-lash/logo.avif 2x"><source media="(min-width: 1024px)" type="image/webp" srcset="assets/marigold-lash/logo.webp 1.67x"><source type="image/webp" srcset="assets/marigold-lash/logo.webp 2x"><img src="assets/marigold-lash/logo.png" srcset="assets/marigold-lash/logo.png 2x" width="223" height="40" alt="Marigold Lash Room" decoding="async"></picture></a>
     <nav class="topnav" aria-label="Pages"><a href="./#gallery">Gallery</a><a href="./#about">About</a><a href="./#services">Services</a><a href="./#location">Location</a><a href="./#faq">FAQ</a></nav>
     <div class="topbar-tools">
       <a class="btn btn-solid topbar-book" data-track="book" href="/book/marigold-lash?service=lash-lift">Book Now</a>
@@ -835,7 +878,7 @@ details p { margin: 0 0 0.7rem; }
 <main id="main">
 <div class="wrap">
 <section class="hero" id="gallery">
-  <div class="hero-media"><div class="ba-track" tabindex="0" aria-label="Gallery"><figure class="ba-slide shot" id="ba-hero"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/hero.avif 640w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw"><source type="image/webp" srcset="assets/marigold-lash/hero.webp 640w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw"><img src="assets/marigold-lash/hero.webp" srcset="assets/marigold-lash/hero.webp 640w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw" width="640" height="480" alt="Example photo. A drawn demo lash set, not a client." fetchpriority="high" decoding="async"></picture></span></figure><figure class="ba-slide shot" id="ba-before"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/before.avif 280w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw"><source type="image/webp" srcset="assets/marigold-lash/before.webp 280w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw"><img src="assets/marigold-lash/before.webp" srcset="assets/marigold-lash/before.webp 280w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw" width="280" height="280" alt="Example photo. A drawn before example." loading="lazy" decoding="async"></picture></span><figcaption class="slide-cap">Before</figcaption></figure><figure class="ba-slide shot" id="ba-after"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/after.avif 280w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw"><source type="image/webp" srcset="assets/marigold-lash/after.webp 280w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw"><img src="assets/marigold-lash/after.webp" srcset="assets/marigold-lash/after.webp 280w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw" width="280" height="280" alt="Example photo. A drawn after example." loading="lazy" decoding="async"></picture></span><figcaption class="slide-cap">After</figcaption></figure></div><div class="ba-dots"><a href="#ba-hero" aria-label="Photo" aria-current="true"></a><a href="#ba-before" aria-label="Before"></a><a href="#ba-after" aria-label="After"></a><button type="button" class="slide-toggle" aria-pressed="true" aria-label="Pause slides"><span aria-hidden="true">❚❚</span></button></div></div>
+  <div class="hero-media"><div class="ba-track" tabindex="0" aria-label="Gallery"><figure class="ba-slide shot" id="ba-hero"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/hero.avif 640w" sizes="(min-width: 1024px) 680px, 92vw"><source type="image/webp" srcset="assets/marigold-lash/hero.webp 640w" sizes="(min-width: 1024px) 680px, 92vw"><img src="assets/marigold-lash/hero.webp" srcset="assets/marigold-lash/hero.webp 640w" sizes="(min-width: 1024px) 680px, 92vw" width="640" height="480" alt="Example photo. A drawn demo lash set, not a client." fetchpriority="high" decoding="async"></picture></span></figure><figure class="ba-slide shot" id="ba-before"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/before.avif 280w" sizes="(min-width: 1024px) 680px, 92vw"><source type="image/webp" srcset="assets/marigold-lash/before.webp 280w" sizes="(min-width: 1024px) 680px, 92vw"><img src="assets/marigold-lash/before.webp" srcset="assets/marigold-lash/before.webp 280w" sizes="(min-width: 1024px) 680px, 92vw" width="280" height="280" alt="Example photo. A drawn before example." loading="lazy" decoding="async"></picture></span><figcaption class="slide-cap">Before</figcaption></figure><figure class="ba-slide shot" id="ba-after"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/after.avif 280w" sizes="(min-width: 1024px) 680px, 92vw"><source type="image/webp" srcset="assets/marigold-lash/after.webp 280w" sizes="(min-width: 1024px) 680px, 92vw"><img src="assets/marigold-lash/after.webp" srcset="assets/marigold-lash/after.webp 280w" sizes="(min-width: 1024px) 680px, 92vw" width="280" height="280" alt="Example photo. A drawn after example." loading="lazy" decoding="async"></picture></span><figcaption class="slide-cap">After</figcaption></figure></div><div class="ba-dots"><a href="#ba-hero" aria-label="Photo" aria-current="true"></a><a href="#ba-before" aria-label="Before"></a><a href="#ba-after" aria-label="After"></a><button type="button" class="slide-toggle" aria-pressed="true" aria-label="Pause slides"><span aria-hidden="true">❚❚</span></button></div></div>
   <div class="hero-copy">
   <h1>Avery Quinn</h1>
   <p class="hero-line">Lash and brow studio · Demo</p>
@@ -844,7 +887,7 @@ details p { margin: 0 0 0.7rem; }
   <p class="hero-book"><a class="btn btn-solid" data-track="book" href="/book/marigold-lash?service=lash-lift">Book Now</a></p>
   </div>
 </section>
-<section id="about"><h2>About</h2><p>Marigold Lash Room is a made-up lash and brow studio used to show how a new tenant site is built. Avery Quinn is not a real person and does not rent a suite at Oh La La Salon &amp; Studios.</p><p>English.</p></section>
+<section id="about"><h2>About</h2><div class="about-layout"><div class="about-copy"><p>Marigold Lash Room is a made-up lash and brow studio used to show how a new tenant site is built. Avery Quinn is not a real person and does not rent a suite at Oh La La Salon &amp; Studios.</p><p>English.</p></div><aside class="facts-card"><p class="facts-status"><span class="dot" aria-hidden="true"></span><span data-place-status></span></p><p class="facts-suite">Inside Oh La La Salon &amp; Studios, Suite 7</p><p class="facts-lang">English.</p><p class="facts-book"><a class="btn btn-solid" data-track="book" href="/book/marigold-lash?service=lash-lift">Book Now</a></p></aside></div></section>
 <section id="services"><h2>Services</h2><p class="ask">What do you want?</p><nav class="picker" aria-label="Choose a service"><a href="#lash-lift">Lash lift</a><a href="#brow-shape">Brows</a><a href="#lash-tint">Tint</a></nav><div class="menu"><article class="svc" id="lash-lift">
       <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/after.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><source type="image/webp" srcset="assets/marigold-lash/after.webp 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/marigold-lash/after.webp" srcset="assets/marigold-lash/after.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. A drawn demo of finished lashes." loading="lazy" decoding="async"></picture></span></div>
       <h3>Lash lift</h3>

@@ -243,7 +243,7 @@ ${site.noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta nam
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.businessName)}">
-${kind === "home" ? `<meta property="og:image" content="${esc(ogImage(site, depth))}">\n<meta name="twitter:image" content="${esc(ogImage(site, depth))}">\n` : ""}${kind === "home" && site.hero ? `<link rel="preload" as="image" href="${depth}assets/${esc(site.hero.src.replace(/\.webp$/, ".avif"))}" type="image/avif" fetchpriority="high">\n` : ""}<meta name="twitter:card" content="${kind === "home" ? "summary_large_image" : "summary"}">
+${kind === "home" ? `<meta property="og:image" content="${esc(ogImage(site, depth))}">\n<meta name="twitter:image" content="${esc(ogImage(site, depth))}">\n` : ""}${kind === "home" ? heroPreload(site, depth) : ""}<meta name="twitter:card" content="${kind === "home" ? "summary_large_image" : "summary"}">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="theme-color" content="${esc(site.colors.accent)}">
@@ -337,15 +337,32 @@ function hoursAttr(site) {
   return ` data-hours="${esc(JSON.stringify(rows))}"`;
 }
 
+function logoDensity(pixels, cssPx) {
+  const value = Number(pixels) / cssPx;
+  if (!Number.isFinite(value) || value <= 0) return "1x";
+  const nearest = Math.round(value);
+  if (Math.abs(value - nearest) < 0.06) return `${nearest}x`;
+  return `${Math.round(value * 100) / 100}x`;
+}
+
+function logoSource(file, depth, type, mobile, desktop) {
+  if (!file) return "";
+  const url = `${depth}assets/${esc(file)}`;
+  return `<source media="(min-width: 1024px)" type="${type}" srcset="${url} ${desktop}"><source type="${type}" srcset="${url} ${mobile}">`;
+}
+
 function logoPicture(site, depth) {
   const logo = site.logo;
   if (!logo || !logo.src || logo.fits === false) return "";
   const height = 40;
   const width = Math.round(height * Number(logo.width) / Number(logo.height));
   if (!Number.isFinite(width) || width > LOGO_SLOT) return "";
-  const avif = logo.avif ? `<source type="image/avif" srcset="${depth}assets/${esc(logo.avif)}">` : "";
-  const webp = logo.webp ? `<source type="image/webp" srcset="${depth}assets/${esc(logo.webp)}">` : "";
-  return `<picture class="topbar-logo">${avif}${webp}<img src="${depth}assets/${esc(logo.src)}" width="${width}" height="${height}" alt="${esc(site.businessName)}" decoding="async"></picture>`;
+  const mobile = logoDensity(logo.height, 40);
+  const desktop = logoDensity(logo.height, 48);
+  const avif = logoSource(logo.avif, depth, "image/avif", mobile, desktop);
+  const webp = logoSource(logo.webp, depth, "image/webp", mobile, desktop);
+  const png = `${depth}assets/${esc(logo.src)}`;
+  return `<picture class="topbar-logo">${avif}${webp}<img src="${png}" srcset="${png} ${mobile}" width="${width}" height="${height}" alt="${esc(site.businessName)}" decoding="async"></picture>`;
 }
 
 function topBar(site, depth) {
@@ -392,6 +409,18 @@ function serviceBody(site, service) {
 </header>`;
 }
 
+function heroPreload(site, depth) {
+  if (!site.hero) return "";
+  const sizes = "(min-width: 1024px) 680px, 92vw";
+  const avif = (site.hero.sources || []).filter((item) => item.type === "image/avif");
+  if (avif.length) {
+    const set = avif.map((item) => `${depth}assets/${item.src} ${item.w}w`).join(", ");
+    return `<link rel="preload" as="image" type="image/avif" imagesrcset="${esc(set)}" imagesizes="${sizes}" fetchpriority="high">\n`;
+  }
+  const href = String(site.hero.src).replace(/\.webp$/, ".avif");
+  return `<link rel="preload" as="image" href="${depth}assets/${esc(href)}" type="image/avif" fetchpriority="high">\n`;
+}
+
 function hero(site) {
   const trust = [
     site.privateSuite ? `Private suite at ${site.location.name}.` : "",
@@ -403,7 +432,7 @@ function hero(site) {
   const pair = site.beforeAfter || {};
   if (pair.before) slides.push({ photo: pair.before, id: "ba-before", caption: "Before", label: "Before" });
   if (pair.after) slides.push({ photo: pair.after, id: "ba-after", caption: "After", label: "After" });
-  const sizes = "(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw";
+  const sizes = "(min-width: 1024px) 680px, 92vw";
   const figures = slides.map((slide, index) => `<figure class="ba-slide shot" id="${slide.id}">${frame(slide.photo, "", index === 0, false, sizes, site)}${slide.caption ? `<figcaption class="slide-cap">${esc(slide.caption)}</figcaption>` : ""}</figure>`).join("");
   const dots = slides.map((slide, index) => `<a href="#${slide.id}" aria-label="${esc(slide.label)}"${index === 0 ? ' aria-current="true"' : ""}></a>`).join("");
   const toggle = slides.length > 1
@@ -427,6 +456,25 @@ function hero(site) {
 </section>`;
 }
 
+function factsCard(site) {
+  const service = site.services.find((item) => item.slug === site.heroService) || site.services[0];
+  const languages = (site.spokenLanguages || []).map((lang) => String(lang || "").trim()).filter(Boolean);
+  const suite = suiteText(site);
+  const bits = [];
+  if (confirmedHours(site)) {
+    bits.push(`<p class="facts-status"><span class="dot" aria-hidden="true"></span><span data-place-status></span></p>`);
+  }
+  if (suite && site.location && site.location.name) {
+    bits.push(`<p class="facts-suite">${esc(`Inside ${site.location.name}, ${suite}`)}</p>`);
+  }
+  if (languages.length) bits.push(`<p class="facts-lang">${esc(languages.join(" and "))}.</p>`);
+  if (service) {
+    bits.push(`<p class="facts-book"><a class="btn btn-solid" data-track="book" href="${esc(bookLink(site, service))}">${esc("Book Now")}</a></p>`);
+  }
+  if (!bits.length) return "";
+  return `<aside class="facts-card">${bits.join("")}</aside>`;
+}
+
 function about(site) {
   const bio = visitorText(site.bio) || visitorText(site.line);
   if (!bio) return "";
@@ -434,7 +482,7 @@ function about(site) {
   const languages = (site.spokenLanguages || []).map((lang) => String(lang || "").trim()).filter(Boolean);
   const already = languages.length && languages.every((lang) => bio.toLowerCase().includes(lang.toLowerCase()));
   if (languages.length && !already) parts.push(`<p>${esc(languages.join(" and "))}.</p>`);
-  return `<section id="about"><h2>${esc("About")}</h2>${parts.join("")}</section>`;
+  return `<section id="about"><h2>${esc("About")}</h2><div class="about-layout"><div class="about-copy">${parts.join("")}</div>${factsCard(site)}</div></section>`;
 }
 
 function servicesBody(site, depth) {
