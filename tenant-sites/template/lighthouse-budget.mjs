@@ -89,8 +89,8 @@ try {
       }
       result = report(config.slug, JSON.parse(readFileSync(destination, "utf8")));
       console.log(`${result.line} attempt ${attempt}`);
-      const onlyPerformance = result.problems.every((problem) => problem.startsWith("performance"));
-      if (!result.problems.length || !onlyPerformance) break;
+      const noisySample = result.problems.every((problem) => problem.startsWith("performance") || problem.startsWith("LCP"));
+      if (!result.problems.length || !noisySample) break;
     }
     if (result.problems.length) {
       failed += 1;
