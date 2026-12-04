@@ -19,12 +19,9 @@ shortName: Oh La La
 lat: 32.9584996
 lng: -80.1600938
 osmWay: 735750971
-mapImage:
-  src: locations/summerville/map.webp
-  webp: locations/summerville/map.webp
-  avif: locations/summerville/map.avif
-  width: 640
-  height: 420
+# Keyless Google place for this salon, from the maps embed response.
+# It resolves to OH LA LA SALON STUDIOS, not the tattoo shop at this address.
+googlePlaceId: ChIJnUVyetuJ_ogRow1D3xsE6tc
 site: https://ohlalasalonstudio.com
 # Map link for this address. Directions buttons use this.
 map: "https://www.google.com/maps/search/?api=1&query=Oh%20La%20La%20Salon%20%26%20Studios%204498%20Ladson%20Rd%20Summerville%20SC%2029485"

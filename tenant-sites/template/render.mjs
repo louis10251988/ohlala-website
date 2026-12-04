@@ -59,18 +59,25 @@ function ogImage(site, depth) {
   return site.mode === "standalone" ? `${site.origin}/assets/og.png` : path;
 }
 
+function placeQuery(site) {
+  const loc = site.location || {};
+  return [loc.name, loc.street, loc.city, loc.region, loc.postal].filter(Boolean).join(", ");
+}
+
 function mapsLink(site) {
   const loc = site.location || {};
   if (loc.map) return String(loc.map);
-  const query = `${loc.name} ${loc.street} ${loc.city} ${loc.region} ${loc.postal}`;
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeQuery(site))}`;
 }
 
-function appleMapsLink(site) {
+function directionsLink(site) {
   const loc = site.location || {};
-  const query = [loc.name, loc.street, loc.city, loc.region, loc.postal].filter(Boolean).join(", ");
-  const ll = loc.lat != null && loc.lng != null ? `&ll=${encodeURIComponent(`${loc.lat},${loc.lng}`)}` : "";
-  return `https://maps.apple.com/?q=${encodeURIComponent(query)}${ll}`;
+  const place = loc.googlePlaceId ? `&destination_place_id=${encodeURIComponent(loc.googlePlaceId)}` : "";
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(placeQuery(site))}${place}`;
+}
+
+function embedLink(site) {
+  return `https://www.google.com/maps?q=${encodeURIComponent(placeQuery(site))}&output=embed`;
 }
 
 function pinLabel(site) {
@@ -136,12 +143,7 @@ export function buildSite(config, mode) {
       if (site.logo[key]) copies[`assets/${site.logo[key]}`] = site.logo[key];
     }
   }
-  const mapImage = site.location && site.location.mapImage;
-  if (mapImage) {
-    for (const key of ["src", "webp", "avif"]) {
-      if (mapImage[key]) copies[`assets/${mapImage[key]}`] = mapImage[key];
-    }
-  }
+  for (const photo of site.slides || []) remember(copies, photo);
   for (const photo of [site.hero, site.beforeAfter.before, site.beforeAfter.after, ...site.services.map((service) => service.image)]) {
     remember(copies, photo);
   }
@@ -208,6 +210,7 @@ function normalize(config, mode) {
       before: imageOf(config.beforeAfter && config.beforeAfter.before),
       after: imageOf(config.beforeAfter && config.beforeAfter.after),
     },
+    slides: (config.slides || []).map(imageOf).filter(Boolean),
     gallery: (config.gallery || []).map(imageOf).filter(Boolean),
     faq: config.faq || [],
     beforeFirstVisit: String(config.beforeFirstVisit || "").trim(),
@@ -451,11 +454,16 @@ function hero(site) {
     site.licensed ? "Licensed pro." : "",
   ].filter(Boolean).join(" ");
   const intro = String(site.tagline || "").trim() || site.line || site.bio;
+  const listed = site.slides && site.slides.length ? site.slides : null;
   const slides = [];
-  if (site.hero) slides.push({ photo: site.hero, id: "ba-hero", caption: "", label: "Photo" });
-  const pair = site.beforeAfter || {};
-  if (pair.before) slides.push({ photo: pair.before, id: "ba-before", caption: "Before", label: "Before" });
-  if (pair.after) slides.push({ photo: pair.after, id: "ba-after", caption: "After", label: "After" });
+  if (listed) {
+    listed.forEach((photo, index) => slides.push({ photo, id: index === 0 ? "ba-hero" : `ba-slide-${index}`, caption: "", label: "Photo" }));
+  } else {
+    if (site.hero) slides.push({ photo: site.hero, id: "ba-hero", caption: "", label: "Photo" });
+    const pair = site.beforeAfter || {};
+    if (pair.before) slides.push({ photo: pair.before, id: "ba-before", caption: pair.before.example ? "" : "Before", label: pair.before.example ? "Photo" : "Before" });
+    if (pair.after) slides.push({ photo: pair.after, id: "ba-after", caption: pair.after.example ? "" : "After", label: pair.after.example ? "Photo" : "After" });
+  }
   const sizes = "(min-width: 1024px) 680px, 92vw";
   const figures = slides.map((slide, index) => `<figure class="ba-slide shot" id="${slide.id}">${frame(slide.photo, "", index === 0, false, sizes, site)}${slide.caption ? `<figcaption class="slide-cap">${esc(slide.caption)}</figcaption>` : ""}</figure>`).join("");
   const dots = slides.map((slide, index) => `<a href="#${slide.id}" aria-label="${esc(slide.label)}"${index === 0 ? ' aria-current="true"' : ""}></a>`).join("");
@@ -463,7 +471,7 @@ function hero(site) {
     ? `<button type="button" class="slide-toggle" aria-pressed="true" aria-label="Pause slides"><span aria-hidden="true">❚❚</span></button>`
     : "";
   const track = figures
-    ? `<div class="ba-track" tabindex="0" aria-label="Gallery">${figures}</div><div class="ba-dots">${dots}${toggle}</div>`
+    ? `<div class="ba-viewport"><div class="ba-track" tabindex="0" aria-label="Gallery">${figures}</div></div><div class="ba-dots">${dots}${toggle}</div>`
     : "";
   const status = confirmedHours(site) ? `<p class="status-slot hero-status"><span data-open-status></span></p>` : "";
   const service = site.services.find((item) => item.slug === site.heroService) || site.services[0];
@@ -703,30 +711,27 @@ function addressParts(site) {
   };
 }
 
-function mapPicture(site) {
-  const image = site.location && site.location.mapImage;
-  if (!image || !image.src) return "";
-  const width = Number(image.width) || 640;
-  const height = Number(image.height) || 420;
-  const webp = image.webp || image.src;
-  const avif = image.avif ? `<source type="image/avif" srcset="assets/${esc(image.avif)}">` : "";
-  const label = `Map of ${site.location.name}, ${site.location.street}, ${site.location.city}`;
-  return `<picture>${avif}<source type="image/webp" srcset="assets/${esc(webp)}"><img src="assets/${esc(webp)}" width="${width}" height="${height}" alt="${esc(label)}" loading="lazy" decoding="async"></picture>`;
-}
-
 function mapCard(site) {
-  const picture = mapPicture(site);
-  if (!picture) return "";
   const label = pinLabel(site);
+  const lines = addressParts(site);
+  const title = `Map of ${site.location.name}`;
   return `<div class="map-card">
-  <a class="map-art" data-track="directions" data-apple="${esc(appleMapsLink(site))}" href="${mapsLink(site)}">
-    ${picture}
-    <span class="map-dot" aria-hidden="true"></span>
-    ${label ? `<span class="map-pin">${esc(label)}</span>` : ""}
-  </a>
-  <p class="map-credit"><a href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap contributors</a></p>
+  ${label ? `<p class="map-label">${esc(label)}</p>` : ""}
+  <div class="map-slot" data-map-embed="${esc(embedLink(site))}" data-map-title="${esc(title)}">
+    <div class="map-facade">
+      <svg class="map-sketch" viewBox="0 0 640 420" aria-hidden="true">
+        <rect width="640" height="420" fill="var(--soft)"/>
+        <path d="M-20 168H660M-20 286H660M168-20V440M392-20V440" stroke="var(--bg)" stroke-width="22"/>
+        <rect x="214" y="132" width="196" height="128" rx="6" fill="var(--card)" stroke="var(--line)"/>
+        <circle cx="312" cy="188" r="9" fill="var(--accent)"/>
+        <circle cx="312" cy="188" r="3.5" fill="var(--accent-ink)"/>
+      </svg>
+      <p class="map-face-address"><span>${esc(lines.street)}</span><span>${esc(lines.city)}</span></p>
+      <button type="button" class="btn btn-solid map-load">${esc("View on Google Maps")}</button>
+    </div>
+  </div>
   <div class="map-actions">
-    <a class="btn btn-solid" data-track="directions" href="${mapsLink(site)}">${esc("Directions")}</a>
+    <a class="btn btn-solid" data-track="directions" href="${directionsLink(site)}">${esc("Directions")}</a>
     <a class="btn btn-ghost" data-track="call" href="tel:${esc(site.phoneTel)}">${esc("Call")}</a>
   </div>
 </div>`;
@@ -756,7 +761,7 @@ function location(site) {
       ${tip ? `<p class="entry-tip">${esc(tip)}</p>` : ""}
       ${hoursTable(site)}
       <div class="loc-actions" id="directions">
-        <a class="btn btn-solid" data-track="directions" href="${mapsLink(site)}">${esc("Directions")}</a>
+        <a class="btn btn-solid" data-track="directions" href="${directionsLink(site)}">${esc("Directions")}</a>
         <a class="btn btn-ghost" data-track="call" href="tel:${esc(site.phoneTel)}">${esc("Call")}</a>
       </div>
     </div>
@@ -777,7 +782,7 @@ function bookBar(site) {
     : "";
   return `<nav class="bookbar" aria-label="Contact and booking">
   <a class="dock-link" data-track="call" href="tel:${esc(site.phoneTel)}">${icon('<path fill="currentColor" d="M6.6 3.8c.3-.3.8-.4 1.2-.2l2.1.9c.4.2.7.6.7 1.1l-.1 2.2c0 .4-.2.7-.6.9L8.7 10a12 12 0 0 0 5.3 5.3l.7-1.2c.2-.4.5-.6.9-.6l2.2-.1c.5 0 .9.3 1.1.7l.9 2.1c.2.4.1.9-.2 1.2l-1.3 1.3c-.3.3-.8.5-1.3.4C9.8 18.4 5.6 14.2 4.9 7.1c-.1-.5.1-1 .4-1.3z"/>')}<span>${esc("Call")}</span></a>
-  <a class="dock-link" data-track="directions" href="${mapsLink(site)}">${icon('<path fill="currentColor" d="M12 2.8a6.2 6.2 0 0 0-6.2 6.2c0 4.6 6.2 12.2 6.2 12.2s6.2-7.6 6.2-12.2A6.2 6.2 0 0 0 12 2.8zm0 8.4a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/>')}<span>${esc("Directions")}</span></a>
+  <a class="dock-link" data-track="directions" href="${directionsLink(site)}">${icon('<path fill="currentColor" d="M12 2.8a6.2 6.2 0 0 0-6.2 6.2c0 4.6 6.2 12.2 6.2 12.2s6.2-7.6 6.2-12.2A6.2 6.2 0 0 0 12 2.8zm0 8.4a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/>')}<span>${esc("Directions")}</span></a>
   ${ig}
   <a class="btn btn-solid bar-book" data-track="book" href="${esc(bookLink(site, service))}">${esc("Book Now")}</a>
 </nav>`;
@@ -911,13 +916,19 @@ function slotsScript(site) {
       if(event.target.closest("a")) setMenu(false);
     });
   }
-  var appleDevice = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  if(appleDevice){
-    document.querySelectorAll("[data-apple]").forEach(function(link){
-      var next = link.getAttribute("data-apple");
-      if(next) link.href = next;
+  document.querySelectorAll(".map-load").forEach(function(button){
+    button.addEventListener("click", function(){
+      var slot = button.closest(".map-slot");
+      if(!slot || slot.querySelector("iframe")) return;
+      var frame = document.createElement("iframe");
+      frame.src = slot.getAttribute("data-map-embed");
+      frame.title = slot.getAttribute("data-map-title") || "Map";
+      frame.loading = "lazy";
+      frame.referrerPolicy = "no-referrer-when-downgrade";
+      frame.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+      slot.replaceChildren(frame);
     });
-  }
+  });
   if((menuNav || document.querySelector(".topnav")) && "IntersectionObserver" in window){
     var sectionLinks=[].slice.call(document.querySelectorAll(".menu-panel a[href*='#'], .topnav a[href*='#']"));
     var sectionNodes=sectionLinks.map(function(link){

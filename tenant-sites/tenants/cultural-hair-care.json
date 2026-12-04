@@ -268,53 +268,47 @@
     "alt": "Example photo. Warm auburn curls filling the frame in salon light, with no face visible.",
     "credit": "Photo by Engin Akyurt on Pexels",
     "sources": [
-      { "src": "cultural-hair-care/slides/slide-1-412.avif", "w": 412, "type": "image/avif" },
-      { "src": "cultural-hair-care/slides/slide-1-824.avif", "w": 824, "type": "image/avif" },
-      { "src": "cultural-hair-care/slides/slide-1-1280.avif", "w": 1280, "type": "image/avif" },
-      { "src": "cultural-hair-care/slides/slide-1-412.webp", "w": 412, "type": "image/webp" },
-      { "src": "cultural-hair-care/slides/slide-1-824.webp", "w": 824, "type": "image/webp" },
-      { "src": "cultural-hair-care/slides/slide-1-1280.webp", "w": 1280, "type": "image/webp" },
-      { "src": "cultural-hair-care/slides/slide-1-824.jpg", "w": 824, "type": "image/jpeg" },
-      { "src": "cultural-hair-care/slides/slide-1-1280.jpg", "w": 1280, "type": "image/jpeg" }
+      {
+        "src": "cultural-hair-care/slides/slide-1-412.avif",
+        "w": 412,
+        "type": "image/avif"
+      },
+      {
+        "src": "cultural-hair-care/slides/slide-1-824.avif",
+        "w": 824,
+        "type": "image/avif"
+      },
+      {
+        "src": "cultural-hair-care/slides/slide-1-1280.avif",
+        "w": 1280,
+        "type": "image/avif"
+      },
+      {
+        "src": "cultural-hair-care/slides/slide-1-412.webp",
+        "w": 412,
+        "type": "image/webp"
+      },
+      {
+        "src": "cultural-hair-care/slides/slide-1-824.webp",
+        "w": 824,
+        "type": "image/webp"
+      },
+      {
+        "src": "cultural-hair-care/slides/slide-1-1280.webp",
+        "w": 1280,
+        "type": "image/webp"
+      },
+      {
+        "src": "cultural-hair-care/slides/slide-1-824.jpg",
+        "w": 824,
+        "type": "image/jpeg"
+      },
+      {
+        "src": "cultural-hair-care/slides/slide-1-1280.jpg",
+        "w": 1280,
+        "type": "image/jpeg"
+      }
     ]
-  },
-  "beforeAfter": {
-    "before": {
-      "example": true,
-      "src": "cultural-hair-care/slides/slide-2-1280.jpg",
-      "width": 1280,
-      "height": 960,
-      "alt": "Example photo. Caramel ringlets filling the frame in warm light, with no face visible.",
-      "credit": "Photo by Engin Akyurt on Pexels",
-      "sources": [
-        { "src": "cultural-hair-care/slides/slide-2-412.avif", "w": 412, "type": "image/avif" },
-        { "src": "cultural-hair-care/slides/slide-2-824.avif", "w": 824, "type": "image/avif" },
-        { "src": "cultural-hair-care/slides/slide-2-1280.avif", "w": 1280, "type": "image/avif" },
-        { "src": "cultural-hair-care/slides/slide-2-412.webp", "w": 412, "type": "image/webp" },
-        { "src": "cultural-hair-care/slides/slide-2-824.webp", "w": 824, "type": "image/webp" },
-        { "src": "cultural-hair-care/slides/slide-2-1280.webp", "w": 1280, "type": "image/webp" },
-        { "src": "cultural-hair-care/slides/slide-2-824.jpg", "w": 824, "type": "image/jpeg" },
-        { "src": "cultural-hair-care/slides/slide-2-1280.jpg", "w": 1280, "type": "image/jpeg" }
-      ]
-    },
-    "after": {
-      "example": true,
-      "src": "cultural-hair-care/slides/slide-3-1280.jpg",
-      "width": 1280,
-      "height": 960,
-      "alt": "Example photo. Dark coily hair filling the frame under a hand, on a warm cream background, with no face visible.",
-      "credit": "Photo by PNW Production on Pexels",
-      "sources": [
-        { "src": "cultural-hair-care/slides/slide-3-412.avif", "w": 412, "type": "image/avif" },
-        { "src": "cultural-hair-care/slides/slide-3-824.avif", "w": 824, "type": "image/avif" },
-        { "src": "cultural-hair-care/slides/slide-3-1280.avif", "w": 1280, "type": "image/avif" },
-        { "src": "cultural-hair-care/slides/slide-3-412.webp", "w": 412, "type": "image/webp" },
-        { "src": "cultural-hair-care/slides/slide-3-824.webp", "w": 824, "type": "image/webp" },
-        { "src": "cultural-hair-care/slides/slide-3-1280.webp", "w": 1280, "type": "image/webp" },
-        { "src": "cultural-hair-care/slides/slide-3-824.jpg", "w": 824, "type": "image/jpeg" },
-        { "src": "cultural-hair-care/slides/slide-3-1280.jpg", "w": 1280, "type": "image/jpeg" }
-      ]
-    }
   },
   "gallery": [
     {
@@ -342,5 +336,157 @@
   "spokenLanguages": [
     "English",
     "Spanish"
+  ],
+  "slides": [
+    {
+      "example": true,
+      "src": "cultural-hair-care/slides/slide-1-1280.jpg",
+      "width": 1280,
+      "height": 960,
+      "alt": "Example photo. Warm auburn curls filling the frame in salon light, with no face visible.",
+      "credit": "Photo by Engin Akyurt on Pexels",
+      "sources": [
+        {
+          "src": "cultural-hair-care/slides/slide-1-412.avif",
+          "w": 412,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-1-824.avif",
+          "w": 824,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-1-1280.avif",
+          "w": 1280,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-1-412.webp",
+          "w": 412,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-1-824.webp",
+          "w": 824,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-1-1280.webp",
+          "w": 1280,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-1-824.jpg",
+          "w": 824,
+          "type": "image/jpeg"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-1-1280.jpg",
+          "w": 1280,
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "example": true,
+      "src": "cultural-hair-care/slides/slide-2-1280.jpg",
+      "width": 1280,
+      "height": 960,
+      "alt": "Example photo. Caramel ringlets filling the frame in warm light, with no face visible.",
+      "credit": "Photo by Engin Akyurt on Pexels",
+      "sources": [
+        {
+          "src": "cultural-hair-care/slides/slide-2-412.avif",
+          "w": 412,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-2-824.avif",
+          "w": 824,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-2-1280.avif",
+          "w": 1280,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-2-412.webp",
+          "w": 412,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-2-824.webp",
+          "w": 824,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-2-1280.webp",
+          "w": 1280,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-2-824.jpg",
+          "w": 824,
+          "type": "image/jpeg"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-2-1280.jpg",
+          "w": 1280,
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "example": true,
+      "src": "cultural-hair-care/slides/slide-3-1280.jpg",
+      "width": 1280,
+      "height": 960,
+      "alt": "Example photo. Dark coily hair filling the frame under a hand, on a warm cream background, with no face visible.",
+      "credit": "Photo by PNW Production on Pexels",
+      "sources": [
+        {
+          "src": "cultural-hair-care/slides/slide-3-412.avif",
+          "w": 412,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-3-824.avif",
+          "w": 824,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-3-1280.avif",
+          "w": 1280,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-3-412.webp",
+          "w": 412,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-3-824.webp",
+          "w": 824,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-3-1280.webp",
+          "w": 1280,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-3-824.jpg",
+          "w": 824,
+          "type": "image/jpeg"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-3-1280.jpg",
+          "w": 1280,
+          "type": "image/jpeg"
+        }
+      ]
+    }
   ]
 }

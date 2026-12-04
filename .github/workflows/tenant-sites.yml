@@ -15,4 +15,5 @@ jobs:
       - run: npm run check-tenants
       - uses: browser-actions/setup-chrome@v1
       - run: npm run build-tenants -- --mode preview
+      - run: npm run check-desktop-book
       - run: npm run check-lighthouse
