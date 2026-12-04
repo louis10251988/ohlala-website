@@ -1,7 +1,6 @@
-import { spawnSync } from "node:child_process";
-import { createServer } from "node:http";
-import { existsSync, readFileSync, statSync } from "node:fs";
-import { extname, join, normalize } from "node:path";
+import { spawn, spawnSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadTenants } from "./load.mjs";
 
@@ -15,37 +14,23 @@ const budgets = {
   lcpMs: 2500,
 };
 
-const types = {
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".js": "text/javascript",
-  ".png": "image/png",
-  ".webp": "image/webp",
-  ".avif": "image/avif",
-  ".svg": "image/svg+xml",
-  ".json": "application/json",
-  ".txt": "text/plain; charset=utf-8",
-  ".xml": "application/xml",
-  ".webmanifest": "application/manifest+json",
-};
+const port = 8899;
 
 function startServer() {
-  const server = createServer((req, res) => {
-    const url = new URL(req.url || "/", "http://127.0.0.1");
-    let path = decodeURIComponent(url.pathname);
-    if (path.endsWith("/")) path += "index.html";
-    const file = normalize(join(repo, path));
-    if (!file.startsWith(repo) || !existsSync(file) || !statSync(file).isFile()) {
-      res.writeHead(404);
-      res.end("missing");
-      return;
-    }
-    res.writeHead(200, { "content-type": types[extname(file)] || "application/octet-stream" });
-    res.end(readFileSync(file));
+  return spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], {
+    cwd: repo,
+    stdio: ["ignore", "ignore", "pipe"],
   });
-  return new Promise((resolve) => {
-    server.listen(0, "127.0.0.1", () => resolve(server));
-  });
+}
+
+function waitForServer() {
+  const url = `http://127.0.0.1:${port}/tenant-preview/cultural-hair-care/index.html`;
+  const started = Date.now();
+  while (Date.now() - started < 10000) {
+    const probe = spawnSync("python3", ["-c", `import urllib.request; urllib.request.urlopen(${JSON.stringify(url)}, timeout=2)`], { encoding: "utf8" });
+    if (probe.status === 0) return;
+  }
+  throw new Error("Preview server did not start.");
 }
 
 function report(slug, json) {
@@ -68,10 +53,10 @@ function report(slug, json) {
   return { line, problems };
 }
 
-const server = await startServer();
-const port = server.address().port;
+const server = startServer();
 let failed = 0;
 try {
+  waitForServer();
   for (const config of loadTenants()) {
     const out = join(repo, "tenant-preview", config.slug, "index.html");
     if (!existsSync(out)) {
@@ -86,17 +71,17 @@ try {
       "lighthouse@12.6.0",
       url,
       "--quiet",
-      "--chrome-flags=--headless=new --no-sandbox",
+      "--chrome-flags=--headless=new --no-sandbox --disable-dev-shm-usage",
       "--only-categories=performance,accessibility,best-practices",
       "--form-factor=mobile",
       "--screenEmulation.mobile",
       "--output=json",
       `--output-path=${destination}`,
-    ], { encoding: "utf8", timeout: 120000 });
+    ], { encoding: "utf8", timeout: 180000 });
     if (run.status !== 0) {
       failed += 1;
-      console.error(`${config.slug}: Lighthouse failed to run`);
-      console.error(run.stderr || run.stdout);
+      console.error(`${config.slug}: Lighthouse failed to run (status ${run.status}, signal ${run.signal || "none"})`);
+      console.error((run.stderr || run.stdout || "").slice(-2000));
       continue;
     }
     const result = report(config.slug, JSON.parse(readFileSync(destination, "utf8")));
@@ -107,6 +92,6 @@ try {
     }
   }
 } finally {
-  server.close();
+  server.kill("SIGKILL");
 }
 process.exit(failed ? 1 : 0);
