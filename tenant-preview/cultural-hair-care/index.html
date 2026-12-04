@@ -761,11 +761,6 @@ details p { margin: 0 0 0.7rem; }
 .map-label { margin: 0 0 0.45rem; font-weight: 650; }
 .map-slot { position: relative; aspect-ratio: 640 / 420; border-radius: 16px; overflow: hidden; background: var(--soft); }
 .map-slot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.map-facade { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.7rem; padding: 1rem; }
-.map-sketch { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.map-face-address { position: relative; margin: 0; text-align: center; font-weight: 650; display: flex; flex-direction: column; gap: 0.1rem; }
-.map-face-address span:last-child { font-weight: 500; color: var(--muted); }
-.map-load { position: relative; }
 .map-actions { display: none; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-top: 0.8rem; }
 .layout-studio .map-slot { border-radius: 4px; }
 
@@ -980,17 +975,7 @@ details p { margin: 0 0 0.7rem; }
     <div class="map-card">
   <p class="map-label">Oh La La · Suite 12</p>
   <div class="map-slot" data-map-embed="https://www.google.com/maps?q=Oh%20La%20La%20Salon%20%26%20Studios%2C%204498%20Ladson%20Rd%2C%20Summerville%2C%20SC%2C%2029485&amp;output=embed" data-map-title="Map of Oh La La Salon &amp; Studios">
-    <div class="map-facade">
-      <svg class="map-sketch" viewBox="0 0 640 420" aria-hidden="true">
-        <rect width="640" height="420" fill="var(--soft)"/>
-        <path d="M-20 168H660M-20 286H660M168-20V440M392-20V440" stroke="var(--bg)" stroke-width="22"/>
-        <rect x="214" y="132" width="196" height="128" rx="6" fill="var(--card)" stroke="var(--line)"/>
-        <circle cx="312" cy="188" r="9" fill="var(--accent)"/>
-        <circle cx="312" cy="188" r="3.5" fill="var(--accent-ink)"/>
-      </svg>
-      <p class="map-face-address"><span>4498 Ladson Rd, Suite 12</span><span>Summerville, SC 29485</span></p>
-      <button type="button" class="btn btn-solid map-load">View on Google Maps</button>
-    </div>
+    <noscript><iframe src="https://www.google.com/maps?q=Oh%20La%20La%20Salon%20%26%20Studios%2C%204498%20Ladson%20Rd%2C%20Summerville%2C%20SC%2C%2029485&amp;output=embed" title="Map of Oh La La Salon &amp; Studios" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></noscript>
   </div>
   <div class="map-actions">
     <a class="btn btn-solid" data-track="directions" href="https://www.google.com/maps/dir/?api=1&destination=Oh%20La%20La%20Salon%20%26%20Studios%2C%204498%20Ladson%20Rd%2C%20Summerville%2C%20SC%2C%2029485&destination_place_id=ChIJnUVyetuJ_ogRow1D3xsE6tc">Directions</a>
@@ -1129,19 +1114,30 @@ details p { margin: 0 0 0.7rem; }
       if(event.target.closest("a")) setMenu(false);
     });
   }
-  document.querySelectorAll(".map-load").forEach(function(button){
-    button.addEventListener("click", function(){
-      var slot = button.closest(".map-slot");
-      if(!slot || slot.querySelector("iframe")) return;
-      var frame = document.createElement("iframe");
-      frame.src = slot.getAttribute("data-map-embed");
-      frame.title = slot.getAttribute("data-map-title") || "Map";
-      frame.loading = "lazy";
-      frame.referrerPolicy = "no-referrer-when-downgrade";
-      frame.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
-      slot.replaceChildren(frame);
-    });
-  });
+  var mapSlot=document.querySelector(".map-slot");
+  if(mapSlot){
+    function mountMap(){
+      if(mapSlot.querySelector("iframe")) return;
+      var frame=document.createElement("iframe");
+      frame.src=mapSlot.getAttribute("data-map-embed");
+      frame.title=mapSlot.getAttribute("data-map-title")||"Map";
+      frame.loading="lazy";
+      frame.referrerPolicy="no-referrer-when-downgrade";
+      frame.setAttribute("referrerpolicy","no-referrer-when-downgrade");
+      mapSlot.replaceChildren(frame);
+    }
+    var mapSection=document.getElementById("location")||mapSlot;
+    if("IntersectionObserver" in window){
+      var mapWatch=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(!entry.isIntersecting) return;
+          mapWatch.disconnect();
+          mountMap();
+        });
+      },{rootMargin:"300px 0px"});
+      mapWatch.observe(mapSection);
+    }else mountMap();
+  }
   if((menuNav || document.querySelector(".topnav")) && "IntersectionObserver" in window){
     var sectionLinks=[].slice.call(document.querySelectorAll(".menu-panel a[href*='#'], .topnav a[href*='#']"));
     var sectionNodes=sectionLinks.map(function(link){

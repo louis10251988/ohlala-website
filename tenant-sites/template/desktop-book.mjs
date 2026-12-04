@@ -1,4 +1,5 @@
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -8,7 +9,15 @@ const slugs = ["cultural-hair-care", "petal-nail-studio", "marigold-lash"];
 const widths = [1440, 1024];
 
 function chromePath() {
-  return process.env.CHROME_PATH || "/usr/bin/google-chrome";
+  const named = [process.env.CHROME_PATH, process.env.CHROME_BIN].filter(Boolean);
+  const known = ["/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser"];
+  for (const path of [...named, ...known]) {
+    if (existsSync(path)) return path;
+  }
+  const found = spawnSync("bash", ["-lc", "command -v chrome || command -v google-chrome || command -v chromium || true"], { encoding: "utf8" });
+  const path = (found.stdout || "").trim().split("\n").pop();
+  if (path) return path;
+  throw new Error("Chrome was not found. Set CHROME_PATH.");
 }
 
 function startServer() {
@@ -101,19 +110,28 @@ async function check(browser) {
   return failures;
 }
 
-const browser = spawn(chromePath(), [
-  "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
+const browserBin = chromePath();
+const browser = spawn(browserBin, [
+  "--headless=new", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage", "--hide-scrollbars",
   "--remote-debugging-port=9349", "--user-data-dir=/tmp/chrome-desktop-book",
-], { stdio: "ignore" });
+], { stdio: ["ignore", "ignore", "pipe"] });
+let chromeError = "";
+browser.on("error", (err) => { chromeError = err.message; });
+browser.stderr.on("data", (chunk) => { chromeError = `${chromeError}${chunk}`.slice(-500); });
 const server = startServer();
 try {
   await waitServer();
+  let chromeReady = false;
   for (let i = 0; i < 40; i += 1) {
     try {
-      if ((await fetch("http://127.0.0.1:9349/json/version")).ok) break;
+      if ((await fetch("http://127.0.0.1:9349/json/version")).ok) {
+        chromeReady = true;
+        break;
+      }
     } catch { /* retry */ }
     await new Promise((r) => setTimeout(r, 150));
   }
+  if (!chromeReady) throw new Error(`Chrome did not open (${browserBin}). ${chromeError}`);
   const failures = await check(browser);
   if (failures.length) {
     console.error(failures.join("\n"));

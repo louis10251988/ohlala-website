@@ -713,22 +713,12 @@ function addressParts(site) {
 
 function mapCard(site) {
   const label = pinLabel(site);
-  const lines = addressParts(site);
   const title = `Map of ${site.location.name}`;
+  const src = embedLink(site);
   return `<div class="map-card">
   ${label ? `<p class="map-label">${esc(label)}</p>` : ""}
-  <div class="map-slot" data-map-embed="${esc(embedLink(site))}" data-map-title="${esc(title)}">
-    <div class="map-facade">
-      <svg class="map-sketch" viewBox="0 0 640 420" aria-hidden="true">
-        <rect width="640" height="420" fill="var(--soft)"/>
-        <path d="M-20 168H660M-20 286H660M168-20V440M392-20V440" stroke="var(--bg)" stroke-width="22"/>
-        <rect x="214" y="132" width="196" height="128" rx="6" fill="var(--card)" stroke="var(--line)"/>
-        <circle cx="312" cy="188" r="9" fill="var(--accent)"/>
-        <circle cx="312" cy="188" r="3.5" fill="var(--accent-ink)"/>
-      </svg>
-      <p class="map-face-address"><span>${esc(lines.street)}</span><span>${esc(lines.city)}</span></p>
-      <button type="button" class="btn btn-solid map-load">${esc("View on Google Maps")}</button>
-    </div>
+  <div class="map-slot" data-map-embed="${esc(src)}" data-map-title="${esc(title)}">
+    <noscript><iframe src="${esc(src)}" title="${esc(title)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></noscript>
   </div>
   <div class="map-actions">
     <a class="btn btn-solid" data-track="directions" href="${directionsLink(site)}">${esc("Directions")}</a>
@@ -916,19 +906,30 @@ function slotsScript(site) {
       if(event.target.closest("a")) setMenu(false);
     });
   }
-  document.querySelectorAll(".map-load").forEach(function(button){
-    button.addEventListener("click", function(){
-      var slot = button.closest(".map-slot");
-      if(!slot || slot.querySelector("iframe")) return;
-      var frame = document.createElement("iframe");
-      frame.src = slot.getAttribute("data-map-embed");
-      frame.title = slot.getAttribute("data-map-title") || "Map";
-      frame.loading = "lazy";
-      frame.referrerPolicy = "no-referrer-when-downgrade";
-      frame.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
-      slot.replaceChildren(frame);
-    });
-  });
+  var mapSlot=document.querySelector(".map-slot");
+  if(mapSlot){
+    function mountMap(){
+      if(mapSlot.querySelector("iframe")) return;
+      var frame=document.createElement("iframe");
+      frame.src=mapSlot.getAttribute("data-map-embed");
+      frame.title=mapSlot.getAttribute("data-map-title")||"Map";
+      frame.loading="lazy";
+      frame.referrerPolicy="no-referrer-when-downgrade";
+      frame.setAttribute("referrerpolicy","no-referrer-when-downgrade");
+      mapSlot.replaceChildren(frame);
+    }
+    var mapSection=document.getElementById("location")||mapSlot;
+    if("IntersectionObserver" in window){
+      var mapWatch=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(!entry.isIntersecting) return;
+          mapWatch.disconnect();
+          mountMap();
+        });
+      },{rootMargin:"300px 0px"});
+      mapWatch.observe(mapSection);
+    }else mountMap();
+  }
   if((menuNav || document.querySelector(".topnav")) && "IntersectionObserver" in window){
     var sectionLinks=[].slice.call(document.querySelectorAll(".menu-panel a[href*='#'], .topnav a[href*='#']"));
     var sectionNodes=sectionLinks.map(function(link){

@@ -58,9 +58,10 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.doesNotMatch(preview.files["index.html"], /Where do I park\?/);
   assert.match(preview.files["index.html"], /href="\.\/#work">Work</);
   assert.doesNotMatch(preview.files["index.html"], /href="\.\/#about">About</);
-  assert.match(preview.files["index.html"], /View on Google Maps/);
-  assert.match(preview.files["index.html"], /output=embed/);
-  assert.doesNotMatch(preview.files["index.html"], /<iframe/);
+  assert.doesNotMatch(preview.files["index.html"], /View on Google Maps|map-sketch|map-facade|map-load/);
+  assert.match(preview.files["index.html"], /rootMargin:"300px 0px"/);
+  assert.match(preview.files["index.html"], /<noscript><iframe src="https:\/\/www\.google\.com\/maps\?q=[^"]*&amp;output=embed" title="Map of Oh La La Salon &amp; Studios" loading="lazy" referrerpolicy="no-referrer-when-downgrade"><\/iframe><\/noscript>/);
+  assert.doesNotMatch(preview.files["index.html"].replace(/<noscript>[\s\S]*?<\/noscript>/g, ""), /<iframe/);
   assert.doesNotMatch(preview.files["index.html"], /OpenStreetMap|maps\.apple\.com/);
   assert.doesNotMatch(preview.files["index.html"], /slide-cap">Before/);
   assert.match(preview.files["index.html"], /Oh La La · Suite 12/);
