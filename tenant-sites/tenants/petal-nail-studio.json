@@ -1,0 +1,284 @@
+{
+  "slug": "petal-nail-studio",
+  "locationId": "summerville",
+  "demo": true,
+  "businessName": "Petal Nail Studio",
+  "proName": "Nina Cho",
+  "suite": "18",
+  "tagline": "A demo nail studio",
+  "bio": "Petal Nail Studio is a made-up nail studio used to show this template in a second brand. Nina Cho is not a real person and does not rent a suite at Oh La La Salon & Studios.",
+  "category": "Nails",
+  "schemaType": "NailSalon",
+  "showPrices": false,
+  "line": "Nina Cho is a made-up nail pro for this demo. English.",
+  "goals": [
+    {
+      "label": "Manicure",
+      "service": "gel-manicure"
+    },
+    {
+      "label": "Pedicure",
+      "service": "gel-pedicure"
+    },
+    {
+      "label": "Nail art",
+      "service": "nail-art"
+    },
+    {
+      "label": "Not sure",
+      "service": "new-client-consult"
+    }
+  ],
+  "firstVisit": "Demo note. A first visit here is the consult in this made-up menu.",
+  "firstVisitConfirmed": true,
+  "instagramPosts": [],
+  "licensed": true,
+  "parking": "",
+  "reviewUrl": "",
+  "colorsPlaceholder": false,
+  "colors": {
+    "bg": "#F3F6F3",
+    "ink": "#12241C",
+    "muted": "#3E5348",
+    "line": "#D5E0D8",
+    "card": "#FFFFFF",
+    "soft": "#E3EFE6",
+    "accent": "#1C5C40",
+    "accentInk": "#F4FBF6",
+    "bar": "#12241C",
+    "barInk": "#F4FBF6"
+  },
+  "fonts": {
+    "display": "Gill Sans, Gill Sans MT, Trebuchet MS, Century Gothic, sans-serif",
+    "body": "Georgia, Iowan Old Style, Times New Roman, serif"
+  },
+  "layout": "studio",
+  "logo": {
+    "type": "mark",
+    "placeholder": false,
+    "lines": [
+      "Petal",
+      "Nail Studio"
+    ]
+  },
+  "phone": "(843) 555-0144",
+  "phoneTel": "+18435550144",
+  "email": "hello@petalnails-example.com",
+  "socials": {
+    "instagram": "https://www.instagram.com/petalnails.example"
+  },
+  "domain": "petalnails-example.com",
+  "bookingSlug": "petal-nail-studio",
+  "acceptingNewClients": true,
+  "languages": [
+    "English"
+  ],
+  "payments": [
+    "Card"
+  ],
+  "hours": [
+    {
+      "day": "Monday",
+      "opens": "",
+      "closes": ""
+    },
+    {
+      "day": "Tuesday",
+      "opens": "10:00",
+      "closes": "19:00"
+    },
+    {
+      "day": "Wednesday",
+      "opens": "10:00",
+      "closes": "19:00"
+    },
+    {
+      "day": "Thursday",
+      "opens": "10:00",
+      "closes": "19:00"
+    },
+    {
+      "day": "Friday",
+      "opens": "10:00",
+      "closes": "19:00"
+    },
+    {
+      "day": "Saturday",
+      "opens": "09:00",
+      "closes": "16:00"
+    },
+    {
+      "day": "Sunday",
+      "opens": "",
+      "closes": ""
+    }
+  ],
+  "services": [
+    {
+      "slug": "gel-manicure",
+      "name": "Gel manicure",
+      "durationMin": 60,
+      "price": 48,
+      "includes": "Demo service. Gel color on the nails.",
+      "image": {
+        "example": true,
+        "src": "examples/petal/mani-320.webp",
+        "width": 320,
+        "height": 320,
+        "alt": "Example photo. A gel manicure."
+      }
+    },
+    {
+      "slug": "gel-pedicure",
+      "name": "Gel pedicure",
+      "durationMin": 75,
+      "price": 62,
+      "includes": "Demo service. Gel color on the toes.",
+      "image": {
+        "example": true,
+        "src": "examples/petal/polish-280.webp",
+        "width": 280,
+        "height": 280,
+        "alt": "Example photo. Close-up of polish on nails, with no face."
+      }
+    },
+    {
+      "slug": "gel-removal",
+      "name": "Gel removal",
+      "durationMin": 30,
+      "price": 15,
+      "includes": "Demo service. Gel taken off.",
+      "image": {
+        "example": true,
+        "src": "examples/petal/removal-320.webp",
+        "width": 320,
+        "height": 320,
+        "alt": "Example photo. Nails being filed."
+      }
+    },
+    {
+      "slug": "nail-art",
+      "name": "Nail art",
+      "durationMin": 45,
+      "price": 25,
+      "includes": "Demo service. Art on a set.",
+      "image": {
+        "example": true,
+        "src": "examples/petal/art-320.webp",
+        "width": 320,
+        "height": 320,
+        "alt": "Example photo. Painted nails."
+      }
+    },
+    {
+      "slug": "new-client-consult",
+      "name": "New client? Start with a consult",
+      "durationMin": 20,
+      "price": null,
+      "includes": "Demo service. A short first visit in this made-up menu.",
+      "image": {
+        "example": true,
+        "src": "examples/petal/consult-320.webp",
+        "width": 320,
+        "height": 320,
+        "alt": "Example photo. Choosing a nail color."
+      }
+    }
+  ],
+  "photos": {
+    "alt": "",
+    "portrait": "",
+    "portraitSmall": "",
+    "width": 0,
+    "height": 0,
+    "smallWidth": 0,
+    "smallHeight": 0,
+    "cover": "",
+    "gallery": []
+  },
+  "icon": "petal-nail-studio/apple-touch-icon.png",
+  "reviewsReal": false,
+  "reviews": [],
+  "beforeFirstVisit": "",
+  "changeCancel": "",
+  "faqIntro": "Petal Nail Studio is a demo. These answers are generic booking notes for the template, not a real studio's policies.",
+  "faq": [
+    {
+      "q": "Is this a real studio?",
+      "a": "No. Petal Nail Studio and Nina Cho are made up."
+    },
+    {
+      "q": "How do I book this demo?",
+      "a": "Tap Book now and pick a service. It opens the Suite Book demo."
+    },
+    {
+      "q": "Where does the demo place the suite?",
+      "a": "Inside Oh La La Salon & Studios, 4498 Ladson Rd, Suite 18, Summerville SC. Suite 18 is made up."
+    }
+  ],
+  "policyIntro": "These are demo booking notes, not a real tenant's policies.",
+  "policies": [
+    "This studio is not real. Do not send clients here.",
+    "Book now opens the Suite Book demo for Petal Nail Studio.",
+    "The made-up suite number is 18, located inside Oh La La Salon & Studios, 4498 Ladson Rd, Summerville SC.",
+    "The demo lists card as the payment method. No charge is taken on this preview."
+  ],
+  "placeholders": [],
+  "privateSuite": true,
+  "heroService": "gel-manicure",
+  "hero": {
+    "example": true,
+    "src": "examples/petal/hero-640.webp",
+    "width": 640,
+    "height": 400,
+    "alt": "Example photo. Close-up of finished nails, with no face.",
+    "sources": [
+      {
+        "src": "examples/petal/hero-640.webp",
+        "w": 640
+      }
+    ]
+  },
+  "beforeAfter": {
+    "before": {
+      "example": true,
+      "src": "examples/petal/before-360.webp",
+      "width": 360,
+      "height": 360,
+      "alt": "Example photo. Nails being filed, shown as a before example."
+    },
+    "after": {
+      "example": true,
+      "src": "examples/petal/after-360.webp",
+      "width": 360,
+      "height": 360,
+      "alt": "Example photo. Finished nail color, shown as an after example."
+    }
+  },
+  "gallery": [
+    {
+      "example": true,
+      "src": "examples/petal/mani-320.webp",
+      "width": 320,
+      "height": 320,
+      "alt": "Example photo. Gel polish being applied."
+    },
+    {
+      "example": true,
+      "src": "examples/petal/polish-280.webp",
+      "width": 280,
+      "height": 280,
+      "alt": "Example photo. Close-up of polish on nails."
+    },
+    {
+      "example": true,
+      "src": "examples/petal/swatch-320.webp",
+      "width": 320,
+      "height": 320,
+      "alt": "Example photo. Nail color swatches."
+    }
+  ],
+  "spokenLanguages": [
+    "English"
+  ]
+}

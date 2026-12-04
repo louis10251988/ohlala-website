@@ -1,0 +1,3 @@
+# Blocks publish: colors.bg is not a hex color, so the fallback cannot read it.
+colors:
+  bg: beige

@@ -1,0 +1,30 @@
+# Petal Nail Studio
+
+> Nina Cho runs Petal Nail Studio. Nina Cho is a made-up nail pro for this demo. English. Inside Oh La La Salon & Studios, 4498 Ladson Rd, Suite 18, Summerville, SC 29485. Services: Gel manicure (60 min), Gel pedicure (75 min), Gel removal (30 min), Nail art (45 min), New client? Start with a consult (20 min). Hours: Monday closed, Tuesday 10:00 AM–7:00 PM, Wednesday 10:00 AM–7:00 PM, Thursday 10:00 AM–7:00 PM, Friday 10:00 AM–7:00 PM, Saturday 9:00 AM–4:00 PM, Sunday closed. Book at /book/petal-nail-studio. Phone (843) 555-0144. Clients come from Summerville, Ladson, North Charleston. The suite is in Summerville.
+
+## Services
+- Gel manicure (60 min): https://petalnails-example.com/services/gel-manicure/ — book /book/petal-nail-studio?service=gel-manicure
+- Gel pedicure (75 min): https://petalnails-example.com/services/gel-pedicure/ — book /book/petal-nail-studio?service=gel-pedicure
+- Gel removal (30 min): https://petalnails-example.com/services/gel-removal/ — book /book/petal-nail-studio?service=gel-removal
+- Nail art (45 min): https://petalnails-example.com/services/nail-art/ — book /book/petal-nail-studio?service=nail-art
+- New client? Start with a consult (20 min): https://petalnails-example.com/services/new-client-consult/ — book /book/petal-nail-studio?service=new-client-consult
+
+## Questions
+Q: How do I book?
+A: Tap Book now and pick a service. It opens the Suite Book demo.
+
+Q: How long should I plan?
+A: Each service lists its time. Gel manicure is 60 minutes. Gel pedicure is 75 minutes. Gel removal is 30 minutes. Nail art is 45 minutes. New client? Start with a consult is 20 minutes.
+
+Q: How do I change or cancel?
+A: Use the link in your confirmation. The booking page shows the cutoff for that visit.
+
+Q: Is it a private suite?
+A: Yes. Inside Oh La La Salon & Studios, Suite 18.
+
+Q: Is this a real studio?
+A: No. Petal Nail Studio and Nina Cho are made up.
+
+## Contact
+Phone: (843) 555-0144
+Instagram: https://www.instagram.com/petalnails.example

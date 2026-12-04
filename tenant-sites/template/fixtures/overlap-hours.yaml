@@ -1,0 +1,8 @@
+# Blocks publish: Monday is listed twice and the times overlap.
+hours:
+  - day: Monday
+    opens: "09:00"
+    closes: "14:00"
+  - day: Monday
+    opens: "13:00"
+    closes: "18:00"

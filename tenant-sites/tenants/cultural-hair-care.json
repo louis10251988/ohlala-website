@@ -1,0 +1,492 @@
+{
+  "slug": "cultural-hair-care",
+  "locationId": "summerville",
+  "demo": false,
+  "businessName": "Cultural Hair Care",
+  "proName": "Fer Cevallos",
+  "suite": "12",
+  "tagline": "Curly hair specialist \u00b7 English & Spanish",
+  "bio": "Cultural Hair Care is Fer Cevallos's curly-hair studio inside Oh La La Salon & Studios. She specializes in haircuts for curly hair of all textures, teaches women how to style and care for their natural curls, and offers hair-care products to help them maintain healthy hair at home.",
+  "category": "Textured / natural hair",
+  "schemaType": "HairSalon",
+  "showPrices": false,
+  "line": "Fer Cevallos specializes in haircuts for curly hair of all textures. English and Spanish.",
+  "goals": [
+    {
+      "label": "Curls cut",
+      "service": "curly-haircut"
+    },
+    {
+      "label": "Definition",
+      "service": "curl-definition-treatment"
+    },
+    {
+      "label": "Wash and style",
+      "service": "curly-hair-wash-and-style"
+    },
+    {
+      "label": "Not sure",
+      "service": "new-client-consult"
+    }
+  ],
+  "firstVisit": "What to expect, how long to plan, and how to prepare are not written yet.",
+  "firstVisitConfirmed": false,
+  "instagramPosts": [],
+  "licensed": false,
+  "parking": "",
+  "reviewUrl": "",
+  "colorsPlaceholder": true,
+  "colors": {
+    "bg": "#F4EFE8",
+    "ink": "#1B1916",
+    "muted": "#5C5148",
+    "line": "#DDD4C8",
+    "card": "#FBF8F4",
+    "soft": "#E7DDD2",
+    "accent": "#6E2F2A",
+    "accentInk": "#FFF8F4",
+    "bar": "#F4EFE8",
+    "barInk": "#1B1916"
+  },
+  "fonts": {
+    "display": "Palatino Linotype, Palatino, Book Antiqua, Georgia, serif",
+    "body": "Avenir Next, Segoe UI, Helvetica, Arial, sans-serif"
+  },
+  "layout": "editorial",
+  "logo": {
+    "type": "image",
+    "src": "cultural-hair-care/logo.png",
+    "webp": "cultural-hair-care/logo.webp",
+    "avif": "cultural-hair-care/logo.avif",
+    "width": 245,
+    "height": 80
+  },
+  "phone": "(843) 934-5000",
+  "phoneTel": "+18439345000",
+  "email": "culturalhaircare@gmail.com",
+  "socials": {
+    "instagram": "https://www.instagram.com/culturalhaircare",
+    "tiktok": "https://www.tiktok.com/@culturalhaircare01"
+  },
+  "domain": "culturalhaircare-example.com",
+  "bookingSlug": "cultural-hair-care",
+  "acceptingNewClients": true,
+  "languages": [
+    "English",
+    "Spanish"
+  ],
+  "payments": [
+    "Card",
+    "Cash"
+  ],
+  "hours": [
+    {
+      "day": "Monday",
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "day": "Tuesday",
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "day": "Wednesday",
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "day": "Thursday",
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "day": "Friday",
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "day": "Saturday",
+      "opens": "09:00",
+      "closes": "15:00"
+    },
+    {
+      "day": "Sunday",
+      "opens": "",
+      "closes": ""
+    }
+  ],
+  "services": [
+    {
+      "slug": "curly-haircut",
+      "name": "Curly Haircut",
+      "durationMin": 60,
+      "price": 85,
+      "includes": "A haircut for curly or textured hair.",
+      "image": {
+        "example": true,
+        "src": "examples/cultural/iron-280.webp",
+        "width": 280,
+        "height": 280,
+        "alt": "Example photo. Curls from behind, being styled."
+      }
+    },
+    {
+      "slug": "curly-haircut-and-styling",
+      "name": "Curly Haircut & Styling",
+      "durationMin": 90,
+      "price": 110,
+      "includes": "A curly haircut and styling.",
+      "image": {
+        "example": true,
+        "src": "examples/cultural/back-280.webp",
+        "width": 280,
+        "height": 280,
+        "alt": "Example photo. Finished curls seen from behind."
+      }
+    },
+    {
+      "slug": "curly-hair-wash-and-style",
+      "name": "Curly Hair Wash & Style",
+      "durationMin": 60,
+      "price": 65,
+      "includes": "A wash and style for curly hair.",
+      "image": {
+        "example": true,
+        "src": "examples/cultural/work-280.webp",
+        "width": 280,
+        "height": 280,
+        "alt": "Example photo. Curly hair from behind during a wash and style."
+      }
+    },
+    {
+      "slug": "curl-definition-treatment",
+      "name": "Curl Definition Treatment",
+      "durationMin": 45,
+      "price": 55,
+      "includes": "A treatment to define curls.",
+      "image": {
+        "example": true,
+        "src": "examples/cultural/iron-280.webp",
+        "width": 280,
+        "height": 280,
+        "alt": "Example photo. Curls being defined with an iron, seen from behind."
+      }
+    },
+    {
+      "slug": "hair-hydration-treatment",
+      "name": "Hair Hydration Treatment",
+      "durationMin": 45,
+      "price": null,
+      "includes": "A hydration treatment for curly hair.",
+      "image": {
+        "example": true,
+        "src": "examples/cultural/products-280.webp",
+        "width": 280,
+        "height": 280,
+        "alt": "Example photo. Hair products used in a hydration treatment."
+      }
+    },
+    {
+      "slug": "new-client-consult",
+      "name": "New client? Start with a consult",
+      "durationMin": 20,
+      "price": null,
+      "placeholder": true,
+      "includes": "A short first conversation about your hair. Fer has not confirmed this visit yet.",
+      "image": {
+        "example": true,
+        "src": "examples/cultural/back-280.webp",
+        "width": 280,
+        "height": 280,
+        "alt": "Example photo. Curls from behind, used as a consult example."
+      }
+    }
+  ],
+  "photos": {
+    "alt": "Fer Cevallos, Cultural Hair Care",
+    "portrait": "cultural-hair-care/portrait.webp",
+    "portraitSmall": "cultural-hair-care/portrait-640.webp",
+    "face": "cultural-hair-care/face.webp",
+    "faceWidth": 100,
+    "faceHeight": 128,
+    "width": 880,
+    "height": 1122,
+    "smallWidth": 640,
+    "smallHeight": 816,
+    "cover": "",
+    "gallery": []
+  },
+  "icon": "cultural-hair-care/apple-touch-icon.png",
+  "reviewsReal": false,
+  "reviews": [],
+  "beforeFirstVisit": "",
+  "changeCancel": "",
+  "faqIntro": "Cultural Hair Care has not published its own FAQ. These answers only repeat the listing and how booking works on this site.",
+  "faq": [
+    {
+      "q": "How do I book?",
+      "a": "Tap Book now, pick a service, and choose a time. You book Fer Cevallos directly."
+    },
+    {
+      "q": "How long should I plan?",
+      "a": "Each service lists its time. A curly haircut is 60 minutes. A curly haircut and styling is 90 minutes."
+    },
+    {
+      "q": "Do you speak Spanish?",
+      "a": "Yes. Fer speaks English and Spanish."
+    }
+  ],
+  "policyIntro": "Cultural Hair Care has not published its own policy list. These notes only describe booking on this site.",
+  "policies": [
+    "Book a time with Book now. The visit is with Fer Cevallos.",
+    "To change or cancel, use the link in your confirmation. The booking page shows the cutoff for that visit.",
+    "Come to Suite 12, located inside Oh La La Salon & Studios, 4498 Ladson Rd, Summerville SC.",
+    "Payments listed for this studio: card and cash."
+  ],
+  "placeholders": [
+    "Logo file is empty. The header is a text wordmark, not her wall logo.",
+    "Brand colors were empty. The palette on this site is a placeholder.",
+    "Cover photo is empty. A small photo of Fer sits by her one-line intro. Before-and-after slots say photos coming soon.",
+    "Portfolio photos are empty.",
+    "Reviews are empty. No sample quotes and no star rating. The leave-a-review link is empty.",
+    "Tagline field is empty. The one line on the page is her curly-hair specialty plus English and Spanish.",
+    "FAQ field was empty. Three booking questions repeat the address, how to book, the service times, and English and Spanish.",
+    "New client consult is a placeholder. Fer has not confirmed that visit.",
+    "licensed and parking are empty, so the page does not mention them.",
+    "Hair Hydration Treatment has no price in the source list.",
+    "Booking URL was empty. Book now uses Suite Book at /book/cultural-hair-care.",
+    "The headshot file also contained a price menu and extra services that are not in this list. That menu is cropped out of the photo used here."
+  ],
+  "privateSuite": true,
+  "heroService": "curly-haircut",
+  "hero": {
+    "example": true,
+    "src": "cultural-hair-care/slides/slide-1-1280.jpg",
+    "width": 1280,
+    "height": 960,
+    "alt": "Example photo. Warm auburn curls filling the frame in salon light, with no face visible.",
+    "credit": "Photo by Engin Akyurt on Pexels",
+    "sources": [
+      {
+        "src": "cultural-hair-care/slides/slide-1-412.avif",
+        "w": 412,
+        "type": "image/avif"
+      },
+      {
+        "src": "cultural-hair-care/slides/slide-1-824.avif",
+        "w": 824,
+        "type": "image/avif"
+      },
+      {
+        "src": "cultural-hair-care/slides/slide-1-1280.avif",
+        "w": 1280,
+        "type": "image/avif"
+      },
+      {
+        "src": "cultural-hair-care/slides/slide-1-412.webp",
+        "w": 412,
+        "type": "image/webp"
+      },
+      {
+        "src": "cultural-hair-care/slides/slide-1-824.webp",
+        "w": 824,
+        "type": "image/webp"
+      },
+      {
+        "src": "cultural-hair-care/slides/slide-1-1280.webp",
+        "w": 1280,
+        "type": "image/webp"
+      },
+      {
+        "src": "cultural-hair-care/slides/slide-1-824.jpg",
+        "w": 824,
+        "type": "image/jpeg"
+      },
+      {
+        "src": "cultural-hair-care/slides/slide-1-1280.jpg",
+        "w": 1280,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "example": true,
+      "src": "examples/cultural/iron-280.webp",
+      "width": 280,
+      "height": 280,
+      "alt": "Example photo. Curls from behind during styling."
+    },
+    {
+      "example": true,
+      "src": "examples/cultural/back-280.webp",
+      "width": 280,
+      "height": 280,
+      "alt": "Example photo. Finished curls from behind."
+    },
+    {
+      "example": true,
+      "src": "examples/cultural/work-280.webp",
+      "width": 280,
+      "height": 280,
+      "alt": "Example photo. Curly hair from behind in progress."
+    }
+  ],
+  "spokenLanguages": [
+    "English",
+    "Spanish"
+  ],
+  "slides": [
+    {
+      "example": true,
+      "src": "cultural-hair-care/slides/slide-1-1280.jpg",
+      "width": 1280,
+      "height": 960,
+      "alt": "Example photo. Warm auburn curls filling the frame in salon light, with no face visible.",
+      "credit": "Photo by Engin Akyurt on Pexels",
+      "sources": [
+        {
+          "src": "cultural-hair-care/slides/slide-1-412.avif",
+          "w": 412,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-1-824.avif",
+          "w": 824,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-1-1280.avif",
+          "w": 1280,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-1-412.webp",
+          "w": 412,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-1-824.webp",
+          "w": 824,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-1-1280.webp",
+          "w": 1280,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-1-824.jpg",
+          "w": 824,
+          "type": "image/jpeg"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-1-1280.jpg",
+          "w": 1280,
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "example": true,
+      "src": "cultural-hair-care/slides/slide-2-1280.jpg",
+      "width": 1280,
+      "height": 960,
+      "alt": "Example photo. Caramel ringlets filling the frame in warm light, with no face visible.",
+      "credit": "Photo by Engin Akyurt on Pexels",
+      "sources": [
+        {
+          "src": "cultural-hair-care/slides/slide-2-412.avif",
+          "w": 412,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-2-824.avif",
+          "w": 824,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-2-1280.avif",
+          "w": 1280,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-2-412.webp",
+          "w": 412,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-2-824.webp",
+          "w": 824,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-2-1280.webp",
+          "w": 1280,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-2-824.jpg",
+          "w": 824,
+          "type": "image/jpeg"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-2-1280.jpg",
+          "w": 1280,
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "example": true,
+      "src": "cultural-hair-care/slides/slide-3-1280.jpg",
+      "width": 1280,
+      "height": 960,
+      "alt": "Example photo. Dark coily hair filling the frame under a hand, on a warm cream background, with no face visible.",
+      "credit": "Photo by PNW Production on Pexels",
+      "sources": [
+        {
+          "src": "cultural-hair-care/slides/slide-3-412.avif",
+          "w": 412,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-3-824.avif",
+          "w": 824,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-3-1280.avif",
+          "w": 1280,
+          "type": "image/avif"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-3-412.webp",
+          "w": 412,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-3-824.webp",
+          "w": 824,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-3-1280.webp",
+          "w": 1280,
+          "type": "image/webp"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-3-824.jpg",
+          "w": 824,
+          "type": "image/jpeg"
+        },
+        {
+          "src": "cultural-hair-care/slides/slide-3-1280.jpg",
+          "w": 1280,
+          "type": "image/jpeg"
+        }
+      ]
+    }
+  ]
+}

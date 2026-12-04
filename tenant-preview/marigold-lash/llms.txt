@@ -1,0 +1,28 @@
+# Marigold Lash Room
+
+> Avery Quinn runs Marigold Lash Room. Avery Quinn is a made-up lash and brow pro for this demo. English. Inside Oh La La Salon & Studios, 4498 Ladson Rd, Suite 7, Summerville, SC 29485. Services: Lash lift (60 min), Brow shape (30 min), Lash tint (20 min). Hours: Monday closed, Tuesday 10:00 AM–6:00 PM, Wednesday 10:00 AM–6:00 PM, Thursday 10:00 AM–6:00 PM, Friday 10:00 AM–6:00 PM, Saturday 10:00 AM–6:00 PM, Sunday closed. Book at /book/marigold-lash. Phone (843) 555-0198. Clients come from Summerville, Ladson, North Charleston. The suite is in Summerville.
+
+## Services
+- Lash lift (60 min): https://marigoldlash-example.com/services/lash-lift/ — book /book/marigold-lash?service=lash-lift
+- Brow shape (30 min): https://marigoldlash-example.com/services/brow-shape/ — book /book/marigold-lash?service=brow-shape
+- Lash tint (20 min): https://marigoldlash-example.com/services/lash-tint/ — book /book/marigold-lash?service=lash-tint
+
+## Questions
+Q: How do I book?
+A: Tap Book Now, pick a service, and choose a time.
+
+Q: How long should I plan?
+A: Each service lists its time. Lash lift is 60 minutes. Brow shape is 30 minutes. Lash tint is 20 minutes.
+
+Q: Is it a private suite?
+A: Yes. Inside Oh La La Salon & Studios, Suite 7.
+
+Q: Is this a real studio?
+A: No. Marigold Lash Room and Avery Quinn are made up for this demo.
+
+Q: Do you list prices?
+A: No. This demo does not show prices.
+
+## Contact
+Phone: (843) 555-0198
+Instagram: https://www.instagram.com/marigoldlash.example

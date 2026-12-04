@@ -1,0 +1,3 @@
+# Blocks publish: rent prices stay off even if service prices are turned on.
+showPrices: true
+bio: "Suite rent is $800 a month."
