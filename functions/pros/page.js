@@ -1,6 +1,7 @@
 import { header, footer, cssHref, fontHref } from "../../scripts/chrome.mjs";
 import { CATEGORIES, normalizeHours, stripMoney } from "../api/pros-data.js";
 import { isHairCategory } from "../api/business-types.js";
+import { bookAction, opensNewTab } from "../api/directory-order.mjs";
 
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
@@ -85,11 +86,8 @@ function hourLines(pro) {
   });
 }
 
-function bookingHref(pro) {
-  const vagaro = pro.vagaroUrl || "";
-  const booking = pro.bookingUrl || "";
-  if (booking && vagaro && booking !== vagaro) return booking;
-  return vagaro || booking || "";
+function linkExtra(href) {
+  return opensNewTab(href) ? ' target="_blank" rel="noopener"' : "";
 }
 
 const ACTION_ICONS = {
@@ -106,28 +104,24 @@ function actionControl(item) {
   if (item.share) {
     return `<button class="${cls} tenant-share-btn" type="button" data-url="${esc(item.url)}" data-title="${esc(item.shareTitle)}" aria-label="${esc(item.label)}" title="${esc(item.label)}">${body}</button>`;
   }
-  const extra = /^https?:/i.test(item.href) ? ' target="_blank" rel="noopener"' : "";
+  const extra = linkExtra(item.href);
   return `<a class="${cls}" href="${esc(item.href)}"${extra} aria-label="${esc(item.label)}" title="${esc(item.label)}">${body}</a>`;
 }
 
 function stickyButton(item) {
   const cls = item.primary ? "btn btn-primary" : "btn btn-outline";
-  const extra = /^https?:/i.test(item.href) ? ' target="_blank" rel="noopener"' : "";
+  const extra = linkExtra(item.href);
   return `<a class="${cls}" href="${esc(item.href)}"${extra}>${esc(item.label)}</a>`;
 }
 
-function bookNowHref(pro) {
-  return bookingHref(pro) || pro.website || "";
-}
-
 function contactPlan(pro) {
-  const book = bookNowHref(pro);
+  const book = bookAction(pro);
   const hero = [];
-  if (book) hero.push({ label: "Book now", href: book, primary: true });
+  if (book) hero.push({ label: book.label, href: book.href, primary: true });
   if (pro.instagram) hero.push({ label: "Instagram", href: pro.instagram, primary: false });
   if (pro.tiktok) hero.push({ label: "TikTok", href: pro.tiktok, primary: false });
   if (pro.facebook) hero.push({ label: "Facebook", href: pro.facebook, primary: false });
-  const sticky = book ? [{ label: "Book now", href: book, primary: true }] : [];
+  const sticky = book ? [{ label: book.label, href: book.href, primary: true }] : [];
   return { hero, sticky };
 }
 

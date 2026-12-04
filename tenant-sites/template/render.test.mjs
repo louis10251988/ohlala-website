@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { buildSite, groupHours, loadLocation, placeStatus } from "./render.mjs";
+import { loadTenants } from "./load.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const leasing = /420[\s-]*9965|18434209965/;
@@ -145,7 +146,28 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.doesNotMatch(live.files["index.html"], /noindex/);
   assert.match(live.files["index.html"], /tel:\+18439345000/);
   assert.doesNotMatch(live.files["index.html"], /\/book\/cultural-hair-care/);
-  assert.match(preview.files["index.html"], /Call to book/);
+  assert.doesNotMatch(html, /Call to book/);
+  assert.match(preview.files["index.html"], /aria-label="Book Now, calls Cultural Hair Care"/);
+  assert.match(preview.files["index.html"], /class="[^"]*bar-book[^"]*"[^>]*>Book Now</);
+  assert.match(preview.files["index.html"], />Call</);
+});
+
+function assertBookingLabels(html, name) {
+  assert.doesNotMatch(html, /Call to book/, name);
+  const buttons = [...html.matchAll(/<a\b([^>]*\bdata-track="book"[^>]*)>([^<]*)<\/a>/g)];
+  assert.ok(buttons.length > 0, name);
+  for (const button of buttons) {
+    assert.equal(button[2], "Book Now", `${name} booking label`);
+    if (/href="tel:/.test(button[1])) assert.match(button[1], /aria-label="Book Now, calls [^"]+"/, name);
+  }
+}
+
+test("every booking button says Book Now", () => {
+  for (const config of loadTenants()) {
+    const built = buildSite(config, "preview");
+    assertBookingLabels(htmlOf(built), config.slug);
+    assert.doesNotMatch(built.files["llms.txt"] || "", /Call to book/, config.slug);
+  }
 });
 
 test("petal nail studio is a different demo brand", () => {

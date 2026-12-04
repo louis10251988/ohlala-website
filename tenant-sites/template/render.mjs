@@ -804,26 +804,24 @@ function callHref(site) {
   return `tel:${tel}`;
 }
 
-function bookControl(site, service, role) {
+const BOOK_LABEL = "Book Now";
+
+function bookControl(site, service) {
   const external = externalBookingUrl(site);
-  if (external) {
-    return { href: external, label: role === "card" ? "Book" : "Book Now", track: "book" };
-  }
-  if (SUITE_BOOK_PUBLIC_LINKS) {
-    return { href: bookLink(site, service), label: role === "card" ? "Book" : "Book Now", track: "book" };
-  }
-  if (role === "topbar") return { href: callHref(site), label: "Book Now", track: "book" };
-  return { href: callHref(site), label: "Call to book", track: "call" };
+  const href = external || (SUITE_BOOK_PUBLIC_LINKS ? bookLink(site, service) : callHref(site));
+  const aria = href.startsWith("tel:") ? `${BOOK_LABEL}, calls ${site.businessName}` : "";
+  return { href, label: BOOK_LABEL, track: "book", aria };
 }
 
 function bookAnswer(site) {
   if (externalBookingUrl(site) || SUITE_BOOK_PUBLIC_LINKS) return "Tap Book Now, pick a service, and choose a time.";
-  return "Call to book. The phone number is on this page.";
+  return "Tap Book Now. It calls the number on this page.";
 }
 
 function bookTag(site, service, role, className, extra = "") {
   const action = bookControl(site, service, role);
-  return `<a class="${className}" data-track="${action.track}" href="${esc(action.href)}"${extra}>${esc(action.label)}</a>`;
+  const aria = action.aria ? ` aria-label="${esc(action.aria)}"` : "";
+  return `<a class="${className}" data-track="${action.track}" href="${esc(action.href)}"${aria}${extra}>${esc(action.label)}</a>`;
 }
 
 export function placeStatus(date, hours) {
@@ -911,7 +909,7 @@ function slotsScript(site) {
       document.querySelectorAll("[data-book-next]").forEach(function(link){
         if(statusText.state==="closed" && statusText.nextDay){
           link.hidden=false;
-          link.textContent=${SUITE_BOOK_PUBLIC_LINKS ? '"Book for "+statusText.nextDay' : '"Call to book"'};
+          link.textContent="Book Now";
         }
       });
     }
