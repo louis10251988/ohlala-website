@@ -1,5 +1,8 @@
 # Suite Book setup
 
+Suite Book pages are off on production (`main`, `ohlalasalonstudio.com`, and the production `*.pages.dev` hosts). Preview branch deployments leave them on, so a branch URL such as `https://<branch>.ohlalasalonstudio.pages.dev/book/cultural-hair-care` still opens. Set `SUITE_BOOK_ENABLED` to `on` or `off` on the Pages project to override that. Tenant “Book” buttons use the phone number already on the page while this is off. Flip `SUITE_BOOK_PUBLIC_LINKS` in `tenant-sites/template/render.mjs` and rebuild the tenant pages when those buttons should open `/book/<slug>` again.
+
+
 The preview runs without any of these. Visits stay in the browser, and email, text, cards, and calendars stay in stub mode. Add the bindings below on the Cloudflare Pages project when you want shared storage and live test-mode delivery. Do not paste secret values into the repo.
 
 Production deploys are not part of this change. Add the same bindings to the preview environment first.

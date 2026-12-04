@@ -14,6 +14,7 @@ import { buildIcs } from "../../../booking/lib/ics.js";
 import { safeEqual } from "../../../booking/lib/text.js";
 import { loadRecord, saveRecord, storeKind } from "./persist.js";
 import { nextOpenings } from "../../../booking/lib/next.js";
+import { notFoundPage, suiteBookEnabled } from "../../suite-book-gate.js";
 
 const PUBLIC_OPS = new Set([
   "book", "cancel", "reschedule", "addReview", "joinWaitlist", "votePoll",
@@ -39,6 +40,7 @@ function ownerCode(request, body) {
 
 export async function onRequest(context) {
   const { request, env } = context;
+  if (!suiteBookEnabled(env, request)) return notFoundPage(context);
   if (request.method === "OPTIONS") return json({ ok: true });
   const url = new URL(request.url);
   const rest = url.pathname.split("/").filter(Boolean).slice(2);

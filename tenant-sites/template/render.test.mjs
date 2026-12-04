@@ -42,7 +42,8 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.match(preview.files["index.html"], /id="quick-facts"/);
   assert.match(preview.files["index.html"], /noindex/);
   assert.match(preview.files["index.html"], /https:\/\/culturalhaircare-example.com\//);
-  assert.match(preview.files["index.html"], /href="\/book\/cultural-hair-care\?service=curly-haircut"/);
+  assert.match(preview.files["index.html"], /href="tel:\+18439345000"/);
+  assert.doesNotMatch(preview.files["index.html"], /href="\/book\//);
   assert.doesNotMatch(preview.files["index.html"], /embed\.js/);
   assert.match(preview.files["gallery/index.html"], /url=\.\.\/#portfolio/);
   assert.match(preview.files["services/index.html"], /url=\.\.\/#services/);
@@ -142,7 +143,9 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.match(preview.files["assets/site.css"], /Palatino/);
   const live = buildSite(config, "standalone");
   assert.doesNotMatch(live.files["index.html"], /noindex/);
-  assert.match(live.files["index.html"], /https:\/\/ohlalasalonstudio.com\/book\/cultural-hair-care/);
+  assert.match(live.files["index.html"], /tel:\+18439345000/);
+  assert.doesNotMatch(live.files["index.html"], /\/book\/cultural-hair-care/);
+  assert.match(preview.files["index.html"], /Call to book/);
 });
 
 test("petal nail studio is a different demo brand", () => {

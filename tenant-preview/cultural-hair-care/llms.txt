@@ -1,14 +1,14 @@
 # Cultural Hair Care
 
-> Fer Cevallos runs Cultural Hair Care. Fer Cevallos specializes in haircuts for curly hair of all textures. English and Spanish. Inside Oh La La Salon & Studios, 4498 Ladson Rd, Suite 12, Summerville, SC 29485. Services: Curly Haircut (60 min), Curly Haircut & Styling (90 min), Curly Hair Wash & Style (60 min), Curl Definition Treatment (45 min), Hair Hydration Treatment (45 min). Hours: Monday 9:00 AM–6:00 PM, Tuesday 9:00 AM–6:00 PM, Wednesday 9:00 AM–6:00 PM, Thursday 9:00 AM–6:00 PM, Friday 9:00 AM–6:00 PM, Saturday 9:00 AM–3:00 PM, Sunday closed. Book at /book/cultural-hair-care. Phone (843) 934-5000. Clients come from Summerville, Ladson, North Charleston. The suite is in Summerville.
+> Fer Cevallos runs Cultural Hair Care. Fer Cevallos specializes in haircuts for curly hair of all textures. English and Spanish. Inside Oh La La Salon & Studios, 4498 Ladson Rd, Suite 12, Summerville, SC 29485. Services: Curly Haircut (60 min), Curly Haircut & Styling (90 min), Curly Hair Wash & Style (60 min), Curl Definition Treatment (45 min), Hair Hydration Treatment (45 min). Hours: Monday 9:00 AM–6:00 PM, Tuesday 9:00 AM–6:00 PM, Wednesday 9:00 AM–6:00 PM, Thursday 9:00 AM–6:00 PM, Friday 9:00 AM–6:00 PM, Saturday 9:00 AM–3:00 PM, Sunday closed. Call (843) 934-5000 to book. Phone (843) 934-5000. Clients come from Summerville, Ladson, North Charleston. The suite is in Summerville.
 
 ## Services
-- Curly Haircut (60 min): https://culturalhaircare-example.com/services/curly-haircut/ — book /book/cultural-hair-care?service=curly-haircut
-- Curly Haircut & Styling (90 min): https://culturalhaircare-example.com/services/curly-haircut-and-styling/ — book /book/cultural-hair-care?service=curly-haircut-and-styling
-- Curly Hair Wash & Style (60 min): https://culturalhaircare-example.com/services/curly-hair-wash-and-style/ — book /book/cultural-hair-care?service=curly-hair-wash-and-style
-- Curl Definition Treatment (45 min): https://culturalhaircare-example.com/services/curl-definition-treatment/ — book /book/cultural-hair-care?service=curl-definition-treatment
-- Hair Hydration Treatment (45 min): https://culturalhaircare-example.com/services/hair-hydration-treatment/ — book /book/cultural-hair-care?service=hair-hydration-treatment
-- New client? Start with a consult (20 min): https://culturalhaircare-example.com/services/new-client-consult/ — book /book/cultural-hair-care?service=new-client-consult
+- Curly Haircut (60 min): https://culturalhaircare-example.com/services/curly-haircut/ — Call to book tel:+18439345000
+- Curly Haircut & Styling (90 min): https://culturalhaircare-example.com/services/curly-haircut-and-styling/ — Call to book tel:+18439345000
+- Curly Hair Wash & Style (60 min): https://culturalhaircare-example.com/services/curly-hair-wash-and-style/ — Call to book tel:+18439345000
+- Curl Definition Treatment (45 min): https://culturalhaircare-example.com/services/curl-definition-treatment/ — Call to book tel:+18439345000
+- Hair Hydration Treatment (45 min): https://culturalhaircare-example.com/services/hair-hydration-treatment/ — Call to book tel:+18439345000
+- New client? Start with a consult (20 min): https://culturalhaircare-example.com/services/new-client-consult/ — Call to book tel:+18439345000
 
 ## Questions
 Q: How do I book?

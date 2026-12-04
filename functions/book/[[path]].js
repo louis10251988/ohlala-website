@@ -2,6 +2,8 @@
 // Pages pretty-URL redirects would otherwise send /book/<tenant> to /booking/book
 // and drop the stylist from the address.
 
+import { notFoundPage, suiteBookEnabled } from "../suite-book-gate.js";
+
 const PAGE = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,7 +25,8 @@ const PAGE = `<!DOCTYPE html>
 </html>
 `;
 
-export function onRequest() {
+export async function onRequest(context) {
+  if (!suiteBookEnabled(context.env, context.request)) return notFoundPage(context);
   return new Response(PAGE, {
     status: 200,
     headers: {
