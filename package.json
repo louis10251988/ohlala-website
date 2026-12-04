@@ -1,0 +1,12 @@
+{
+  "scripts": {
+    "new-tenant": "node tenant-sites/template/new-tenant.mjs",
+    "check-tenants": "node tenant-sites/template/validate.mjs && node --test tenant-sites/template/render.test.mjs tenant-sites/template/gate.test.mjs",
+    "build-tenants": "node tenant-sites/template/build.mjs",
+    "check-lighthouse": "node tenant-sites/template/lighthouse-budget.mjs",
+    "check-desktop-book": "node tenant-sites/template/desktop-book.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.8.3"
+  }
+}

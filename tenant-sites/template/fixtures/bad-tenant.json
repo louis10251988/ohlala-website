@@ -1,0 +1,8 @@
+{
+  "slug": "bad tenant",
+  "locationId": "missing-salon",
+  "schemaType": "Restaurant",
+  "colors": { "bg": "beige", "ink": "#FFFFFF", "accent": "#EEEEEE", "accentInk": "#F5F5F5" },
+  "services": [{ "slug": "", "name": "", "durationMin": 0 }],
+  "hours": [{ "day": "Monday", "opens": "18:00", "closes": "09:00" }]
+}

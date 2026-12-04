@@ -1,0 +1,5 @@
+# Blocks publish: Monday is not written as 24-hour HH:MM.
+hours:
+  - day: Monday
+    opens: "9am"
+    closes: "5pm"
