@@ -5,6 +5,7 @@
  */
 import { studioFromInput } from "./locations.js";
 import { CATEGORIES, labelCategories } from "./business-types.js";
+import { cleanPin, sortDirectory } from "./directory-order.mjs";
 
 const NOTION_VERSION = "2022-06-28";
 
@@ -188,6 +189,8 @@ function mapPage(page, used) {
     website: safeUrl(textOf(props.Website)),
     bookHref,
     href: bookHref,
+    notionPageId: String(page.id || ""),
+    featuredOrder: cleanPin(propPlain(props["Featured order"])) || cleanPin(propPlain(props["Pin"])),
     photoPosition: cleanPhotoPosition(propPlain(props["Photo position"])),
     photoZoom: cleanPhotoZoom(propPlain(props["Photo zoom"])),
     locationId: studio.id,
@@ -209,6 +212,8 @@ export function toCard(profile) {
   delete card.studio;
   if (!card.photoPosition) delete card.photoPosition;
   if (!card.photoZoom) delete card.photoZoom;
+  delete card.notionPageId;
+  delete card.featuredOrder;
   card.services = (card.services || []).map((item) => {
     const name = stripMoney(item && item.name);
     const duration = stripMoney(item && item.duration);
@@ -291,7 +296,7 @@ export async function loadProfiles(env, locationName) {
   const pages = await queryApproved(token, databaseId, locationName || "");
   if (!pages) return null;
   const used = new Set();
-  return pages.map((page) => mapPage(page, used)).filter(Boolean);
+  return sortDirectory(pages.map((page) => mapPage(page, used)).filter(Boolean));
 }
 
 export function previewSampleAllowed(env) {
