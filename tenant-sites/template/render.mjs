@@ -317,7 +317,7 @@ function metaDescription(site, kind, service) {
 function menuItems(site) {
   return ["work", "services", "location", "faq"]
     .filter((id) => sectionReady(site, id))
-    .map((id) => ({ id, label: labelFor(id) }));
+    .map((id) => (id === "work" ? { id: "gallery", label: "Gallery" } : { id, label: labelFor(id) }));
 }
 
 function menuHref(depth, item) {
@@ -418,7 +418,7 @@ function topBar(site, depth) {
 }
 
 function homeBody(site) {
-  return `<div id="work">${hero(site)}
+  return `<div id="gallery"><span id="work" class="anchor-alias"></span>${hero(site)}
 ${about(site)}</div>
 ${servicesBody(site, "")}
 ${location(site)}
@@ -476,7 +476,7 @@ function hero(site) {
   const status = confirmedHours(site) ? `<p class="status-slot hero-status"><span data-open-status></span></p>` : "";
   const service = site.services.find((item) => item.slug === site.heroService) || site.services[0];
   const book = service ? `<p class="hero-book"><a class="btn btn-solid" data-track="book" href="${esc(bookLink(site, service))}">${esc("Book Now")}</a></p>` : "";
-  return `<section class="hero" id="gallery">
+  return `<section class="hero">
   <div class="hero-media">${track}</div>
   <div class="hero-copy">
   <h1>${esc(site.proName)}</h1>
@@ -528,14 +528,14 @@ function work(site) {
     const shots = site.instagramPosts.map((post) => `<a href="${esc(post.href || site.socials.instagram || "#")}">
       <img src="${esc(post.src)}" alt="${esc(post.alt)}" width="160" height="160" loading="lazy" decoding="async">
     </a>`).join("");
-    return `<section><h2>Work</h2><div class="iggrid">${shots}</div></section>`;
+    return `<section><h2>Gallery</h2><div class="iggrid">${shots}</div></section>`;
   }
   const caption = site.demo ? "Demo placeholder. Not a client photo." : "Photos coming soon";
   const pairs = [0, 1].map(() => `<figure class="pair">
     <div class="pair-row"><div class="slot">Before<br>${esc(caption)}</div><div class="slot">After<br>${esc(caption)}</div></div>
     <figcaption>${esc(caption)}</figcaption>
   </figure>`).join("");
-  return `<section><h2>Work</h2><div class="pairs">${pairs}</div></section>`;
+  return `<section><h2>Gallery</h2><div class="pairs">${pairs}</div></section>`;
 }
 
 function reviews(site) {

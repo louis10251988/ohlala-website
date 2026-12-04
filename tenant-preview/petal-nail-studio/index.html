@@ -594,6 +594,7 @@ details p { margin: 0 0 0.7rem; }
   color: var(--muted);
   font-size: 0.875rem;
 }
+.anchor-alias { display: block; height: 0; }
 #work, #about, #gallery, #services, #faq, #location, #before-after {
   scroll-margin-top: calc(64px + env(safe-area-inset-top));
   scroll-margin-bottom: calc(108px + env(safe-area-inset-bottom));
@@ -873,14 +874,14 @@ details p { margin: 0 0 0.7rem; }
 <header class="topbar">
   <div class="topbar-inner">
     <a class="topbar-brand" href="./"><span class="topbar-name">Petal Nail Studio</span></a>
-    <nav class="topnav" aria-label="Pages"><a href="./#work">Work</a><a href="./#services">Services</a><a href="./#location">Location</a><a href="./#faq">FAQ</a></nav>
+    <nav class="topnav" aria-label="Pages"><a href="./#gallery">Gallery</a><a href="./#services">Services</a><a href="./#location">Location</a><a href="./#faq">FAQ</a></nav>
     <div class="topbar-tools">
       <a class="btn btn-solid topbar-book" data-track="book" href="/book/petal-nail-studio?service=gel-manicure">Book Now</a>
       <div class="sitemenu">
         <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span class="burger" aria-hidden="true"></span></button>
         <details class="menu-fallback">
           <summary class="menu-summary" aria-label="Menu"><span class="burger" aria-hidden="true"></span></summary>
-          <nav id="site-menu" class="menu-panel" aria-label="Pages"><p class="status-slot"><span data-open-status></span></p><a href="./#work">Work</a><a href="./#services">Services</a><a href="./#location">Location</a><a href="./#faq">FAQ</a></nav>
+          <nav id="site-menu" class="menu-panel" aria-label="Pages"><p class="status-slot"><span data-open-status></span></p><a href="./#gallery">Gallery</a><a href="./#services">Services</a><a href="./#location">Location</a><a href="./#faq">FAQ</a></nav>
         </details>
       </div>
     </div>
@@ -889,7 +890,7 @@ details p { margin: 0 0 0.7rem; }
 <div class="scrollmark" aria-hidden="true"></div>
 <main id="main">
 <div class="wrap">
-<div id="work"><section class="hero" id="gallery">
+<div id="gallery"><span id="work" class="anchor-alias"></span><section class="hero">
   <div class="hero-media"><div class="ba-viewport"><div class="ba-track" tabindex="0" aria-label="Gallery"><figure class="ba-slide shot" id="ba-hero"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/hero-640.avif 640w" sizes="(min-width: 1024px) 680px, 92vw"><source type="image/webp" srcset="assets/examples/petal/hero-640.webp 640w" sizes="(min-width: 1024px) 680px, 92vw"><img src="assets/examples/petal/hero-640.webp" srcset="assets/examples/petal/hero-640.webp 640w" sizes="(min-width: 1024px) 680px, 92vw" width="640" height="400" alt="Example photo. Close-up of finished nails, with no face." fetchpriority="high" decoding="async"></picture></span></figure><figure class="ba-slide shot" id="ba-before"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/before-360.avif 360w" sizes="(min-width: 1024px) 680px, 92vw"><source type="image/webp" srcset="assets/examples/petal/before-360.webp 360w" sizes="(min-width: 1024px) 680px, 92vw"><img src="assets/examples/petal/before-360.webp" srcset="assets/examples/petal/before-360.webp 360w" sizes="(min-width: 1024px) 680px, 92vw" width="360" height="360" alt="Example photo. Nails being filed, shown as a before example." loading="lazy" decoding="async"></picture></span></figure><figure class="ba-slide shot" id="ba-after"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/examples/petal/after-360.avif 360w" sizes="(min-width: 1024px) 680px, 92vw"><source type="image/webp" srcset="assets/examples/petal/after-360.webp 360w" sizes="(min-width: 1024px) 680px, 92vw"><img src="assets/examples/petal/after-360.webp" srcset="assets/examples/petal/after-360.webp 360w" sizes="(min-width: 1024px) 680px, 92vw" width="360" height="360" alt="Example photo. Finished nail color, shown as an after example." loading="lazy" decoding="async"></picture></span></figure></div></div><div class="ba-dots"><a href="#ba-hero" aria-label="Photo" aria-current="true"></a><a href="#ba-before" aria-label="Photo"></a><a href="#ba-after" aria-label="Photo"></a><button type="button" class="slide-toggle" aria-pressed="true" aria-label="Pause slides"><span aria-hidden="true">❚❚</span></button></div></div>
   <div class="hero-copy">
   <h1>Nina Cho</h1>

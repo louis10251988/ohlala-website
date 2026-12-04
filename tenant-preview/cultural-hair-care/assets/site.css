@@ -570,6 +570,7 @@ details p { margin: 0 0 0.7rem; }
   color: var(--muted);
   font-size: 0.875rem;
 }
+.anchor-alias { display: block; height: 0; }
 #work, #about, #gallery, #services, #faq, #location, #before-after {
   scroll-margin-top: calc(64px + env(safe-area-inset-top));
   scroll-margin-bottom: calc(108px + env(safe-area-inset-bottom));
