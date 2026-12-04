@@ -142,7 +142,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; }
 }
 
 .topbar-book.btn {
-  display: inline-flex;
+  display: none;
   flex: 0 0 auto;
   width: max-content;
   align-self: center;
@@ -446,7 +446,7 @@ h2 {
   border-bottom: 1px solid var(--line);
   font-weight: 500;
 }
-.hours th { width: 42%; font-family: var(--display); }
+.hours th { width: 42%; font-family: var(--body); font-weight: 650; }
 
 .ig { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0.8rem 0 0.2rem; }
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; width: min(100%, 280px); }
@@ -665,10 +665,11 @@ details p { margin: 0 0 0.7rem; }
 .loc-status {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
   margin: 0 0 0.7rem;
   padding: 0;
-  min-height: 1.45em;
+  min-height: 2.8em;
   color: var(--ink);
   font-family: var(--display);
   font-size: 1.45rem;
@@ -690,7 +691,6 @@ details p { margin: 0 0 0.7rem; }
   background: var(--soft);
   font-weight: 700;
 }
-.hours tr.is-today th { box-shadow: inset 3px 0 0 var(--accent); }
 .loc-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -717,6 +717,98 @@ details p { margin: 0 0 0.7rem; }
 .svc-photo { grid-row: 1 / span 8; }
 .svc h3, .svc p, .svc .book, .svc .slots { grid-column: 2; }
 .pair-row .frame img { border-radius: 12px; }
+
+.topnav { display: none; }
+.hero-media, .hero-copy, .where-layout, .where-main { display: contents; }
+.hero-book, .map-card { display: none; }
+#location h2, #faq h2, .faq-q { font-family: var(--body); }
+.addr {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  margin: 0 0 0.7rem;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 650;
+}
+.addr span:last-child { font-weight: 500; color: var(--muted); }
+.entry-tip { margin: -0.35rem 0 0.7rem; color: var(--muted); }
+.book-next {
+  font-family: var(--body);
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--accent);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.book-next[hidden] { display: none; }
+.faq-item { padding: 0.85rem 0 0.95rem; border-top: 1px solid var(--line); }
+.faq-q { margin: 0 0 0.3rem; font-size: 1.05rem; font-weight: 650; }
+.faq-item p { margin: 0; }
+.map-art { display: block; color: inherit; text-decoration: none; }
+.map-art svg { width: 100%; height: auto; display: block; border-radius: 16px; }
+.map-art span { display: block; margin-top: 0.55rem; font-weight: 650; }
+.map-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-top: 0.8rem; }
+
+@media (min-width: 768px) {
+  #about, #faq { max-width: 68ch; }
+  .menu { grid-template-columns: 1fr 1fr; gap: 1.1rem 1.4rem; }
+}
+
+@media (min-width: 1024px) {
+  body { padding-bottom: 3rem; }
+  .wrap { width: min(1200px, calc(100% - 4rem)); }
+  .topbar-inner { max-width: 1200px; padding: 0 1.5rem; gap: 1.25rem; }
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    margin-left: auto;
+  }
+  .topnav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.7rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 999px;
+  }
+  .topnav a[aria-current="page"] { background: var(--soft); color: var(--accent); }
+  .topbar-book.btn { display: inline-flex; min-height: 44px; }
+  .sitemenu { display: none; }
+  .bookbar { display: none; }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.15fr);
+    column-gap: 3.5rem;
+    align-items: center;
+    margin-top: 1.25rem;
+  }
+  .hero-media, .hero-copy { display: block; }
+  .hero-copy { order: -1; display: flex; flex-direction: column; justify-content: center; }
+  .hero h1 { margin-top: 0; font-size: clamp(3.1rem, 4.6vw, 4.8rem); }
+  .hero-book { display: block; margin: 0.4rem 0 0; }
+  .hero-book .btn { min-width: 11rem; }
+  .menu { grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; }
+  .where-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .where-main { display: block; }
+  .map-card { display: block; }
+  .loc-actions { display: none; }
+  #location h2 { margin-bottom: 0.8rem; }
+}
+
+@media (min-width: 1280px) {
+  .menu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -726,7 +818,9 @@ details p { margin: 0 0 0.7rem; }
 <header class="topbar">
   <div class="topbar-inner">
     <a class="topbar-brand" href="./"><picture class="topbar-logo"><source type="image/avif" srcset="assets/marigold-lash/logo.avif"><source type="image/webp" srcset="assets/marigold-lash/logo.webp"><img src="assets/marigold-lash/logo.png" width="223" height="40" alt="Marigold Lash Room" decoding="async"></picture></a>
+    <nav class="topnav" aria-label="Pages"><a href="./#gallery">Gallery</a><a href="./#about">About</a><a href="./#services">Services</a><a href="./#location">Location</a><a href="./#faq">FAQ</a></nav>
     <div class="topbar-tools">
+      <a class="btn btn-solid topbar-book" data-track="book" href="/book/marigold-lash?service=lash-lift">Book Now</a>
       <div class="sitemenu">
         <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span class="burger" aria-hidden="true"></span></button>
         <details class="menu-fallback">
@@ -741,15 +835,18 @@ details p { margin: 0 0 0.7rem; }
 <main id="main">
 <div class="wrap">
 <section class="hero" id="gallery">
-  <div class="ba-track" tabindex="0" aria-label="Gallery"><figure class="ba-slide shot" id="ba-hero"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/hero.avif 640w" sizes="(min-width: 800px) 760px, 92vw"><img src="assets/marigold-lash/hero.webp" srcset="assets/marigold-lash/hero.webp 640w" sizes="(min-width: 800px) 760px, 92vw" width="640" height="480" alt="Example photo. A drawn demo lash set, not a client." fetchpriority="high" decoding="async"></picture></span></figure><figure class="ba-slide shot" id="ba-before"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/before.avif 280w" sizes="(min-width: 800px) 760px, 92vw"><img src="assets/marigold-lash/before.webp" srcset="assets/marigold-lash/before.webp 280w" sizes="(min-width: 800px) 760px, 92vw" width="280" height="280" alt="Example photo. A drawn before example." loading="lazy" decoding="async"></picture></span><figcaption class="slide-cap">Before</figcaption></figure><figure class="ba-slide shot" id="ba-after"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/after.avif 280w" sizes="(min-width: 800px) 760px, 92vw"><img src="assets/marigold-lash/after.webp" srcset="assets/marigold-lash/after.webp 280w" sizes="(min-width: 800px) 760px, 92vw" width="280" height="280" alt="Example photo. A drawn after example." loading="lazy" decoding="async"></picture></span><figcaption class="slide-cap">After</figcaption></figure></div><div class="ba-dots"><a href="#ba-hero" aria-label="Photo" aria-current="true"></a><a href="#ba-before" aria-label="Before"></a><a href="#ba-after" aria-label="After"></a><button type="button" class="slide-toggle" aria-pressed="true" aria-label="Pause slides"><span aria-hidden="true">❚❚</span></button></div>
+  <div class="hero-media"><div class="ba-track" tabindex="0" aria-label="Gallery"><figure class="ba-slide shot" id="ba-hero"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/hero.avif 640w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw"><source type="image/webp" srcset="assets/marigold-lash/hero.webp 640w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw"><img src="assets/marigold-lash/hero.webp" srcset="assets/marigold-lash/hero.webp 640w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw" width="640" height="480" alt="Example photo. A drawn demo lash set, not a client." fetchpriority="high" decoding="async"></picture></span></figure><figure class="ba-slide shot" id="ba-before"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/before.avif 280w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw"><source type="image/webp" srcset="assets/marigold-lash/before.webp 280w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw"><img src="assets/marigold-lash/before.webp" srcset="assets/marigold-lash/before.webp 280w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw" width="280" height="280" alt="Example photo. A drawn before example." loading="lazy" decoding="async"></picture></span><figcaption class="slide-cap">Before</figcaption></figure><figure class="ba-slide shot" id="ba-after"><span class="frame"><span class="ex">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/after.avif 280w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw"><source type="image/webp" srcset="assets/marigold-lash/after.webp 280w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw"><img src="assets/marigold-lash/after.webp" srcset="assets/marigold-lash/after.webp 280w" sizes="(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw" width="280" height="280" alt="Example photo. A drawn after example." loading="lazy" decoding="async"></picture></span><figcaption class="slide-cap">After</figcaption></figure></div><div class="ba-dots"><a href="#ba-hero" aria-label="Photo" aria-current="true"></a><a href="#ba-before" aria-label="Before"></a><a href="#ba-after" aria-label="After"></a><button type="button" class="slide-toggle" aria-pressed="true" aria-label="Pause slides"><span aria-hidden="true">❚❚</span></button></div></div>
+  <div class="hero-copy">
   <h1>Avery Quinn</h1>
   <p class="hero-line">Lash and brow studio · Demo</p>
   <p class="status-slot hero-status"><span data-open-status></span></p>
   <p class="trust">Private suite at Oh La La Salon &amp; Studios.</p>
+  <p class="hero-book"><a class="btn btn-solid" data-track="book" href="/book/marigold-lash?service=lash-lift">Book Now</a></p>
+  </div>
 </section>
 <section id="about"><h2>About</h2><p>Marigold Lash Room is a made-up lash and brow studio used to show how a new tenant site is built. Avery Quinn is not a real person and does not rent a suite at Oh La La Salon &amp; Studios.</p><p>English.</p></section>
 <section id="services"><h2>Services</h2><p class="ask">What do you want?</p><nav class="picker" aria-label="Choose a service"><a href="#lash-lift">Lash lift</a><a href="#brow-shape">Brows</a><a href="#lash-tint">Tint</a></nav><div class="menu"><article class="svc" id="lash-lift">
-      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/after.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/marigold-lash/after.webp" srcset="assets/marigold-lash/after.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. A drawn demo of finished lashes." loading="lazy" decoding="async"></picture></span></div>
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/after.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><source type="image/webp" srcset="assets/marigold-lash/after.webp 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/marigold-lash/after.webp" srcset="assets/marigold-lash/after.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. A drawn demo of finished lashes." loading="lazy" decoding="async"></picture></span></div>
       <h3>Lash lift</h3>
       <p class="meta">60 min</p>
       <p>A lift for natural lashes. This is a demo service.</p>
@@ -758,7 +855,7 @@ details p { margin: 0 0 0.7rem; }
       <a class="btn btn-solid book" data-track="book" href="/book/marigold-lash?service=lash-lift">Book</a>
       
     </article><article class="svc" id="brow-shape">
-      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/before.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/marigold-lash/before.webp" srcset="assets/marigold-lash/before.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. A drawn demo used as a brow example." loading="lazy" decoding="async"></picture></span></div>
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/before.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><source type="image/webp" srcset="assets/marigold-lash/before.webp 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/marigold-lash/before.webp" srcset="assets/marigold-lash/before.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. A drawn demo used as a brow example." loading="lazy" decoding="async"></picture></span></div>
       <h3>Brow shape</h3>
       <p class="meta">30 min</p>
       <p>A brow shape. This is a demo service.</p>
@@ -767,7 +864,7 @@ details p { margin: 0 0 0.7rem; }
       <a class="btn btn-solid book" data-track="book" href="/book/marigold-lash?service=brow-shape">Book</a>
       
     </article><article class="svc" id="lash-tint">
-      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/after.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/marigold-lash/after.webp" srcset="assets/marigold-lash/after.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. A drawn demo lash set." loading="lazy" decoding="async"></picture></span></div>
+      <div class="svc-photo"><span class="frame"><span class="ex ex-sm">Example photo</span><picture><source type="image/avif" srcset="assets/marigold-lash/after.avif 280w" sizes="(min-width: 800px) 240px, 46vw"><source type="image/webp" srcset="assets/marigold-lash/after.webp 280w" sizes="(min-width: 800px) 240px, 46vw"><img src="assets/marigold-lash/after.webp" srcset="assets/marigold-lash/after.webp 280w" sizes="(min-width: 800px) 240px, 46vw" width="280" height="280" alt="Example photo. A drawn demo lash set." loading="lazy" decoding="async"></picture></span></div>
       <h3>Lash tint</h3>
       <p class="meta">20 min</p>
       <p>A tint for lashes. This is a demo service.</p>
@@ -778,17 +875,39 @@ details p { margin: 0 0 0.7rem; }
     </article></div></section>
 <section id="location" class="where">
   <h2>Location</h2>
-  <p class="loc-status"><span class="dot" aria-hidden="true"></span><span data-place-status></span></p>
-  <p class="trust-mark">Inside Oh La La Salon &amp; Studios</p>
-  <p class="trust-address">4498 Ladson Rd, Suite 7, Summerville, SC 29485</p>
-  
-  <table class="hours" id="hours"><caption class="sr-only">Hours</caption><tbody><tr data-days="Monday"><th scope="row">Mon</th><td>Closed</td></tr><tr data-days="Tuesday Wednesday Thursday Friday Saturday"><th scope="row">Tue–Sat</th><td>10 AM–6 PM</td></tr><tr data-days="Sunday"><th scope="row">Sun</th><td>Closed</td></tr></tbody></table>
-  <div class="loc-actions" id="directions">
+  <div class="where-layout">
+    <div class="where-main">
+      <p class="loc-status"><span class="dot" aria-hidden="true"></span><span data-place-status></span><a class="book-next" data-book-next data-track="book" href="/book/marigold-lash?service=lash-lift" hidden></a></p>
+      <p class="trust-mark">Inside Oh La La Salon &amp; Studios</p>
+      <a class="addr" data-track="directions" href="https://www.google.com/maps/search/?api=1&query=Oh%20La%20La%20Salon%20%26%20Studios%204498%20Ladson%20Rd%20Summerville%20SC%2029485">
+        <span>4498 Ladson Rd, Suite 7</span>
+        <span>Summerville, SC 29485</span>
+      </a>
+      
+      <table class="hours" id="hours"><caption class="sr-only">Hours</caption><tbody><tr data-days="Monday"><th scope="row">Mon</th><td>Closed</td></tr><tr data-days="Tuesday Wednesday Thursday Friday Saturday"><th scope="row">Tue–Sat</th><td>10 AM–6 PM</td></tr><tr data-days="Sunday"><th scope="row">Sun</th><td>Closed</td></tr></tbody></table>
+      <div class="loc-actions" id="directions">
+        <a class="btn btn-solid" data-track="directions" href="https://www.google.com/maps/search/?api=1&query=Oh%20La%20La%20Salon%20%26%20Studios%204498%20Ladson%20Rd%20Summerville%20SC%2029485">Directions</a>
+        <a class="btn btn-ghost" data-track="call" href="tel:+18435550198">Call</a>
+      </div>
+    </div>
+    <div class="map-card">
+  <a class="map-art" data-track="directions" href="https://www.google.com/maps/search/?api=1&query=Oh%20La%20La%20Salon%20%26%20Studios%204498%20Ladson%20Rd%20Summerville%20SC%2029485">
+    <svg viewBox="0 0 640 420" aria-hidden="true">
+      <rect width="640" height="420" fill="var(--soft)"/>
+      <path d="M0 150H640M0 270H640M210 0V420M430 0V420" stroke="var(--bg)" stroke-width="26"/>
+      <circle cx="320" cy="200" r="16" fill="var(--accent)"/>
+      <circle cx="320" cy="200" r="6" fill="var(--accent-ink)"/>
+    </svg>
+    <span>4498 Ladson Rd, Suite 7</span>
+  </a>
+  <div class="map-actions">
     <a class="btn btn-solid" data-track="directions" href="https://www.google.com/maps/search/?api=1&query=Oh%20La%20La%20Salon%20%26%20Studios%204498%20Ladson%20Rd%20Summerville%20SC%2029485">Directions</a>
     <a class="btn btn-ghost" data-track="call" href="tel:+18435550198">Call</a>
   </div>
+</div>
+  </div>
 </section>
-<section id="faq"><h2>FAQ</h2><details><summary>Where do I go?</summary><p>Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 7, Summerville SC. Suite 7 is made up.</p></details><details><summary>Is this a real studio?</summary><p>No. Marigold Lash Room and Avery Quinn are made up for this demo.</p></details><details><summary>Do you list prices?</summary><p>No. This demo does not show prices.</p></details></section>
+<section id="faq"><h2>FAQ</h2><div class="faq-list"><div class="faq-item"><h3 class="faq-q">Is this a real studio?</h3><p>No. Marigold Lash Room and Avery Quinn are made up for this demo.</p></div><div class="faq-item"><h3 class="faq-q">Do you list prices?</h3><p>No. This demo does not show prices.</p></div></div></section>
 <p class="sr-only" id="quick-facts">Avery Quinn runs Marigold Lash Room. Avery Quinn is a made-up lash and brow pro for this demo. English. Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 7, Summerville, SC 29485. Services: Lash lift (60 min), Brow shape (30 min), Lash tint (20 min). Hours: Monday closed, Tuesday 10:00 AM–6:00 PM, Wednesday 10:00 AM–6:00 PM, Thursday 10:00 AM–6:00 PM, Friday 10:00 AM–6:00 PM, Saturday 10:00 AM–6:00 PM, Sunday closed. Book at /book/marigold-lash. Phone (843) 555-0198. Clients come from Summerville, Ladson, North Charleston. The suite is in Summerville.</p>
 <p class="sr-only">Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 7, Summerville, SC 29485.</p>
 </div>
@@ -826,7 +945,7 @@ details p { margin: 0 0 0.7rem; }
     var todayRow=by[today];
     var open=todayRow?mins(todayRow.opens):null;
     var close=todayRow?mins(todayRow.closes):null;
-    if(open!=null && close!=null && now>=open && now<close) return {short:"Open now", place:"Open now · until "+label(todayRow.closes), state:"open"};
+    if(open!=null && close!=null && now>=open && now<close) return {short:"Open now", place:"Open now · until "+label(todayRow.closes), state:"open", nextDay:""};
     var start=order.indexOf(today);
     if(start<0) return null;
     for(var step=0; step<7; step++){
@@ -836,7 +955,7 @@ details p { margin: 0 0 0.7rem; }
       if(at==null) continue;
       if(step===0 && now>=at) continue;
       var when=short[name]+" "+label(row.opens);
-      return {short:"Opens "+when, place:"Closed · opens "+when, state:"closed"};
+      return {short:"Opens "+when, place:"Closed · opens "+when, state:"closed", nextDay:short[name]};
     }
     return null;
   }
@@ -867,6 +986,12 @@ details p { margin: 0 0 0.7rem; }
         node.textContent=statusText.place;
         var line=node.parentElement;
         if(line) line.classList.add(statusText.state==="open"?"is-open":"is-closed");
+      });
+      document.querySelectorAll("[data-book-next]").forEach(function(link){
+        if(statusText.state==="closed" && statusText.nextDay){
+          link.hidden=false;
+          link.textContent="Book for "+statusText.nextDay;
+        }
       });
     }
   }
@@ -903,8 +1028,8 @@ details p { margin: 0 0 0.7rem; }
       if(event.target.closest("a")) setMenu(false);
     });
   }
-  if(menuNav && "IntersectionObserver" in window){
-    var sectionLinks=[].slice.call(menuNav.querySelectorAll("a[href*='#']"));
+  if((menuNav || document.querySelector(".topnav")) && "IntersectionObserver" in window){
+    var sectionLinks=[].slice.call(document.querySelectorAll(".menu-panel a[href*='#'], .topnav a[href*='#']"));
     var sectionNodes=sectionLinks.map(function(link){
       var href=link.getAttribute("href")||"";
       var id=href.slice(href.indexOf("#")+1);
@@ -1060,7 +1185,7 @@ details p { margin: 0 0 0.7rem; }
 })();
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":["BeautySalon","BeautySalon","LocalBusiness"],"@id":"https://marigoldlash-example.com/#business","name":"Marigold Lash Room","url":"https://marigoldlash-example.com/","description":"Avery Quinn is a made-up lash and brow pro for this demo. English.","telephone":"+18435550198","email":"hello@marigoldlash-example.com","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd, Suite 7","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US","address2":"Suite 7"},"geo":{"@type":"GeoCoordinates","latitude":32.958014,"longitude":-80.15923},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"18:00"}],"areaServed":[{"@type":"City","name":"Summerville"},{"@type":"City","name":"Ladson"},{"@type":"City","name":"North Charleston"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Lash lift","description":"A lift for natural lashes. This is a demo service."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Brow shape","description":"A brow shape. This is a demo service."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Lash tint","description":"A tint for lashes. This is a demo service."}}]},"containedInPlace":{"@type":"HealthAndBeautyBusiness","name":"Oh La La Salon & Studios","url":"https://ohlalasalonstudio.com/","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"}},"sameAs":["https://www.instagram.com/marigoldlash.example"]},{"@type":"Person","name":"Avery Quinn","url":"https://marigoldlash-example.com/","worksFor":{"@id":"https://marigoldlash-example.com/#business"}},{"@type":"WebPage","url":"https://marigoldlash-example.com/","name":"Avery Quinn | Marigold Lash Room | Summerville, SC","isPartOf":"https://marigoldlash-example.com/","about":{"@id":"https://marigoldlash-example.com/#business"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do I go?","acceptedAnswer":{"@type":"Answer","text":"Inside Oh La La Salon & Studios, 4498 Ladson Rd, Suite 7, Summerville SC. Suite 7 is made up."}},{"@type":"Question","name":"Is this a real studio?","acceptedAnswer":{"@type":"Answer","text":"No. Marigold Lash Room and Avery Quinn are made up for this demo."}},{"@type":"Question","name":"Do you list prices?","acceptedAnswer":{"@type":"Answer","text":"No. This demo does not show prices."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":["BeautySalon","BeautySalon","LocalBusiness"],"@id":"https://marigoldlash-example.com/#business","name":"Marigold Lash Room","url":"https://marigoldlash-example.com/","description":"Avery Quinn is a made-up lash and brow pro for this demo. English.","telephone":"+18435550198","email":"hello@marigoldlash-example.com","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd, Suite 7","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US","address2":"Suite 7"},"geo":{"@type":"GeoCoordinates","latitude":32.958014,"longitude":-80.15923},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"18:00"}],"areaServed":[{"@type":"City","name":"Summerville"},{"@type":"City","name":"Ladson"},{"@type":"City","name":"North Charleston"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Lash lift","description":"A lift for natural lashes. This is a demo service."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Brow shape","description":"A brow shape. This is a demo service."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Lash tint","description":"A tint for lashes. This is a demo service."}}]},"containedInPlace":{"@type":"HealthAndBeautyBusiness","name":"Oh La La Salon & Studios","url":"https://ohlalasalonstudio.com/","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"}},"sameAs":["https://www.instagram.com/marigoldlash.example"]},{"@type":"Person","name":"Avery Quinn","url":"https://marigoldlash-example.com/","worksFor":{"@id":"https://marigoldlash-example.com/#business"}},{"@type":"WebPage","url":"https://marigoldlash-example.com/","name":"Avery Quinn | Marigold Lash Room | Summerville, SC","isPartOf":"https://marigoldlash-example.com/","about":{"@id":"https://marigoldlash-example.com/#business"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a real studio?","acceptedAnswer":{"@type":"Answer","text":"No. Marigold Lash Room and Avery Quinn are made up for this demo."}},{"@type":"Question","name":"Do you list prices?","acceptedAnswer":{"@type":"Answer","text":"No. This demo does not show prices."}}]}]}
 </script>
 </body>
 </html>

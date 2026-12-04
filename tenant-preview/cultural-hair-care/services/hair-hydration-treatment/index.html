@@ -139,7 +139,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; }
 }
 
 .topbar-book.btn {
-  display: inline-flex;
+  display: none;
   flex: 0 0 auto;
   width: max-content;
   align-self: center;
@@ -443,7 +443,7 @@ h2 {
   border-bottom: 1px solid var(--line);
   font-weight: 500;
 }
-.hours th { width: 42%; font-family: var(--display); }
+.hours th { width: 42%; font-family: var(--body); font-weight: 650; }
 
 .ig { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0.8rem 0 0.2rem; }
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; width: min(100%, 280px); }
@@ -662,10 +662,11 @@ details p { margin: 0 0 0.7rem; }
 .loc-status {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
   margin: 0 0 0.7rem;
   padding: 0;
-  min-height: 1.45em;
+  min-height: 2.8em;
   color: var(--ink);
   font-family: var(--display);
   font-size: 1.45rem;
@@ -687,7 +688,6 @@ details p { margin: 0 0 0.7rem; }
   background: var(--soft);
   font-weight: 700;
 }
-.hours tr.is-today th { box-shadow: inset 3px 0 0 var(--accent); }
 .loc-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -714,6 +714,98 @@ details p { margin: 0 0 0.7rem; }
 .svc-photo { grid-row: 1 / span 8; }
 .svc h3, .svc p, .svc .book, .svc .slots { grid-column: 2; }
 .pair-row .frame img { border-radius: 12px; }
+
+.topnav { display: none; }
+.hero-media, .hero-copy, .where-layout, .where-main { display: contents; }
+.hero-book, .map-card { display: none; }
+#location h2, #faq h2, .faq-q { font-family: var(--body); }
+.addr {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  margin: 0 0 0.7rem;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 650;
+}
+.addr span:last-child { font-weight: 500; color: var(--muted); }
+.entry-tip { margin: -0.35rem 0 0.7rem; color: var(--muted); }
+.book-next {
+  font-family: var(--body);
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--accent);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.book-next[hidden] { display: none; }
+.faq-item { padding: 0.85rem 0 0.95rem; border-top: 1px solid var(--line); }
+.faq-q { margin: 0 0 0.3rem; font-size: 1.05rem; font-weight: 650; }
+.faq-item p { margin: 0; }
+.map-art { display: block; color: inherit; text-decoration: none; }
+.map-art svg { width: 100%; height: auto; display: block; border-radius: 16px; }
+.map-art span { display: block; margin-top: 0.55rem; font-weight: 650; }
+.map-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-top: 0.8rem; }
+
+@media (min-width: 768px) {
+  #about, #faq { max-width: 68ch; }
+  .menu { grid-template-columns: 1fr 1fr; gap: 1.1rem 1.4rem; }
+}
+
+@media (min-width: 1024px) {
+  body { padding-bottom: 3rem; }
+  .wrap { width: min(1200px, calc(100% - 4rem)); }
+  .topbar-inner { max-width: 1200px; padding: 0 1.5rem; gap: 1.25rem; }
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    margin-left: auto;
+  }
+  .topnav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.7rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 999px;
+  }
+  .topnav a[aria-current="page"] { background: var(--soft); color: var(--accent); }
+  .topbar-book.btn { display: inline-flex; min-height: 44px; }
+  .sitemenu { display: none; }
+  .bookbar { display: none; }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.15fr);
+    column-gap: 3.5rem;
+    align-items: center;
+    margin-top: 1.25rem;
+  }
+  .hero-media, .hero-copy { display: block; }
+  .hero-copy { order: -1; display: flex; flex-direction: column; justify-content: center; }
+  .hero h1 { margin-top: 0; font-size: clamp(3.1rem, 4.6vw, 4.8rem); }
+  .hero-book { display: block; margin: 0.4rem 0 0; }
+  .hero-book .btn { min-width: 11rem; }
+  .menu { grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; }
+  .where-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .where-main { display: block; }
+  .map-card { display: block; }
+  .loc-actions { display: none; }
+  #location h2 { margin-bottom: 0.8rem; }
+}
+
+@media (min-width: 1280px) {
+  .menu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -723,7 +815,9 @@ details p { margin: 0 0 0.7rem; }
 <header class="topbar">
   <div class="topbar-inner">
     <a class="topbar-brand" href="../../"><picture class="topbar-logo"><source type="image/avif" srcset="../../assets/cultural-hair-care/logo.avif"><source type="image/webp" srcset="../../assets/cultural-hair-care/logo.webp"><img src="../../assets/cultural-hair-care/logo.png" width="123" height="40" alt="Cultural Hair Care" decoding="async"></picture></a>
+    <nav class="topnav" aria-label="Pages"><a href="../../#gallery">Gallery</a><a href="../../#about">About</a><a href="../../#services">Services</a><a href="../../#location">Location</a><a href="../../#faq">FAQ</a></nav>
     <div class="topbar-tools">
+      <a class="btn btn-solid topbar-book" data-track="book" href="/book/cultural-hair-care?service=curly-haircut">Book Now</a>
       <div class="sitemenu">
         <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span class="burger" aria-hidden="true"></span></button>
         <details class="menu-fallback">
@@ -780,7 +874,7 @@ details p { margin: 0 0 0.7rem; }
     var todayRow=by[today];
     var open=todayRow?mins(todayRow.opens):null;
     var close=todayRow?mins(todayRow.closes):null;
-    if(open!=null && close!=null && now>=open && now<close) return {short:"Open now", place:"Open now · until "+label(todayRow.closes), state:"open"};
+    if(open!=null && close!=null && now>=open && now<close) return {short:"Open now", place:"Open now · until "+label(todayRow.closes), state:"open", nextDay:""};
     var start=order.indexOf(today);
     if(start<0) return null;
     for(var step=0; step<7; step++){
@@ -790,7 +884,7 @@ details p { margin: 0 0 0.7rem; }
       if(at==null) continue;
       if(step===0 && now>=at) continue;
       var when=short[name]+" "+label(row.opens);
-      return {short:"Opens "+when, place:"Closed · opens "+when, state:"closed"};
+      return {short:"Opens "+when, place:"Closed · opens "+when, state:"closed", nextDay:short[name]};
     }
     return null;
   }
@@ -821,6 +915,12 @@ details p { margin: 0 0 0.7rem; }
         node.textContent=statusText.place;
         var line=node.parentElement;
         if(line) line.classList.add(statusText.state==="open"?"is-open":"is-closed");
+      });
+      document.querySelectorAll("[data-book-next]").forEach(function(link){
+        if(statusText.state==="closed" && statusText.nextDay){
+          link.hidden=false;
+          link.textContent="Book for "+statusText.nextDay;
+        }
       });
     }
   }
@@ -857,8 +957,8 @@ details p { margin: 0 0 0.7rem; }
       if(event.target.closest("a")) setMenu(false);
     });
   }
-  if(menuNav && "IntersectionObserver" in window){
-    var sectionLinks=[].slice.call(menuNav.querySelectorAll("a[href*='#']"));
+  if((menuNav || document.querySelector(".topnav")) && "IntersectionObserver" in window){
+    var sectionLinks=[].slice.call(document.querySelectorAll(".menu-panel a[href*='#'], .topnav a[href*='#']"));
     var sectionNodes=sectionLinks.map(function(link){
       var href=link.getAttribute("href")||"";
       var id=href.slice(href.indexOf("#")+1);

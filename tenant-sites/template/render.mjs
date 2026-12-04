@@ -352,10 +352,14 @@ function topBar(site, depth) {
   const logo = logoPicture(site, depth);
   const links = menuItems(site).map((item) => `<a href="${esc(menuHref(depth, item))}">${esc(item.label)}</a>`).join("");
   const status = confirmedHours(site) ? statusSlot() : "";
+  const service = site.services.find((item) => item.slug === site.heroService) || site.services[0];
+  const book = service ? `<a class="btn btn-solid topbar-book" data-track="book" href="${esc(bookLink(site, service))}">${esc("Book Now")}</a>` : "";
   return `<header class="topbar">
   <div class="topbar-inner">
     <a class="topbar-brand" href="${depth || "./"}">${logo || `<span class="topbar-name">${esc(site.businessName)}</span>`}</a>
+    <nav class="topnav" aria-label="Pages">${links}</nav>
     <div class="topbar-tools">
+      ${book}
       <div class="sitemenu">
         <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">${menuIcon()}</button>
         <details class="menu-fallback">
@@ -399,7 +403,7 @@ function hero(site) {
   const pair = site.beforeAfter || {};
   if (pair.before) slides.push({ photo: pair.before, id: "ba-before", caption: "Before", label: "Before" });
   if (pair.after) slides.push({ photo: pair.after, id: "ba-after", caption: "After", label: "After" });
-  const sizes = "(min-width: 800px) 760px, 92vw";
+  const sizes = "(min-width: 1024px) 680px, (min-width: 800px) 760px, 92vw";
   const figures = slides.map((slide, index) => `<figure class="ba-slide shot" id="${slide.id}">${frame(slide.photo, "", index === 0, false, sizes, site)}${slide.caption ? `<figcaption class="slide-cap">${esc(slide.caption)}</figcaption>` : ""}</figure>`).join("");
   const dots = slides.map((slide, index) => `<a href="#${slide.id}" aria-label="${esc(slide.label)}"${index === 0 ? ' aria-current="true"' : ""}></a>`).join("");
   const toggle = slides.length > 1
@@ -409,12 +413,17 @@ function hero(site) {
     ? `<div class="ba-track" tabindex="0" aria-label="Gallery">${figures}</div><div class="ba-dots">${dots}${toggle}</div>`
     : "";
   const status = confirmedHours(site) ? `<p class="status-slot hero-status"><span data-open-status></span></p>` : "";
+  const service = site.services.find((item) => item.slug === site.heroService) || site.services[0];
+  const book = service ? `<p class="hero-book"><a class="btn btn-solid" data-track="book" href="${esc(bookLink(site, service))}">${esc("Book Now")}</a></p>` : "";
   return `<section class="hero" id="gallery">
-  ${track}
+  <div class="hero-media">${track}</div>
+  <div class="hero-copy">
   <h1>${esc(site.proName)}</h1>
   <p class="hero-line">${esc(intro)}</p>
   ${status}
   ${trust ? `<p class="trust">${esc(trust)}</p>` : ""}
+  ${book}
+  </div>
 </section>`;
 }
 
@@ -537,36 +546,75 @@ function hoursTable(site) {
 }
 
 function realFaq(site) {
-  return site.faq.filter((item) => item && String(item.q || "").trim() && String(item.a || "").trim() && !unconfirmed(item.q) && !unconfirmed(item.a));
+  return site.faq.filter((item) => item && String(item.q || "").trim() && String(item.a || "").trim() && !unconfirmed(item.q) && !unconfirmed(item.a) && String(item.q).trim().toLowerCase() !== "where do i go?");
 }
 
 function faqBlock(site) {
   const items = realFaq(site)
-    .map((item, index) => `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`)
+    .filter((item) => String(item.q).trim().toLowerCase() !== "where do i go?")
+    .map((item) => `<div class="faq-item"><h3 class="faq-q">${esc(item.q)}</h3><p>${esc(item.a)}</p></div>`)
     .join("");
   if (!items) return "";
-  return `<section id="faq"><h2>${esc("FAQ")}</h2>${items}</section>`;
+  return `<section id="faq"><h2>${esc("FAQ")}</h2><div class="faq-list">${items}</div></section>`;
+}
+
+function addressParts(site) {
+  const loc = site.location;
+  const suite = suiteText(site);
+  return {
+    street: suite ? `${loc.street}, ${suite}` : loc.street,
+    city: `${loc.city}, ${loc.region} ${loc.postal}`,
+  };
+}
+
+function mapCard(site) {
+  const lines = addressParts(site);
+  return `<div class="map-card">
+  <a class="map-art" data-track="directions" href="${mapsLink(site)}">
+    <svg viewBox="0 0 640 420" aria-hidden="true">
+      <rect width="640" height="420" fill="var(--soft)"/>
+      <path d="M0 150H640M0 270H640M210 0V420M430 0V420" stroke="var(--bg)" stroke-width="26"/>
+      <circle cx="320" cy="200" r="16" fill="var(--accent)"/>
+      <circle cx="320" cy="200" r="6" fill="var(--accent-ink)"/>
+    </svg>
+    <span>${esc(lines.street)}</span>
+  </a>
+  <div class="map-actions">
+    <a class="btn btn-solid" data-track="directions" href="${mapsLink(site)}">${esc("Directions")}</a>
+    <a class="btn btn-ghost" data-track="call" href="tel:${esc(site.phoneTel)}">${esc("Call")}</a>
+  </div>
+</div>`;
 }
 
 function location(site) {
-  const tips = [site.parking, site.location && site.location.parking, site.location && site.location.entry]
-    .map((item) => String(item || "").trim())
-    .filter((item, index, list) => item && list.indexOf(item) === index)
-    .join(" ");
+  const tip = String(site.entryTip || (site.location && site.location.entryTip) || "").trim();
   const loc = site.location;
+  const lines = addressParts(site);
+  const service = site.services.find((item) => item.slug === site.heroService) || site.services[0];
+  const book = service
+    ? `<a class="book-next" data-book-next data-track="book" href="${esc(bookLink(site, service))}" hidden></a>`
+    : "";
   const status = confirmedHours(site)
-    ? `<p class="loc-status"><span class="dot" aria-hidden="true"></span><span data-place-status></span></p>`
+    ? `<p class="loc-status"><span class="dot" aria-hidden="true"></span><span data-place-status></span>${book}</p>`
     : "";
   return `<section id="location" class="where">
   <h2>${esc("Location")}</h2>
-  ${status}
-  <p class="trust-mark">${esc(`Inside ${loc.name}`)}</p>
-  <p class="trust-address">${esc(addressLine(site))}</p>
-  ${tips ? `<p>${esc(tips)}</p>` : ""}
-  ${hoursTable(site)}
-  <div class="loc-actions" id="directions">
-    <a class="btn btn-solid" data-track="directions" href="${mapsLink(site)}">${esc("Directions")}</a>
-    <a class="btn btn-ghost" data-track="call" href="tel:${esc(site.phoneTel)}">${esc("Call")}</a>
+  <div class="where-layout">
+    <div class="where-main">
+      ${status}
+      <p class="trust-mark">${esc(`Inside ${loc.name}`)}</p>
+      <a class="addr" data-track="directions" href="${mapsLink(site)}">
+        <span>${esc(lines.street)}</span>
+        <span>${esc(lines.city)}</span>
+      </a>
+      ${tip ? `<p class="entry-tip">${esc(tip)}</p>` : ""}
+      ${hoursTable(site)}
+      <div class="loc-actions" id="directions">
+        <a class="btn btn-solid" data-track="directions" href="${mapsLink(site)}">${esc("Directions")}</a>
+        <a class="btn btn-ghost" data-track="call" href="tel:${esc(site.phoneTel)}">${esc("Call")}</a>
+      </div>
+    </div>
+    ${mapCard(site)}
   </div>
 </section>`;
 }
@@ -623,7 +671,7 @@ function slotsScript(site) {
     var todayRow=by[today];
     var open=todayRow?mins(todayRow.opens):null;
     var close=todayRow?mins(todayRow.closes):null;
-    if(open!=null && close!=null && now>=open && now<close) return {short:"Open now", place:"Open now · until "+label(todayRow.closes), state:"open"};
+    if(open!=null && close!=null && now>=open && now<close) return {short:"Open now", place:"Open now · until "+label(todayRow.closes), state:"open", nextDay:""};
     var start=order.indexOf(today);
     if(start<0) return null;
     for(var step=0; step<7; step++){
@@ -633,7 +681,7 @@ function slotsScript(site) {
       if(at==null) continue;
       if(step===0 && now>=at) continue;
       var when=short[name]+" "+label(row.opens);
-      return {short:"Opens "+when, place:"Closed · opens "+when, state:"closed"};
+      return {short:"Opens "+when, place:"Closed · opens "+when, state:"closed", nextDay:short[name]};
     }
     return null;
   }
@@ -664,6 +712,12 @@ function slotsScript(site) {
         node.textContent=statusText.place;
         var line=node.parentElement;
         if(line) line.classList.add(statusText.state==="open"?"is-open":"is-closed");
+      });
+      document.querySelectorAll("[data-book-next]").forEach(function(link){
+        if(statusText.state==="closed" && statusText.nextDay){
+          link.hidden=false;
+          link.textContent="Book for "+statusText.nextDay;
+        }
       });
     }
   }
@@ -700,8 +754,8 @@ function slotsScript(site) {
       if(event.target.closest("a")) setMenu(false);
     });
   }
-  if(menuNav && "IntersectionObserver" in window){
-    var sectionLinks=[].slice.call(menuNav.querySelectorAll("a[href*='#']"));
+  if((menuNav || document.querySelector(".topnav")) && "IntersectionObserver" in window){
+    var sectionLinks=[].slice.call(document.querySelectorAll(".menu-panel a[href*='#'], .topnav a[href*='#']"));
     var sectionNodes=sectionLinks.map(function(link){
       var href=link.getAttribute("href")||"";
       var id=href.slice(href.indexOf("#")+1);
@@ -1067,10 +1121,17 @@ function imageOf(photo) {
   const base = listed.length ? listed : [{ src: photo.src, w: photo.width || 800 }];
   const sources = [];
   for (const item of base) {
+    if (item.type) {
+      sources.push({ src: String(item.src), w: Number(item.w), type: String(item.type) });
+      continue;
+    }
     if (String(item.src).endsWith(".webp")) {
       sources.push({ src: String(item.src).replace(/\.webp$/, ".avif"), w: Number(item.w), type: "image/avif" });
     }
-    sources.push({ src: String(item.src), w: Number(item.w), type: "image/webp" });
+    const type = String(item.src).endsWith(".avif")
+      ? "image/avif"
+      : (String(item.src).endsWith(".jpg") || String(item.src).endsWith(".jpeg") ? "image/jpeg" : "image/webp");
+    sources.push({ src: String(item.src), w: Number(item.w), type });
   }
   return {
     src: String(photo.src),
@@ -1099,11 +1160,15 @@ function frame(photo, depth, eager, compact, sizesOverride, site) {
   if (!photo) return "";
   const sizes = sizesOverride || (eager ? "(min-width: 800px) 420px, 92vw" : (compact ? "(min-width: 800px) 240px, 46vw" : "46vw"));
   const avif = photo.sources.filter((item) => item.type === "image/avif");
-  const webp = photo.sources.filter((item) => item.type !== "image/avif");
+  const webp = photo.sources.filter((item) => item.type === "image/webp");
+  const jpeg = photo.sources.filter((item) => item.type === "image/jpeg");
+  const imgSet = jpeg.length ? jpeg : (webp.length ? webp : photo.sources.filter((item) => item.type !== "image/avif"));
+  const imgSrc = jpeg.length ? jpeg[jpeg.length - 1].src : photo.src;
   const loading = eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"';
   const label = photo.example ? `<span class="ex${compact ? " ex-sm" : ""}">${site ? esc("Example photo") : esc("Example photo")}</span>` : "";
-  const source = avif.length ? `<source type="image/avif" srcset="${esc(srcsetAttr({ sources: avif, src: photo.src, width: photo.width }, depth))}" sizes="${sizes}">` : "";
-  return `<span class="frame">${label}<picture>${source}<img src="${depth}assets/${esc(photo.src)}" srcset="${esc(srcsetAttr({ sources: webp, src: photo.src, width: photo.width }, depth))}" sizes="${sizes}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}"${loading}></picture></span>`;
+  const avifSource = avif.length ? `<source type="image/avif" srcset="${esc(srcsetAttr({ sources: avif, src: photo.src, width: photo.width }, depth))}" sizes="${sizes}">` : "";
+  const webpSource = webp.length ? `<source type="image/webp" srcset="${esc(srcsetAttr({ sources: webp, src: photo.src, width: photo.width }, depth))}" sizes="${sizes}">` : "";
+  return `<span class="frame">${label}<picture>${avifSource}${webpSource}<img src="${depth}assets/${esc(imgSrc)}" srcset="${esc(srcsetAttr({ sources: imgSet, src: photo.src, width: photo.width }, depth))}" sizes="${sizes}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}"${loading}></picture></span>`;
 }
 
 function shortClock(value) {

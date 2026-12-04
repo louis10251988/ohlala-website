@@ -60,6 +60,11 @@ const server = startServer();
 let failed = 0;
 try {
   waitForServer();
+  const passes = [
+    { name: "mobile", args: ["--form-factor=mobile", "--screenEmulation.mobile"] },
+    { name: "desktop", args: ["--preset=desktop"] },
+  ];
+  for (const pass of passes) {
   for (const config of loadTenants()) {
     const out = join(repo, "tenant-preview", config.slug, "index.html");
     if (!existsSync(out)) {
@@ -78,8 +83,7 @@ try {
         "--quiet",
         "--chrome-flags=--headless=new --no-sandbox --disable-dev-shm-usage",
         "--only-categories=performance,accessibility,best-practices",
-        "--form-factor=mobile",
-        "--screenEmulation.mobile",
+        ...pass.args,
         "--output=json",
         `--output-path=${destination}`,
       ], { encoding: "utf8", timeout: 180000 });
@@ -87,15 +91,16 @@ try {
         result = { line: `${config.slug}: Lighthouse failed to run (status ${run.status}, signal ${run.signal || "none"})\n${(run.stderr || run.stdout || "").slice(-2000)}`, problems: ["lighthouse"] };
         break;
       }
-      result = report(config.slug, JSON.parse(readFileSync(destination, "utf8")));
+      result = report(`${pass.name} ${config.slug}`, JSON.parse(readFileSync(destination, "utf8")));
       console.log(`${result.line} attempt ${attempt}`);
       const noisySample = result.problems.every((problem) => problem.startsWith("performance") || problem.startsWith("LCP"));
       if (!result.problems.length || !noisySample) break;
     }
     if (result.problems.length) {
       failed += 1;
-      for (const problem of result.problems) console.error(`- ${config.slug} ${problem}`);
+      for (const problem of result.problems) console.error(`- ${pass.name} ${config.slug} ${problem}`);
     }
+  }
   }
 } finally {
   server.kill("SIGKILL");

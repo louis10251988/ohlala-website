@@ -79,7 +79,7 @@ test("a location with suites requires a suite or none", () => {
   const config = apply(load("petal-nail-studio"), { suite: "none" });
   assert.deepEqual(gateErrors(config, locations), []);
   const html = buildSite(config, "preview").files["index.html"];
-  assert.match(html, /class="trust-address">4498 Ladson Rd, Summerville, SC 29485</);
+  assert.match(html, /<span>4498 Ladson Rd<\/span>/);
   assert.doesNotMatch(html, /Suite none/);
   assert.doesNotMatch(html, /"address2"/);
 });

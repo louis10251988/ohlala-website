@@ -26,3 +26,5 @@ leasingPhone: "(843) 420-9965"
 # Parking and how to walk in. Leave blank until the salon confirms the words.
 parking: ""
 entry: ""
+# One line under the address. Empty until the salon confirms the words.
+entryTip: ""

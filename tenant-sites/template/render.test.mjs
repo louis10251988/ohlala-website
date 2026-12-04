@@ -28,7 +28,7 @@ test("cultural hair care uses the listing and hides prices", () => {
   const html = htmlOf(preview);
   assert.equal(dollar.test(html), false);
   assert.equal(leasing.test(html), false);
-  assert.match(html, /Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 12, Summerville SC/);
+  assert.match(html, /Inside Oh La La Salon &amp; Studios, 4498 Ladson Rd, Suite 12, Summerville, SC 29485/);
   assert.match(html, /Suite 12/);
   assert.match(html, /Fer Cevallos/);
   assert.match(html, /Curly Haircut/);
@@ -49,7 +49,9 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.match(preview.files["faq/index.html"], /url=\.\.\/#faq/);
   assert.match(preview.files["location/index.html"], /url=\.\.\/#location/);
   assert.match(preview.files["index.html"], /FAQPage/);
-  assert.match(preview.files["index.html"], /Where do I go\?/);
+  assert.doesNotMatch(preview.files["index.html"], /Where do I go\?/);
+  assert.match(preview.files["index.html"], /How do I book\?/);
+  assert.match(preview.files["index.html"], /class="faq-q"/);
   assert.match(preview.files["index.html"], /What do you want\?/);
   assert.match(preview.files["index.html"], /class="ba-track"/);
   assert.match(preview.files["services/curly-haircut/index.html"], /Book/);
@@ -63,7 +65,9 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.match(preview.files["index.html"], /Example photo/);
   assert.match(preview.files["index.html"], /Private suite at Oh La La/);
   assert.match(preview.files["index.html"], /class="trust-mark">Inside Oh La La Salon &amp; Studios</);
-  assert.match(preview.files["index.html"], /class="trust-address">4498 Ladson Rd, Suite 12, Summerville, SC 29485</);
+  assert.match(preview.files["index.html"], /class="addr"/);
+  assert.match(preview.files["index.html"], /4498 Ladson Rd, Suite 12/);
+  assert.match(preview.files["index.html"], /Summerville, SC 29485/);
   assert.match(preview.files["index.html"], /class="loc-status"/);
   assert.match(preview.files["index.html"], /data-place-status/);
   assert.match(preview.files["index.html"], /Mon–Fri/);
@@ -166,7 +170,7 @@ test("an empty suite stays out of the address and schema", () => {
   config.suite = "";
   config.faq = [{ q: "Where?", a: "Inside the salon on Ladson Rd." }];
   const html = buildSite(config, "preview").files["index.html"];
-  assert.match(html, /class="trust-address">4498 Ladson Rd, Summerville, SC 29485</);
+  assert.match(html, /class="addr"[^>]*>\s*<span>4498 Ladson Rd<\/span>/);
   assert.doesNotMatch(html, /Suite 18/);
   assert.doesNotMatch(html, /address2/);
   assert.match(html, /"streetAddress":"4498 Ladson Rd"/);
@@ -186,9 +190,9 @@ test("a location edit reaches every tenant that uses it", () => {
   for (const config of [fer, petal]) {
     const html = buildSite({ ...config, location: moved }, "preview").files["index.html"];
     assert.match(html, /class="trust-mark">Inside Example Salon</);
-    assert.match(html, /class="trust-address">100 Example Ave/);
+    assert.match(html, /100 Example Ave/);
     assert.match(html, /https:\/\/maps\.example\/moved/);
-    assert.doesNotMatch(html, /class="trust-address">4498 Ladson Rd/);
+    assert.doesNotMatch(html, /<span>4498 Ladson Rd/);
     assert.match(html, /"streetAddress":"100 Example Ave/);
   }
 });

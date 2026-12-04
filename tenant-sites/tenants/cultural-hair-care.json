@@ -223,10 +223,6 @@
   "faqIntro": "Cultural Hair Care has not published its own FAQ. These answers only repeat the listing and how booking works on this site.",
   "faq": [
     {
-      "q": "Where do I go?",
-      "a": "Inside Oh La La Salon & Studios, 4498 Ladson Rd, Suite 12, Summerville SC."
-    },
-    {
       "q": "How do I book?",
       "a": "Tap Book now, pick a service, and choose a time. You book Fer Cevallos directly."
     },
@@ -264,31 +260,61 @@
   "heroService": "curly-haircut",
   "hero": {
     "example": true,
-    "src": "examples/cultural/hero-640.webp",
-    "width": 640,
-    "height": 400,
-    "alt": "Example photo. Curls seen from behind, with no face.",
+    "src": "cultural-hair-care/slides/slide-1-1280.jpg",
+    "width": 1280,
+    "height": 960,
+    "alt": "Example photo. Long brown curls seen from behind, face out of frame.",
+    "credit": "Photo by cottonbro studio on Pexels",
     "sources": [
-      {
-        "src": "examples/cultural/hero-640.webp",
-        "w": 640
-      }
+      { "src": "cultural-hair-care/slides/slide-1-640.avif", "w": 640, "type": "image/avif" },
+      { "src": "cultural-hair-care/slides/slide-1-960.avif", "w": 960, "type": "image/avif" },
+      { "src": "cultural-hair-care/slides/slide-1-1280.avif", "w": 1280, "type": "image/avif" },
+      { "src": "cultural-hair-care/slides/slide-1-640.webp", "w": 640, "type": "image/webp" },
+      { "src": "cultural-hair-care/slides/slide-1-960.webp", "w": 960, "type": "image/webp" },
+      { "src": "cultural-hair-care/slides/slide-1-1280.webp", "w": 1280, "type": "image/webp" },
+      { "src": "cultural-hair-care/slides/slide-1-640.jpg", "w": 640, "type": "image/jpeg" },
+      { "src": "cultural-hair-care/slides/slide-1-960.jpg", "w": 960, "type": "image/jpeg" },
+      { "src": "cultural-hair-care/slides/slide-1-1280.jpg", "w": 1280, "type": "image/jpeg" }
     ]
   },
   "beforeAfter": {
     "before": {
       "example": true,
-      "src": "examples/cultural/work-280.webp",
-      "width": 280,
-      "height": 280,
-      "alt": "Example photo. Curly hair from behind, shown as a before example."
+      "src": "cultural-hair-care/slides/slide-2-1280.jpg",
+      "width": 1280,
+      "height": 960,
+      "alt": "Example photo. Brown curls with warm highlights, cropped so no face is visible.",
+      "credit": "Photo by Hairlust Official on Pexels",
+      "sources": [
+        { "src": "cultural-hair-care/slides/slide-2-640.avif", "w": 640, "type": "image/avif" },
+        { "src": "cultural-hair-care/slides/slide-2-960.avif", "w": 960, "type": "image/avif" },
+        { "src": "cultural-hair-care/slides/slide-2-1280.avif", "w": 1280, "type": "image/avif" },
+        { "src": "cultural-hair-care/slides/slide-2-640.webp", "w": 640, "type": "image/webp" },
+        { "src": "cultural-hair-care/slides/slide-2-960.webp", "w": 960, "type": "image/webp" },
+        { "src": "cultural-hair-care/slides/slide-2-1280.webp", "w": 1280, "type": "image/webp" },
+        { "src": "cultural-hair-care/slides/slide-2-640.jpg", "w": 640, "type": "image/jpeg" },
+        { "src": "cultural-hair-care/slides/slide-2-960.jpg", "w": 960, "type": "image/jpeg" },
+        { "src": "cultural-hair-care/slides/slide-2-1280.jpg", "w": 1280, "type": "image/jpeg" }
+      ]
     },
     "after": {
       "example": true,
-      "src": "examples/cultural/back-280.webp",
-      "width": 280,
-      "height": 280,
-      "alt": "Example photo. Finished curls from behind, shown as an after example."
+      "src": "cultural-hair-care/slides/slide-3-1280.jpg",
+      "width": 1280,
+      "height": 960,
+      "alt": "Example photo. Tight curls at the back of the head, with a hand in the hair and no face visible.",
+      "credit": "Photo by PNW Production on Pexels",
+      "sources": [
+        { "src": "cultural-hair-care/slides/slide-3-640.avif", "w": 640, "type": "image/avif" },
+        { "src": "cultural-hair-care/slides/slide-3-960.avif", "w": 960, "type": "image/avif" },
+        { "src": "cultural-hair-care/slides/slide-3-1280.avif", "w": 1280, "type": "image/avif" },
+        { "src": "cultural-hair-care/slides/slide-3-640.webp", "w": 640, "type": "image/webp" },
+        { "src": "cultural-hair-care/slides/slide-3-960.webp", "w": 960, "type": "image/webp" },
+        { "src": "cultural-hair-care/slides/slide-3-1280.webp", "w": 1280, "type": "image/webp" },
+        { "src": "cultural-hair-care/slides/slide-3-640.jpg", "w": 640, "type": "image/jpeg" },
+        { "src": "cultural-hair-care/slides/slide-3-960.jpg", "w": 960, "type": "image/jpeg" },
+        { "src": "cultural-hair-care/slides/slide-3-1280.jpg", "w": 1280, "type": "image/jpeg" }
+      ]
     }
   },
   "gallery": [

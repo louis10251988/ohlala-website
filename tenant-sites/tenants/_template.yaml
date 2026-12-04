@@ -123,6 +123,7 @@ photos:
     isExample: true
 
 # Short answers the tenant approved. No prices. No made-up reviews.
+# Do not repeat the street address here. The location section already shows it.
 faq:
-  - q: Where do I go?
-    a: Use the address from the location file.
+  - q: How do I book?
+    a: Tap Book Now, pick a service, and choose a time.

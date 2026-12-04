@@ -11,9 +11,6 @@
 - New client? Start with a consult (20 min): https://culturalhaircare-example.com/services/new-client-consult/ — book /book/cultural-hair-care?service=new-client-consult
 
 ## Questions
-Q: Where do I go?
-A: Inside Oh La La Salon & Studios, 4498 Ladson Rd, Suite 12, Summerville SC.
-
 Q: How do I book?
 A: Tap Book now, pick a service, and choose a time. You book Fer Cevallos directly.
 
