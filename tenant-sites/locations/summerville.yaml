@@ -10,8 +10,19 @@ city: Summerville
 region: SC
 postal: "29485"
 country: US
-lat: 32.958014
-lng: -80.15923
+# Geocoded once on 2026-12-04. Not estimated.
+# Query: 4498 Ladson Rd, Summerville, SC 29485
+# Source: Nominatim https://nominatim.openstreetmap.org/search
+# OSM node 14329754898, house number 4498 on Ladson Road.
+shortName: Oh La La
+lat: 32.9583691
+lng: -80.1599950
+mapImage:
+  src: locations/summerville/map.webp
+  webp: locations/summerville/map.webp
+  avif: locations/summerville/map.avif
+  width: 640
+  height: 420
 site: https://ohlalasalonstudio.com
 # Map link for this address. Directions buttons use this.
 map: "https://www.google.com/maps/search/?api=1&query=Oh%20La%20La%20Salon%20%26%20Studios%204498%20Ladson%20Rd%20Summerville%20SC%2029485"

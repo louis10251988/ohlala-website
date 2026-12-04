@@ -10,14 +10,20 @@
 - New client? Start with a consult (20 min): https://petalnails-example.com/services/new-client-consult/ — book /book/petal-nail-studio?service=new-client-consult
 
 ## Questions
-Q: Is this a real studio?
-A: No. Petal Nail Studio and Nina Cho are made up.
-
-Q: How do I book this demo?
+Q: How do I book?
 A: Tap Book now and pick a service. It opens the Suite Book demo.
 
-Q: Where does the demo place the suite?
-A: Inside Oh La La Salon & Studios, 4498 Ladson Rd, Suite 18, Summerville SC. Suite 18 is made up.
+Q: How long should I plan?
+A: Each service lists its time. Gel manicure is 60 minutes. Gel pedicure is 75 minutes. Gel removal is 30 minutes. Nail art is 45 minutes. New client? Start with a consult is 20 minutes.
+
+Q: How do I change or cancel?
+A: Use the link in your confirmation. The booking page shows the cutoff for that visit.
+
+Q: Is it a private suite?
+A: Yes. Inside Oh La La Salon & Studios, Suite 18.
+
+Q: Is this a real studio?
+A: No. Petal Nail Studio and Nina Cho are made up.
 
 ## Contact
 Phone: (843) 555-0144

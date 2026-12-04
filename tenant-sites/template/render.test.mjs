@@ -51,6 +51,16 @@ test("cultural hair care uses the listing and hides prices", () => {
   assert.match(preview.files["index.html"], /FAQPage/);
   assert.doesNotMatch(preview.files["index.html"], /Where do I go\?/);
   assert.match(preview.files["index.html"], /How do I book\?/);
+  assert.match(preview.files["index.html"], /How long should I plan\?/);
+  assert.match(preview.files["index.html"], /How do I change or cancel\?/);
+  assert.match(preview.files["index.html"], /Is it a private suite\?/);
+  assert.doesNotMatch(preview.files["index.html"], /What should I do before my first visit\?/);
+  assert.doesNotMatch(preview.files["index.html"], /Where do I park\?/);
+  assert.match(preview.files["index.html"], /href="\.\/#work">Work</);
+  assert.doesNotMatch(preview.files["index.html"], /href="\.\/#about">About</);
+  assert.match(preview.files["index.html"], /locations\/summerville\/map\.avif/);
+  assert.match(preview.files["index.html"], /OpenStreetMap contributors/);
+  assert.match(preview.files["index.html"], /Oh La La · Suite 12/);
   assert.match(preview.files["index.html"], /class="faq-q"/);
   assert.match(preview.files["index.html"], /What do you want\?/);
   assert.match(preview.files["index.html"], /class="ba-track"/);

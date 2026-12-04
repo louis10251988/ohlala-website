@@ -127,6 +127,8 @@ photos:
     height: 280
     alt: Example photo. A drawn after example.
     isExample: true
+beforeFirstVisit: ""
+changeCancel: ""
 faq:
   - q: Is this a real studio?
     a: No. Marigold Lash Room and Avery Quinn are made up for this demo.

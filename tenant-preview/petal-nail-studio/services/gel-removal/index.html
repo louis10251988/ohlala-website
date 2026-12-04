@@ -591,7 +591,7 @@ details p { margin: 0 0 0.7rem; }
   color: var(--muted);
   font-size: 0.875rem;
 }
-#about, #gallery, #services, #faq, #location, #before-after {
+#work, #about, #gallery, #services, #faq, #location, #before-after {
   scroll-margin-top: calc(64px + env(safe-area-inset-top));
   scroll-margin-bottom: calc(108px + env(safe-area-inset-bottom));
 }
@@ -717,7 +717,7 @@ details p { margin: 0 0 0.7rem; }
 
 .topnav { display: none; }
 .hero-media, .hero-copy, .where-layout, .where-main, .about-layout, .about-copy { display: contents; }
-.hero-book, .map-card, .facts-card { display: none; }
+.hero-book, .facts-card { display: none; }
 #location h2, #faq h2, .faq-q { font-family: var(--body); }
 .addr {
   display: flex;
@@ -744,10 +744,41 @@ details p { margin: 0 0 0.7rem; }
 .faq-item { padding: 0.85rem 0 0.95rem; border-top: 1px solid var(--line); }
 .faq-q { margin: 0 0 0.3rem; font-size: 1.05rem; font-weight: 650; }
 .faq-item p { margin: 0; }
-.map-art { display: block; color: inherit; text-decoration: none; }
-.map-art svg { width: 100%; height: auto; display: block; border-radius: 16px; }
-.map-art span { display: block; margin-top: 0.55rem; font-weight: 650; }
-.map-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-top: 0.8rem; }
+.map-card { margin: 0.9rem 0 0; }
+.map-art { position: relative; display: block; color: inherit; text-decoration: none; }
+.map-art img { width: 100%; height: auto; display: block; border-radius: 16px; aspect-ratio: 640 / 420; object-fit: cover; background: var(--soft); }
+.map-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px #fff;
+}
+.map-pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, calc(-100% - 14px));
+  max-width: 86%;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(27, 25, 22, 0.16);
+}
+.map-credit { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.75rem; }
+.map-credit a { color: inherit; }
+.map-actions { display: none; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-top: 0.8rem; }
+.layout-studio .map-art img,
+.layout-studio .map-pin { border-radius: 4px; }
 
 @media (min-width: 768px) {
   #about, #faq { max-width: 68ch; }
@@ -781,7 +812,7 @@ details p { margin: 0 0 0.7rem; }
   .topbar-inner { min-height: 68px; align-items: center; }
   .topbar-logo, .topbar-logo img { height: 48px; width: auto; }
   body { padding-top: calc(68px + env(safe-area-inset-top)); padding-bottom: 3rem; }
-  #about, #gallery, #services, #faq, #location {
+  #work, #about, #gallery, #services, #faq, #location {
     scroll-margin-top: calc(80px + env(safe-area-inset-top));
   }
   .hero {
@@ -805,6 +836,7 @@ details p { margin: 0 0 0.7rem; }
   }
   .where-main { display: block; }
   .map-card { display: block; }
+  .map-actions { display: grid; }
   .loc-actions { display: none; }
   #location h2 { margin-bottom: 0.8rem; }
   #about { max-width: none; }
@@ -858,14 +890,14 @@ details p { margin: 0 0 0.7rem; }
 <header class="topbar">
   <div class="topbar-inner">
     <a class="topbar-brand" href="../../"><span class="topbar-name">Petal Nail Studio</span></a>
-    <nav class="topnav" aria-label="Pages"><a href="../../#gallery">Gallery</a><a href="../../#about">About</a><a href="../../#services">Services</a><a href="../../#location">Location</a><a href="../../#faq">FAQ</a></nav>
+    <nav class="topnav" aria-label="Pages"><a href="../../#work">Work</a><a href="../../#services">Services</a><a href="../../#location">Location</a><a href="../../#faq">FAQ</a></nav>
     <div class="topbar-tools">
       <a class="btn btn-solid topbar-book" data-track="book" href="/book/petal-nail-studio?service=gel-manicure">Book Now</a>
       <div class="sitemenu">
         <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span class="burger" aria-hidden="true"></span></button>
         <details class="menu-fallback">
           <summary class="menu-summary" aria-label="Menu"><span class="burger" aria-hidden="true"></span></summary>
-          <nav id="site-menu" class="menu-panel" aria-label="Pages"><p class="status-slot"><span data-open-status></span></p><a href="../../#gallery">Gallery</a><a href="../../#about">About</a><a href="../../#services">Services</a><a href="../../#location">Location</a><a href="../../#faq">FAQ</a></nav>
+          <nav id="site-menu" class="menu-panel" aria-label="Pages"><p class="status-slot"><span data-open-status></span></p><a href="../../#work">Work</a><a href="../../#services">Services</a><a href="../../#location">Location</a><a href="../../#faq">FAQ</a></nav>
         </details>
       </div>
     </div>
@@ -998,6 +1030,13 @@ details p { margin: 0 0 0.7rem; }
     });
     if(menuNav) menuNav.addEventListener("click", function(event){
       if(event.target.closest("a")) setMenu(false);
+    });
+  }
+  var appleDevice = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if(appleDevice){
+    document.querySelectorAll("[data-apple]").forEach(function(link){
+      var next = link.getAttribute("data-apple");
+      if(next) link.href = next;
     });
   }
   if((menuNav || document.querySelector(".topnav")) && "IntersectionObserver" in window){
@@ -1157,7 +1196,7 @@ details p { margin: 0 0 0.7rem; }
 })();
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":["NailSalon","BeautySalon","LocalBusiness"],"@id":"https://petalnails-example.com/#business","name":"Petal Nail Studio","url":"https://petalnails-example.com/","description":"Nina Cho is a made-up nail pro for this demo. English.","telephone":"+18435550144","email":"hello@petalnails-example.com","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd, Suite 18","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US","address2":"Suite 18"},"geo":{"@type":"GeoCoordinates","latitude":32.958014,"longitude":-80.15923},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"16:00"}],"areaServed":[{"@type":"City","name":"Summerville"},{"@type":"City","name":"Ladson"},{"@type":"City","name":"North Charleston"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel manicure","description":"Demo service. Gel color on the nails."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel pedicure","description":"Demo service. Gel color on the toes."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel removal","description":"Demo service. Gel taken off."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Nail art","description":"Demo service. Art on a set."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"New client? Start with a consult","description":"Demo service. A short first visit in this made-up menu."}}]},"containedInPlace":{"@type":"HealthAndBeautyBusiness","name":"Oh La La Salon & Studios","url":"https://ohlalasalonstudio.com/","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"}},"sameAs":["https://www.instagram.com/petalnails.example"]},{"@type":"WebPage","url":"https://petalnails-example.com/services/gel-removal/","name":"Gel removal","description":"Demo service. Gel taken off.","about":{"@type":"Service","name":"Gel removal","description":"Demo service. Gel taken off.","duration":"PT30M","provider":{"@id":"https://petalnails-example.com/#business"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel removal","description":"Demo service. Gel taken off.","duration":"PT30M","provider":{"@id":"https://petalnails-example.com/#business"}}}]}
+{"@context":"https://schema.org","@graph":[{"@type":["NailSalon","BeautySalon","LocalBusiness"],"@id":"https://petalnails-example.com/#business","name":"Petal Nail Studio","url":"https://petalnails-example.com/","description":"Nina Cho is a made-up nail pro for this demo. English.","telephone":"+18435550144","email":"hello@petalnails-example.com","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd, Suite 18","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US","address2":"Suite 18"},"geo":{"@type":"GeoCoordinates","latitude":32.9583691,"longitude":-80.159995},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"16:00"}],"areaServed":[{"@type":"City","name":"Summerville"},{"@type":"City","name":"Ladson"},{"@type":"City","name":"North Charleston"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel manicure","description":"Demo service. Gel color on the nails."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel pedicure","description":"Demo service. Gel color on the toes."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel removal","description":"Demo service. Gel taken off."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Nail art","description":"Demo service. Art on a set."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"New client? Start with a consult","description":"Demo service. A short first visit in this made-up menu."}}]},"containedInPlace":{"@type":"HealthAndBeautyBusiness","name":"Oh La La Salon & Studios","url":"https://ohlalasalonstudio.com/","address":{"@type":"PostalAddress","streetAddress":"4498 Ladson Rd","addressLocality":"Summerville","addressRegion":"SC","postalCode":"29485","addressCountry":"US"}},"sameAs":["https://www.instagram.com/petalnails.example"]},{"@type":"WebPage","url":"https://petalnails-example.com/services/gel-removal/","name":"Gel removal","description":"Demo service. Gel taken off.","about":{"@type":"Service","name":"Gel removal","description":"Demo service. Gel taken off.","duration":"PT30M","provider":{"@id":"https://petalnails-example.com/#business"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gel removal","description":"Demo service. Gel taken off.","duration":"PT30M","provider":{"@id":"https://petalnails-example.com/#business"}}}]}
 </script>
 </body>
 </html>

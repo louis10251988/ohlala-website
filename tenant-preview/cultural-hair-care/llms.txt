@@ -20,6 +20,12 @@ A: Each service lists its time. A curly haircut is 60 minutes. A curly haircut a
 Q: Do you speak Spanish?
 A: Yes. Fer speaks English and Spanish.
 
+Q: How do I change or cancel?
+A: Use the link in your confirmation. The booking page shows the cutoff for that visit.
+
+Q: Is it a private suite?
+A: Yes. Inside Oh La La Salon & Studios, Suite 12.
+
 ## Contact
 Phone: (843) 934-5000
 Instagram: https://www.instagram.com/culturalhaircare

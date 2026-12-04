@@ -199,6 +199,8 @@
   "icon": "petal-nail-studio/apple-touch-icon.png",
   "reviewsReal": false,
   "reviews": [],
+  "beforeFirstVisit": "",
+  "changeCancel": "",
   "faqIntro": "Petal Nail Studio is a demo. These answers are generic booking notes for the template, not a real studio's policies.",
   "faq": [
     {

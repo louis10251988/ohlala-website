@@ -122,8 +122,18 @@ photos:
     alt: Example photo. After.
     isExample: true
 
-# Short answers the tenant approved. No prices. No made-up reviews.
-# Do not repeat the street address here. The location section already shows it.
+# Advice in the stylist's own words for a first visit. Leave this empty until
+# the tenant writes it. An empty field is hidden.
+beforeFirstVisit: ""
+
+# Optional wording for "How do I change or cancel?" Leave empty to use the
+# booking page's own change and cancel link. The question stays hidden when
+# that booking page cannot change or cancel the visit.
+changeCancel: ""
+
+# Extra answers the tenant approved. No prices. No made-up reviews.
+# The page builds the main questions from booking, service times, languages,
+# and the fields above. Do not repeat the street address here.
 faq:
   - q: How do I book?
     a: Tap Book Now, pick a service, and choose a time.

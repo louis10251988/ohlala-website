@@ -220,6 +220,8 @@
   "icon": "cultural-hair-care/apple-touch-icon.png",
   "reviewsReal": false,
   "reviews": [],
+  "beforeFirstVisit": "",
+  "changeCancel": "",
   "faqIntro": "Cultural Hair Care has not published its own FAQ. These answers only repeat the listing and how booking works on this site.",
   "faq": [
     {

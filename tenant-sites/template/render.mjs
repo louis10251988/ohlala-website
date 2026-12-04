@@ -66,6 +66,21 @@ function mapsLink(site) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
+function appleMapsLink(site) {
+  const loc = site.location || {};
+  const query = [loc.name, loc.street, loc.city, loc.region, loc.postal].filter(Boolean).join(", ");
+  const ll = loc.lat != null && loc.lng != null ? `&ll=${encodeURIComponent(`${loc.lat},${loc.lng}`)}` : "";
+  return `https://maps.apple.com/?q=${encodeURIComponent(query)}${ll}`;
+}
+
+function pinLabel(site) {
+  const loc = site.location || {};
+  const short = String(loc.shortName || loc.name || "").trim();
+  const suite = suiteText(site);
+  if (short && suite) return `${short} · ${suite}`;
+  return short || suite;
+}
+
 function channel(hex, index) {
   const value = parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16) / 255;
   return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
@@ -119,6 +134,12 @@ export function buildSite(config, mode) {
   if (site.logo && site.logo.src) {
     for (const key of ["src", "webp", "avif"]) {
       if (site.logo[key]) copies[`assets/${site.logo[key]}`] = site.logo[key];
+    }
+  }
+  const mapImage = site.location && site.location.mapImage;
+  if (mapImage) {
+    for (const key of ["src", "webp", "avif"]) {
+      if (mapImage[key]) copies[`assets/${mapImage[key]}`] = mapImage[key];
     }
   }
   for (const photo of [site.hero, site.beforeAfter.before, site.beforeAfter.after, ...site.services.map((service) => service.image)]) {
@@ -188,7 +209,9 @@ function normalize(config, mode) {
       after: imageOf(config.beforeAfter && config.beforeAfter.after),
     },
     gallery: (config.gallery || []).map(imageOf).filter(Boolean),
-    faq: (config.faq || []).slice(0, 4),
+    faq: config.faq || [],
+    beforeFirstVisit: String(config.beforeFirstVisit || "").trim(),
+    changeCancel: String(config.changeCancel || "").trim(),
     photos: config.photos || {},
     colors: safeColors(config.colors),
     fonts: config.fonts,
@@ -202,6 +225,7 @@ function normalize(config, mode) {
 
 function sectionReady(site, kind) {
   if (kind === "gallery") return hasGallery(site);
+  if (kind === "work") return hasGallery(site) || Boolean(visitorText(site.bio) || visitorText(site.line));
   if (kind === "services") return site.services.length > 0;
   if (kind === "faq") return realFaq(site).length > 0;
   if (kind === "location") return true;
@@ -274,7 +298,7 @@ ${JSON.stringify(ld).replace(/</g, "\\u003c")}
 }
 
 function labelFor(kind) {
-  return { gallery: "Gallery", services: "Services", faq: "FAQ", location: "Location", about: "About" }[kind] || kind;
+  return { work: "Work", gallery: "Gallery", services: "Services", faq: "FAQ", location: "Location", about: "About" }[kind] || kind;
 }
 
 function metaDescription(site, kind, service) {
@@ -288,7 +312,7 @@ function metaDescription(site, kind, service) {
 }
 
 function menuItems(site) {
-  return ["gallery", "about", "services", "location", "faq"]
+  return ["work", "services", "location", "faq"]
     .filter((id) => sectionReady(site, id))
     .map((id) => ({ id, label: labelFor(id) }));
 }
@@ -391,8 +415,8 @@ function topBar(site, depth) {
 }
 
 function homeBody(site) {
-  return `${hero(site)}
-${about(site)}
+  return `<div id="work">${hero(site)}
+${about(site)}</div>
 ${servicesBody(site, "")}
 ${location(site)}
 ${faqBlock(site)}
@@ -593,8 +617,72 @@ function hoursTable(site) {
   return `<table class="hours" id="hours"><caption class="sr-only">Hours</caption><tbody>${rows}</tbody></table>`;
 }
 
+let bookingSlugSet;
+function bookingCanChange(site) {
+  if (!bookingSlugSet) {
+    const text = readFileSync(new URL("../../booking/lib/tenant-seeds.js", import.meta.url), "utf8");
+    bookingSlugSet = new Set([...text.matchAll(/^\s*slug:\s*"([^"]+)"/gm)].map((match) => match[1]));
+  }
+  return bookingSlugSet.has(site.bookingSlug || site.slug);
+}
+
+function speaksSpanish(site) {
+  return (site.spokenLanguages || []).some((lang) => /spanish|español|espanol/i.test(String(lang || "")));
+}
+
+function durationAnswer(site) {
+  const rows = (site.services || []).filter((item) => item && item.durationMin > 0 && !item.placeholder);
+  if (!rows.length) return "";
+  return `Each service lists its time. ${rows.map((item) => `${item.name} is ${item.durationMin} minutes`).join(". ")}.`;
+}
+
+export function visitorFaq(site) {
+  const items = [];
+  const used = new Set();
+  const parking = String((site.location && (site.location.parking || site.location.entryTip)) || site.parking || "").trim();
+  function take(needle) {
+    const hit = (site.faq || []).find((item) => item && !used.has(item) && String(item.q || "").toLowerCase().includes(needle));
+    if (!hit) return "";
+    const answer = String(hit.a || "").trim();
+    if (!answer || unconfirmed(answer) || unconfirmed(hit.q)) return "";
+    used.add(hit);
+    return answer;
+  }
+  items.push({ q: "How do I book?", a: take("how do i book") || "Tap Book Now, pick a service, and choose a time." });
+  const plan = take("how long") || durationAnswer(site);
+  if (plan) items.push({ q: "How long should I plan?", a: plan });
+  if (speaksSpanish(site)) {
+    const langs = (site.spokenLanguages || []).map((lang) => String(lang || "").trim()).filter(Boolean);
+    items.push({ q: "Do you speak Spanish?", a: take("spanish") || `Yes. ${site.proName} speaks ${langs.join(" and ")}.` });
+  }
+  const prep = String(site.beforeFirstVisit || "").trim();
+  if (prep && !unconfirmed(prep)) items.push({ q: "What should I do before my first visit?", a: prep });
+  if (bookingCanChange(site)) {
+    const custom = String(site.changeCancel || "").trim();
+    const answer = custom && !unconfirmed(custom) ? custom : (take("change or cancel") || take("cancel") || "Use the link in your confirmation. The booking page shows the cutoff for that visit.");
+    items.push({ q: "How do I change or cancel?", a: answer });
+  }
+  const suite = suiteText(site);
+  if (items.length < 5 && site.privateSuite && suite && site.location && site.location.name) {
+    items.push({ q: "Is it a private suite?", a: `Yes. Inside ${site.location.name}, ${suite}.` });
+  }
+  if (items.length < 5 && parking && !unconfirmed(parking)) items.push({ q: "Where do I park?", a: parking });
+  for (const item of site.faq || []) {
+    if (items.length >= 5) break;
+    if (!item || used.has(item)) continue;
+    const q = String(item.q || "").trim();
+    const a = String(item.a || "").trim();
+    if (!q || !a || unconfirmed(q) || unconfirmed(a)) continue;
+    if (/where do i go/i.test(q)) continue;
+    if (/where do i park/i.test(q) && !parking) continue;
+    used.add(item);
+    items.push({ q, a });
+  }
+  return items.slice(0, 5);
+}
+
 function realFaq(site) {
-  return site.faq.filter((item) => item && String(item.q || "").trim() && String(item.a || "").trim() && !unconfirmed(item.q) && !unconfirmed(item.a) && String(item.q).trim().toLowerCase() !== "where do i go?");
+  return visitorFaq(site);
 }
 
 function faqBlock(site) {
@@ -615,18 +703,28 @@ function addressParts(site) {
   };
 }
 
+function mapPicture(site) {
+  const image = site.location && site.location.mapImage;
+  if (!image || !image.src) return "";
+  const width = Number(image.width) || 640;
+  const height = Number(image.height) || 420;
+  const webp = image.webp || image.src;
+  const avif = image.avif ? `<source type="image/avif" srcset="assets/${esc(image.avif)}">` : "";
+  const label = `Map of ${site.location.name}, ${site.location.street}, ${site.location.city}`;
+  return `<picture>${avif}<source type="image/webp" srcset="assets/${esc(webp)}"><img src="assets/${esc(webp)}" width="${width}" height="${height}" alt="${esc(label)}" loading="lazy" decoding="async"></picture>`;
+}
+
 function mapCard(site) {
-  const lines = addressParts(site);
+  const picture = mapPicture(site);
+  if (!picture) return "";
+  const label = pinLabel(site);
   return `<div class="map-card">
-  <a class="map-art" data-track="directions" href="${mapsLink(site)}">
-    <svg viewBox="0 0 640 420" aria-hidden="true">
-      <rect width="640" height="420" fill="var(--soft)"/>
-      <path d="M0 150H640M0 270H640M210 0V420M430 0V420" stroke="var(--bg)" stroke-width="26"/>
-      <circle cx="320" cy="200" r="16" fill="var(--accent)"/>
-      <circle cx="320" cy="200" r="6" fill="var(--accent-ink)"/>
-    </svg>
-    <span>${esc(lines.street)}</span>
+  <a class="map-art" data-track="directions" data-apple="${esc(appleMapsLink(site))}" href="${mapsLink(site)}">
+    ${picture}
+    <span class="map-dot" aria-hidden="true"></span>
+    ${label ? `<span class="map-pin">${esc(label)}</span>` : ""}
   </a>
+  <p class="map-credit"><a href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap contributors</a></p>
   <div class="map-actions">
     <a class="btn btn-solid" data-track="directions" href="${mapsLink(site)}">${esc("Directions")}</a>
     <a class="btn btn-ghost" data-track="call" href="tel:${esc(site.phoneTel)}">${esc("Call")}</a>
@@ -800,6 +898,13 @@ function slotsScript(site) {
     });
     if(menuNav) menuNav.addEventListener("click", function(event){
       if(event.target.closest("a")) setMenu(false);
+    });
+  }
+  var appleDevice = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if(appleDevice){
+    document.querySelectorAll("[data-apple]").forEach(function(link){
+      var next = link.getAttribute("data-apple");
+      if(next) link.href = next;
     });
   }
   if((menuNav || document.querySelector(".topnav")) && "IntersectionObserver" in window){
@@ -1098,7 +1203,7 @@ function hoursSentence(hours) {
 
 function llms(site) {
   const services = site.services.map((service) => `- ${service.name} (${service.durationMin} min): ${site.origin}/services/${service.slug}/ — book ${bookLink(site, service)}`).join("\n");
-  const faqs = site.faq.map((item) => `Q: ${item.q}\nA: ${item.a}`).join("\n\n");
+  const faqs = realFaq(site).map((item) => `Q: ${item.q}\nA: ${item.a}`).join("\n\n");
   return `# ${site.businessName}
 
 > ${quickFacts(site)}
